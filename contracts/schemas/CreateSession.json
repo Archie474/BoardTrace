@@ -1,0 +1,5 @@
+{
+  "$id": "https://boardtrace.invalid/contracts/1.0/CreateSession.json",
+  "$ref": "bundle.json#/$defs/CreateSession",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

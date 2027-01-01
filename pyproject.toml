@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boardtrace"
+version = "0.1.0"
+description = "BoardTrace contract models for the local PCB diagnostics workbench"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.14,<3"]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["boardtrace", "boardtrace.*"]
+namespaces = false

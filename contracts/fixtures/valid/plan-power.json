@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "stage_id": "00000000-0000-4000-8000-000000000012",
+  "plan_version": 2,
+  "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+  "phase": "PHYSICAL_TEST",
+  "title": "模拟电源检查",
+  "summary": "虚构板卡的契约夹具",
+  "data_mode": "mock",
+  "candidates": [
+    {
+      "candidate_id": "00000000-0000-4000-8000-000000000031",
+      "label": "模拟电源或反馈网络异常",
+      "priority": "high",
+      "state": "suspected",
+      "rule_ids": [
+        "MOCK-OPAMP"
+      ],
+      "evidence_ids": []
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "00000000-0000-4000-8000-000000000022",
+      "title": "观察输入电容装配",
+      "kind": "visual_inspection",
+      "status": "READY",
+      "candidate_ids": [
+        "00000000-0000-4000-8000-000000000031"
+      ],
+      "required": true,
+      "depends_on": [],
+      "instrument": [
+        "visual"
+      ],
+      "capability_status": "available",
+      "power_state": "OFF_AND_SAFE",
+      "risk_level": "LOW",
+      "safety_prerequisites": [
+        "DISCONNECTED",
+        "STORED_ENERGY_SAFE"
+      ],
+      "test_point": {
+        "refdes": "C1",
+        "pin": null,
+        "net": "VIN",
+        "reference_net": "GND",
+        "mapping_status": "confirmed"
+      },
+      "conditions": [],
+      "instructions": [
+        "这是模拟任务，请填写示例数据。"
+      ],
+      "expected": {
+        "type": "unknown",
+        "description": "模拟资料未提供有效范围",
+        "source_ids": []
+      },
+      "input_fields": [
+        {
+          "field_id": "assembly",
+          "label": "方向",
+          "type": "single_select",
+          "required": true,
+          "options": [
+            "matches",
+            "mismatch",
+            "unknown"
+          ]
+        }
+      ],
+      "visual_refs": []
+    },
+    {
+      "task_id": "00000000-0000-4000-8000-000000000023",
+      "title": "核对模拟电源输出",
+      "kind": "measurement",
+      "status": "READY",
+      "candidate_ids": [
+        "00000000-0000-4000-8000-000000000031"
+      ],
+      "required": true,
+      "depends_on": [
+        "00000000-0000-4000-8000-000000000022"
+      ],
+      "instrument": [
+        "multimeter"
+      ],
+      "capability_status": "available",
+      "power_state": "ON_CURRENT_LIMITED",
+      "risk_level": "LOW",
+      "safety_prerequisites": [
+        "BOARD_LIMITS_CONFIRMED",
+        "CURRENT_LIMIT_SET",
+        "REFERENCE_GROUND_CONFIRMED",
+        "INSTRUMENT_RATED",
+        "USER_CONFIRMED_SAFE"
+      ],
+      "test_point": {
+        "refdes": "TP1",
+        "pin": "1",
+        "net": "VDD",
+        "reference_net": "GND",
+        "mapping_status": "confirmed"
+      },
+      "conditions": [
+        "模拟空载"
+      ],
+      "instructions": [
+        "这是模拟任务，请填写示例数据。"
+      ],
+      "expected": {
+        "type": "range",
+        "description": "此范围只用于模拟夹具",
+        "minimum": 3.2,
+        "maximum": 3.4,
+        "unit": "V",
+        "source_ids": [
+          "MOCK-SPEC"
+        ]
+      },
+      "input_fields": [
+        {
+          "field_id": "reading",
+          "label": "输出",
+          "type": "measurement",
+          "required": true,
+          "unit": "V"
+        }
+      ],
+      "visual_refs": [
+        {
+          "artifact_id": "00000000-0000-4000-8000-000000000061",
+          "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+          "mapping_status": "confirmed",
+          "label": "模拟示意图",
+          "overlay": {
+            "coordinate_frame": "mock:board",
+            "side": "top",
+            "layer": "top_copper",
+            "transform": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              10
+            ],
+            "point": [
+              0,
+              -1.5
+            ]
+          }
+        }
+      ],
+      "measurement_kind": "dc_voltage",
+      "instrument_setting": "模拟 DC V 量程"
+    }
+  ],
+  "submit_policy": {
+    "allow_interim": true,
+    "require_resolved_required_tasks": true
+  }
+}

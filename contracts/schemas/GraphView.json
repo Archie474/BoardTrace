@@ -1,0 +1,5 @@
+{
+  "$id": "https://boardtrace.invalid/contracts/1.0/GraphView.json",
+  "$ref": "bundle.json#/$defs/GraphView",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,5330 @@
+{
+  "$defs": {
+    "AnalysisResult": {
+      "additionalProperties": false,
+      "properties": {
+        "advice": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Advice",
+          "type": "string"
+        },
+        "analysis_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "based_on_plan_version": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Based On Plan Version"
+        },
+        "based_on_project_revision": {
+          "anyOf": [
+            {
+              "maxLength": 71,
+              "minLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Based On Project Revision"
+        },
+        "candidate_updates": {
+          "items": {
+            "$ref": "#/$defs/CandidateUpdate"
+          },
+          "title": "Candidate Updates",
+          "type": "array"
+        },
+        "claim_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "finish_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "RESOLVED",
+                "UNRESOLVED",
+                "USER_STOPPED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finish Reason"
+        },
+        "next_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StagePlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "need_more_evidence",
+            "advice_only",
+            "continue",
+            "propose_repair",
+            "verified",
+            "unresolved",
+            "safety_blocked"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "owner_instance": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Instance",
+          "type": "string"
+        },
+        "proposed_phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "report_updates": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Report Updates",
+          "type": "array"
+        },
+        "safety_flags": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Safety Flags",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "analysis_id",
+        "event_id",
+        "claim_id",
+        "owner_instance",
+        "based_on_plan_version",
+        "based_on_project_revision",
+        "data_mode",
+        "outcome",
+        "candidate_updates",
+        "advice",
+        "proposed_phase",
+        "next_plan",
+        "report_updates",
+        "safety_flags"
+      ],
+      "title": "AnalysisResult",
+      "type": "object",
+      "x-boardtrace-model": "AnalysisResult"
+    },
+    "AnalysisStatus": {
+      "enum": [
+        "NONE",
+        "NOT_STARTED",
+        "ANALYZING",
+        "DONE",
+        "FAILED",
+        "UNKNOWN"
+      ],
+      "title": "AnalysisStatus",
+      "type": "string"
+    },
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Created At",
+          "type": "string"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "pattern": "^[^./\\\\:\\x00-\\x1f][^/\\\\:\\x00-\\x1f]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "mime": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "application/json",
+            "application/pdf",
+            "text/plain",
+            "text/markdown",
+            "text/csv",
+            "application/zip"
+          ],
+          "title": "Mime",
+          "type": "string"
+        },
+        "project_revision": {
+          "anyOf": [
+            {
+              "maxLength": 71,
+              "minLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Project Revision"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "source": {
+          "enum": [
+            "user_upload",
+            "eda_capture",
+            "report",
+            "mock"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "artifact_id",
+        "session_id",
+        "mime",
+        "size_bytes",
+        "sha256",
+        "project_revision",
+        "data_mode",
+        "source",
+        "created_at"
+      ],
+      "title": "Artifact",
+      "type": "object",
+      "x-boardtrace-model": "Artifact"
+    },
+    "AttachmentRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_revision": {
+          "anyOf": [
+            {
+              "maxLength": 71,
+              "minLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Project Revision"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "project_revision"
+      ],
+      "title": "AttachmentRequest",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "label": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "rule_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "state": {
+          "enum": [
+            "suspected",
+            "supported",
+            "weakened",
+            "excluded",
+            "confirmed",
+            "unresolved"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "label",
+        "priority",
+        "state",
+        "rule_ids",
+        "evidence_ids"
+      ],
+      "title": "Candidate",
+      "type": "object",
+      "x-boardtrace-model": "Candidate"
+    },
+    "CandidateUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "contradicts": {
+          "items": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "title": "Contradicts",
+          "type": "array"
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "suspected",
+            "supported",
+            "weakened",
+            "excluded",
+            "confirmed",
+            "unresolved"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "supports": {
+          "items": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "title": "Supports",
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "state",
+        "priority",
+        "supports",
+        "contradicts",
+        "reason"
+      ],
+      "title": "CandidateUpdate",
+      "type": "object",
+      "x-boardtrace-model": "CandidateUpdate"
+    },
+    "CaptureRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "authorization_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Authorization Id",
+          "type": "string"
+        },
+        "capabilities": {
+          "items": {
+            "enum": [
+              "schematic",
+              "netlist",
+              "bom",
+              "pcb",
+              "locations"
+            ],
+            "type": "string"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "expected_session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Expected Session Revision",
+          "type": "integer"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "expected_session_revision",
+        "authorization_id",
+        "capabilities"
+      ],
+      "title": "CaptureRequest",
+      "type": "object"
+    },
+    "CircuitMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "board_revision": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Board Revision"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "cli_version": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cli Version"
+        },
+        "eda_version": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Eda Version"
+        },
+        "project_name": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Project Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_name",
+        "eda_version",
+        "cli_version",
+        "board_revision",
+        "captured_at"
+      ],
+      "title": "CircuitMetadata",
+      "type": "object"
+    },
+    "CircuitSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "completeness": {
+          "enum": [
+            "complete",
+            "partial"
+          ],
+          "title": "Completeness",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/$defs/CircuitMetadata"
+        },
+        "nets": {
+          "items": {
+            "$ref": "#/$defs/Net"
+          },
+          "title": "Nets",
+          "type": "array"
+        },
+        "pcb_locations": {
+          "items": {
+            "$ref": "#/$defs/PcbLocation"
+          },
+          "title": "Pcb Locations",
+          "type": "array"
+        },
+        "pins": {
+          "items": {
+            "$ref": "#/$defs/Pin"
+          },
+          "title": "Pins",
+          "type": "array"
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "eda_cli",
+            "offline_copy",
+            "user_export",
+            "mock"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "visual_refs": {
+          "items": {
+            "$ref": "#/$defs/VisualReference"
+          },
+          "title": "Visual Refs",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "snapshot_id",
+        "session_id",
+        "source",
+        "data_mode",
+        "project_revision",
+        "completeness",
+        "metadata",
+        "components",
+        "pins",
+        "nets",
+        "pcb_locations",
+        "visual_refs",
+        "warnings",
+        "provenance"
+      ],
+      "title": "CircuitSnapshot",
+      "type": "object",
+      "x-boardtrace-model": "CircuitSnapshot"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "begin_ack_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Begin Ack At"
+        },
+        "claim_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "claimed_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Claimed At",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "lease_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Lease Revision",
+          "type": "integer"
+        },
+        "owner_instance": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Instance",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "CLAIMED",
+            "PROCESSING",
+            "EXPIRED",
+            "RELEASED",
+            "COMMITTED",
+            "CANCELLED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "claim_id",
+        "session_id",
+        "event_id",
+        "owner_instance",
+        "lease_revision",
+        "claimed_at",
+        "expires_at",
+        "status"
+      ],
+      "title": "Claim",
+      "type": "object",
+      "x-boardtrace-model": "Claim"
+    },
+    "ClaimAction": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "expected_lease_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Expected Lease Revision",
+          "type": "integer"
+        },
+        "owner_instance": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Instance",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "event_id",
+        "claim_id",
+        "owner_instance",
+        "expected_lease_revision"
+      ],
+      "title": "ClaimAction",
+      "type": "object"
+    },
+    "ClaimGrant": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/Claim"
+        },
+        "event": {
+          "$ref": "#/$defs/StoredEvent"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceSnapshot"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "claim",
+        "event",
+        "evidence"
+      ],
+      "title": "ClaimGrant",
+      "type": "object",
+      "x-boardtrace-model": "ClaimGrant"
+    },
+    "ClaimRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "owner_instance": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Instance",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "event_id",
+        "owner_instance"
+      ],
+      "title": "ClaimRequest",
+      "type": "object"
+    },
+    "CommittedAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "committed_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Committed At",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "published_plan_version": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published Plan Version"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Session Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis_id",
+        "event_id",
+        "session_revision",
+        "committed_at",
+        "published_plan_version"
+      ],
+      "title": "CommittedAnalysis",
+      "type": "object"
+    },
+    "Component": {
+      "additionalProperties": false,
+      "properties": {
+        "package": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Package"
+        },
+        "part_number": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Part Number"
+        },
+        "pin_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Pin Ids",
+          "type": "array"
+        },
+        "refdes": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Refdes",
+          "type": "string"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Ref"
+        }
+      },
+      "required": [
+        "refdes",
+        "part_number",
+        "package",
+        "pin_ids",
+        "source_ref"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "CreateSession": {
+      "additionalProperties": false,
+      "properties": {
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "user_request": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "User Request",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "user_request",
+        "data_mode"
+      ],
+      "title": "CreateSession",
+      "type": "object"
+    },
+    "CreatedSession": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session": {
+          "$ref": "#/$defs/SessionView"
+        },
+        "workspace_url": {
+          "maxLength": 47,
+          "minLength": 47,
+          "pattern": "^/workspace/[0-9a-f-]{36}$",
+          "title": "Workspace Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session",
+        "workspace_url"
+      ],
+      "title": "CreatedSession",
+      "type": "object",
+      "x-boardtrace-model": "CreatedSession"
+    },
+    "Draft": {
+      "additionalProperties": false,
+      "properties": {
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "draft_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Draft Revision",
+          "type": "integer"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "plan_version": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Plan Version",
+          "type": "integer"
+        },
+        "project_revision": {
+          "anyOf": [
+            {
+              "maxLength": 71,
+              "minLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Project Revision"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/TaskResult"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Stage Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "stage_id",
+        "plan_version",
+        "project_revision",
+        "data_mode",
+        "draft_revision",
+        "results"
+      ],
+      "title": "Draft",
+      "type": "object",
+      "x-boardtrace-model": "Draft"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_REQUEST",
+            "VERSION_MISMATCH",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "STALE_PLAN",
+            "STALE_DRAFT",
+            "STALE_SESSION",
+            "STALE_PROJECT",
+            "INVALID_TRANSITION",
+            "SAFETY_BLOCKED",
+            "SUBMISSION_CONFLICT",
+            "IDEMPOTENCY_CONFLICT",
+            "FEEDBACK_IN_PROGRESS",
+            "WAIT_ALREADY_ACTIVE",
+            "EVENT_ALREADY_CLAIMED",
+            "CLAIM_EXPIRED",
+            "ANALYSIS_ALREADY_COMMITTED",
+            "EDA_NOT_AVAILABLE",
+            "EDA_PARTIAL_DATA",
+            "MCP_TIMEOUT",
+            "NOT_SUPPORTED",
+            "PAYLOAD_TOO_LARGE",
+            "UNSUPPORTED_MEDIA_TYPE",
+            "SERVICE_UNAVAILABLE",
+            "INTERNAL_ERROR"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "current_revision": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Revision"
+        },
+        "details": {
+          "items": {
+            "$ref": "#/$defs/ErrorDetail"
+          },
+          "title": "Details",
+          "type": "array"
+        },
+        "message": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "code",
+        "message",
+        "retryable",
+        "details",
+        "current_revision"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "ErrorDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "reason": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ErrorDetail",
+      "type": "object"
+    },
+    "EventStatus": {
+      "enum": [
+        "QUEUED",
+        "CLAIMED",
+        "PROCESSING",
+        "DONE",
+        "CANCELLED"
+      ],
+      "title": "EventStatus",
+      "type": "string"
+    },
+    "EventType": {
+      "enum": [
+        "intake_submission",
+        "interim_consultation",
+        "stage_submission",
+        "repair_feedback",
+        "verification_feedback",
+        "safety_stop"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "EvidenceSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "content_digest": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Digest",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "evidence_snapshot_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Evidence Snapshot Id",
+          "type": "string"
+        },
+        "frozen_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Frozen At",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "submitted": {
+          "$ref": "#/$defs/FeedbackEvent"
+        }
+      },
+      "required": [
+        "schema_version",
+        "evidence_snapshot_id",
+        "event_id",
+        "submitted",
+        "frozen_at",
+        "content_digest"
+      ],
+      "title": "EvidenceSnapshot",
+      "type": "object"
+    },
+    "Expected": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "source_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "unknown",
+            "qualitative",
+            "range"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "description",
+        "source_ids"
+      ],
+      "title": "Expected",
+      "type": "object",
+      "x-boardtrace-model": "Expected"
+    },
+    "FailureMode": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Effect",
+          "type": "string"
+        },
+        "mode": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "effect"
+      ],
+      "title": "FailureMode",
+      "type": "object"
+    },
+    "FeedbackEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "draft_revision": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Draft Revision"
+        },
+        "event_type": {
+          "$ref": "#/$defs/EventType"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "plan_version": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Plan Version"
+        },
+        "project_revision": {
+          "anyOf": [
+            {
+              "maxLength": 71,
+              "minLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Project Revision"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/TaskResult"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage Id"
+        },
+        "submission_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Submission Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "stage_id",
+        "plan_version",
+        "project_revision",
+        "draft_revision",
+        "data_mode",
+        "submission_id",
+        "event_type",
+        "results"
+      ],
+      "title": "FeedbackEvent",
+      "type": "object",
+      "x-boardtrace-model": "FeedbackEvent"
+    },
+    "Field": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Field Id",
+          "type": "string"
+        },
+        "help_text": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Help Text"
+        },
+        "label": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 8000,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Options"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "single_select",
+            "multi_select",
+            "number",
+            "measurement",
+            "text",
+            "textarea",
+            "checkbox",
+            "attachment",
+            "readonly",
+            "visual_reference"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "field_id",
+        "label",
+        "type",
+        "required"
+      ],
+      "title": "Field",
+      "type": "object",
+      "x-boardtrace-model": "Field"
+    },
+    "FunctionModule": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "enum": [
+            "confirmed",
+            "tentative",
+            "unknown"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "label": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "module_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Module Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "module_id",
+        "label",
+        "members",
+        "confidence",
+        "evidence_refs"
+      ],
+      "title": "FunctionModule",
+      "type": "object"
+    },
+    "FunctionalDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "enum": [
+            "supply",
+            "signal",
+            "control",
+            "feedback",
+            "unknown"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "source_module": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Source Module",
+          "type": "string"
+        },
+        "target_module": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Target Module",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_module",
+        "target_module",
+        "relation"
+      ],
+      "title": "FunctionalDependency",
+      "type": "object"
+    },
+    "GraphEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "belongs_to",
+            "connects"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "target"
+      ],
+      "title": "GraphEdge",
+      "type": "object"
+    },
+    "GraphNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "component",
+            "pin",
+            "net"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ],
+      "title": "GraphNode",
+      "type": "object"
+    },
+    "GraphQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "default": 1,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "focus": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focus"
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "query": {
+          "enum": [
+            "topology",
+            "neighborhood",
+            "modules"
+          ],
+          "title": "Query",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "snapshot_id",
+        "project_revision",
+        "query"
+      ],
+      "title": "GraphQuery",
+      "type": "object"
+    },
+    "GraphView": {
+      "additionalProperties": false,
+      "properties": {
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/FunctionalDependency"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/GraphEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "modules": {
+          "items": {
+            "$ref": "#/$defs/FunctionModule"
+          },
+          "title": "Modules",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/GraphNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "snapshot_id",
+        "project_revision",
+        "data_mode",
+        "nodes",
+        "edges",
+        "modules",
+        "dependencies",
+        "warnings"
+      ],
+      "title": "GraphView",
+      "type": "object",
+      "x-boardtrace-model": "GraphView"
+    },
+    "Health": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "server_now": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Server Now",
+          "type": "string"
+        },
+        "service": {
+          "const": "boardtrace",
+          "title": "Service",
+          "type": "string"
+        },
+        "service_version": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Service Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "degraded",
+            "starting"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "service",
+        "service_version",
+        "status",
+        "server_now"
+      ],
+      "title": "Health",
+      "type": "object"
+    },
+    "HistoryPage": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/StagePlan"
+              },
+              {
+                "$ref": "#/$defs/EvidenceSnapshot"
+              },
+              {
+                "$ref": "#/$defs/StoredEvent"
+              },
+              {
+                "$ref": "#/$defs/AnalysisResult"
+              },
+              {
+                "$ref": "#/$defs/Artifact"
+              }
+            ]
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]{1,256}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Session Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "items",
+        "next_cursor",
+        "session_revision"
+      ],
+      "title": "HistoryPage",
+      "type": "object"
+    },
+    "ImportProject": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Id"
+        },
+        "authorization_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Authorization Id"
+        },
+        "confirmed_board_revision": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Confirmed Board Revision",
+          "type": "string"
+        },
+        "expected_session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Expected Session Revision",
+          "type": "integer"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "authorized_copy",
+            "uploaded_export"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "expected_session_revision",
+        "source",
+        "authorization_id",
+        "artifact_id",
+        "confirmed_board_revision"
+      ],
+      "title": "ImportProject",
+      "type": "object",
+      "x-boardtrace-model": "ImportProject"
+    },
+    "ImportedProject": {
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/ProjectBinding"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Session Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "project",
+        "session_revision"
+      ],
+      "title": "ImportedProject",
+      "type": "object"
+    },
+    "KnowledgeQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "available_instruments": {
+          "items": {
+            "enum": [
+              "visual",
+              "multimeter",
+              "bench_supply",
+              "oscilloscope",
+              "logic_analyzer",
+              "function_generator",
+              "thermal_probe",
+              "serial"
+            ],
+            "type": "string"
+          },
+          "title": "Available Instruments",
+          "type": "array"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "max_risk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Risk"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "module": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module"
+        },
+        "query": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Query",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "query",
+        "tags",
+        "available_instruments",
+        "data_mode"
+      ],
+      "title": "KnowledgeQuery",
+      "type": "object"
+    },
+    "KnowledgeResult": {
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/Rule"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceCitation"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "rules",
+        "sources"
+      ],
+      "title": "KnowledgeResult",
+      "type": "object",
+      "x-boardtrace-model": "KnowledgeResult"
+    },
+    "LocationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/$defs/PcbLocation"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "visuals": {
+          "items": {
+            "$ref": "#/$defs/VisualReference"
+          },
+          "title": "Visuals",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "snapshot_id",
+        "project_revision",
+        "data_mode",
+        "locations",
+        "visuals",
+        "warnings"
+      ],
+      "title": "LocationResult",
+      "type": "object",
+      "x-boardtrace-model": "LocationResult"
+    },
+    "ManualResume": {
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "title": "ManualResume",
+      "type": "string"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_text": {
+          "maxLength": 8000,
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "state": {
+          "enum": [
+            "measured",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "state",
+        "value",
+        "unit",
+        "raw_text"
+      ],
+      "title": "Measurement",
+      "type": "object",
+      "x-boardtrace-model": "Measurement"
+    },
+    "Net": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "pin_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Pin Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "pin_ids"
+      ],
+      "title": "Net",
+      "type": "object"
+    },
+    "NormalModel": {
+      "additionalProperties": false,
+      "properties": {
+        "calculator_id": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calculator Id"
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Formula"
+        },
+        "validity": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Validity",
+          "type": "array"
+        }
+      },
+      "required": [
+        "calculator_id",
+        "formula",
+        "validity"
+      ],
+      "title": "NormalModel",
+      "type": "object"
+    },
+    "ObservedConditions": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "instrument_setting": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instrument Setting"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "reference_net": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Net"
+        }
+      },
+      "title": "ObservedConditions",
+      "type": "object"
+    },
+    "PauseRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "pause",
+            "resume"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "expected_session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Expected Session Revision",
+          "type": "integer"
+        },
+        "reason": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "safety_review_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safety Review Id"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "expected_session_revision",
+        "action",
+        "reason"
+      ],
+      "title": "PauseRequest",
+      "type": "object"
+    },
+    "PcbLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Id"
+        },
+        "coordinate_frame": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinate Frame"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
+        "mapping_status": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "ambiguous",
+            "inaccessible"
+          ],
+          "title": "Mapping Status",
+          "type": "string"
+        },
+        "pad_id": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pad Id"
+        },
+        "pin_number": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Pin Number",
+          "type": "string"
+        },
+        "refdes": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Refdes",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom",
+            "inner",
+            "unknown"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "mm",
+                "mil",
+                "um"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Y"
+        }
+      },
+      "required": [
+        "refdes",
+        "pin_number",
+        "pad_id",
+        "side",
+        "x",
+        "y",
+        "unit",
+        "coordinate_frame",
+        "mapping_status",
+        "artifact_id"
+      ],
+      "title": "PcbLocation",
+      "type": "object",
+      "x-boardtrace-model": "PcbLocation"
+    },
+    "PendingFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/StoredEvent"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "manual_resume_required": {
+          "$ref": "#/$defs/ManualResume"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]{1,256}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        },
+        "resume_hint": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resume Hint"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "items",
+        "next_cursor",
+        "manual_resume_required",
+        "resume_hint"
+      ],
+      "title": "PendingFeedback",
+      "type": "object",
+      "x-boardtrace-model": "PendingFeedback"
+    },
+    "Phase": {
+      "enum": [
+        "INTAKE",
+        "DESIGN_REVIEW",
+        "PHYSICAL_TEST",
+        "REPAIR",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "Pin": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "net_id": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Net Id"
+        },
+        "pin_name": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pin Name"
+        },
+        "pin_number": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Pin Number",
+          "type": "string"
+        },
+        "refdes": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Refdes",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "unknown",
+            "power",
+            "ground",
+            "input",
+            "output",
+            "bidirectional",
+            "passive"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Ref"
+        }
+      },
+      "required": [
+        "id",
+        "refdes",
+        "pin_number",
+        "pin_name",
+        "net_id",
+        "role",
+        "source_ref"
+      ],
+      "title": "Pin",
+      "type": "object"
+    },
+    "PowerState": {
+      "enum": [
+        "NOT_APPLICABLE",
+        "OFF_AND_SAFE",
+        "ON_CURRENT_LIMITED",
+        "UNKNOWN"
+      ],
+      "title": "PowerState",
+      "type": "string"
+    },
+    "ProjectBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "eda_cli",
+            "offline_copy",
+            "user_export",
+            "mock"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Snapshot Id"
+        }
+      },
+      "required": [
+        "name",
+        "project_revision",
+        "snapshot_id",
+        "mode"
+      ],
+      "title": "ProjectBinding",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Id"
+        },
+        "detail": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "schematic",
+            "netlist",
+            "bom",
+            "pcb",
+            "user_image",
+            "mock"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_ref": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_ref",
+        "kind",
+        "artifact_id",
+        "detail"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "PublishPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Expected Session Revision",
+          "type": "integer"
+        },
+        "plan": {
+          "$ref": "#/$defs/StagePlan"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "expected_session_revision",
+        "plan"
+      ],
+      "title": "PublishPlan",
+      "type": "object"
+    },
+    "PublishedPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/StagePlan"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Session Revision",
+          "type": "integer"
+        },
+        "workspace_url": {
+          "maxLength": 47,
+          "minLength": 47,
+          "pattern": "^/workspace/[0-9a-f-]{36}$",
+          "title": "Workspace Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "plan",
+        "session_revision",
+        "workspace_url"
+      ],
+      "title": "PublishedPlan",
+      "type": "object",
+      "x-boardtrace-model": "PublishedPlan"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_status": {
+          "$ref": "#/$defs/AnalysisStatus"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_status": {
+          "$ref": "#/$defs/EventStatus"
+        },
+        "evidence_snapshot_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Evidence Snapshot Id",
+          "type": "string"
+        },
+        "manual_resume_required": {
+          "$ref": "#/$defs/ManualResume"
+        },
+        "resume_hint": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resume Hint"
+        },
+        "saved_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Saved At",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Session Revision",
+          "type": "integer"
+        },
+        "submission_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Submission Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "submission_id",
+        "event_id",
+        "evidence_snapshot_id",
+        "event_status",
+        "analysis_status",
+        "session_revision",
+        "saved_at",
+        "data_mode",
+        "manual_resume_required"
+      ],
+      "title": "Receipt",
+      "type": "object",
+      "x-boardtrace-model": "Receipt"
+    },
+    "ReleaseClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "expected_lease_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Expected Lease Revision",
+          "type": "integer"
+        },
+        "owner_instance": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Instance",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "cancelled",
+            "failed",
+            "user_requested"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "event_id",
+        "claim_id",
+        "owner_instance",
+        "expected_lease_revision",
+        "reason"
+      ],
+      "title": "ReleaseClaim",
+      "type": "object"
+    },
+    "ReportRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Session Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "session_revision"
+      ],
+      "title": "ReportRequest",
+      "type": "object"
+    },
+    "ReportResult": {
+      "additionalProperties": false,
+      "properties": {
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "json_artifact_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Json Artifact Id",
+          "type": "string"
+        },
+        "markdown_artifact_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Markdown Artifact Id",
+          "type": "string"
+        },
+        "report_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Session Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "report_id",
+        "session_id",
+        "session_revision",
+        "markdown_artifact_id",
+        "json_artifact_id",
+        "data_mode"
+      ],
+      "title": "ReportResult",
+      "type": "object"
+    },
+    "Risk": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "UNKNOWN"
+      ],
+      "title": "Risk",
+      "type": "string"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "applies_if": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Applies If",
+          "type": "array"
+        },
+        "candidate_priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "context_dependent"
+          ],
+          "title": "Candidate Priority",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "component",
+            "topology",
+            "symptom",
+            "failure_mode",
+            "test_method",
+            "safety",
+            "instrument",
+            "repair_verification"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "failure_modes": {
+          "items": {
+            "$ref": "#/$defs/FailureMode"
+          },
+          "title": "Failure Modes",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "module": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Module",
+          "type": "string"
+        },
+        "normal_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalModel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requires": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "review_state": {
+          "enum": [
+            "verified_source",
+            "needs_review",
+            "deprecated"
+          ],
+          "title": "Review State",
+          "type": "string"
+        },
+        "rule_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "symptoms": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Symptoms",
+          "type": "array"
+        },
+        "test_templates": {
+          "items": {
+            "$ref": "#/$defs/TestTemplate"
+          },
+          "title": "Test Templates",
+          "type": "array"
+        },
+        "version": {
+          "maxLength": 8000,
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "rule_id",
+        "version",
+        "module",
+        "category",
+        "symptoms",
+        "applies_if",
+        "requires",
+        "normal_model",
+        "failure_modes",
+        "test_templates",
+        "candidate_priority",
+        "source_ids",
+        "review_state",
+        "limitations",
+        "data_mode"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "RunState": {
+      "enum": [
+        "PLANNING",
+        "AWAITING_USER",
+        "FEEDBACK_QUEUED",
+        "ANALYZING",
+        "PAUSED",
+        "SAFETY_STOPPED",
+        "FINISHED"
+      ],
+      "title": "RunState",
+      "type": "string"
+    },
+    "SessionPage": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/SessionView"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]{1,256}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "items",
+        "next_cursor"
+      ],
+      "title": "SessionPage",
+      "type": "object"
+    },
+    "SessionView": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_status": {
+          "$ref": "#/$defs/AnalysisStatus"
+        },
+        "begin_ack_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Begin Ack At"
+        },
+        "candidate_summary": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Candidate Summary",
+          "type": "array"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "finish_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "RESOLVED",
+                "UNRESOLVED",
+                "USER_STOPPED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finish Reason"
+        },
+        "latest_advice": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Latest Advice"
+        },
+        "manual_resume_required": {
+          "$ref": "#/$defs/ManualResume"
+        },
+        "pending_event_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pending Event Id"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "plan_version": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Plan Version"
+        },
+        "project": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resume_hint": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resume Hint"
+        },
+        "run_state": {
+          "$ref": "#/$defs/RunState"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Session Revision",
+          "type": "integer"
+        },
+        "stage_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage Id"
+        },
+        "wait": {
+          "$ref": "#/$defs/WaitState"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "session_revision",
+        "data_mode",
+        "phase",
+        "run_state",
+        "project",
+        "stage_id",
+        "plan_version",
+        "wait",
+        "pending_event_id",
+        "analysis_status",
+        "candidate_summary",
+        "latest_advice",
+        "manual_resume_required"
+      ],
+      "title": "SessionView",
+      "type": "object",
+      "x-boardtrace-model": "SessionView"
+    },
+    "SnapshotChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Session Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "session_revision"
+      ],
+      "title": "SnapshotChanged",
+      "type": "object"
+    },
+    "SourceCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Id"
+        },
+        "locator": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Locator",
+          "type": "string"
+        },
+        "publisher": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Publisher",
+          "type": "string"
+        },
+        "review_state": {
+          "enum": [
+            "verified_source",
+            "needs_review",
+            "deprecated"
+          ],
+          "title": "Review State",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "pattern": "^https://[A-Za-z0-9.-]+([:/?#][^\\s@]*)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "publisher",
+        "revision",
+        "locator",
+        "url",
+        "artifact_id",
+        "review_state"
+      ],
+      "title": "SourceCitation",
+      "type": "object",
+      "x-boardtrace-model": "SourceCitation"
+    },
+    "StagePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "INTAKE",
+            "DESIGN_REVIEW",
+            "PHYSICAL_TEST",
+            "REPAIR",
+            "VERIFY",
+            "REPORT"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "plan_version": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Plan Version",
+          "type": "integer"
+        },
+        "project_revision": {
+          "anyOf": [
+            {
+              "maxLength": 71,
+              "minLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Project Revision"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "submit_policy": {
+          "$ref": "#/$defs/SubmitPolicy"
+        },
+        "summary": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "minItems": 1,
+          "title": "Tasks",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "stage_id",
+        "plan_version",
+        "project_revision",
+        "data_mode",
+        "phase",
+        "title",
+        "summary",
+        "candidates",
+        "tasks",
+        "submit_policy"
+      ],
+      "title": "StagePlan",
+      "type": "object",
+      "x-boardtrace-model": "StagePlan"
+    },
+    "StoredEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Created At",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_status": {
+          "$ref": "#/$defs/EventStatus"
+        },
+        "evidence_snapshot_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Evidence Snapshot Id",
+          "type": "string"
+        },
+        "feedback": {
+          "$ref": "#/$defs/FeedbackEvent"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sequence": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "event_id",
+        "feedback",
+        "evidence_snapshot_id",
+        "event_status",
+        "sequence",
+        "created_at"
+      ],
+      "title": "StoredEvent",
+      "type": "object"
+    },
+    "SubmitPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_interim": {
+          "title": "Allow Interim",
+          "type": "boolean"
+        },
+        "require_resolved_required_tasks": {
+          "const": true,
+          "title": "Require Resolved Required Tasks",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allow_interim",
+        "require_resolved_required_tasks"
+      ],
+      "title": "SubmitPolicy",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "block_reason": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Reason"
+        },
+        "candidate_ids": {
+          "items": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "title": "Candidate Ids",
+          "type": "array"
+        },
+        "capability_status": {
+          "enum": [
+            "available",
+            "unknown",
+            "unavailable",
+            "not_implemented"
+          ],
+          "title": "Capability Status",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "depends_on": {
+          "items": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "expected": {
+          "$ref": "#/$defs/Expected"
+        },
+        "input_fields": {
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "title": "Input Fields",
+          "type": "array"
+        },
+        "instructions": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Instructions",
+          "type": "array"
+        },
+        "instrument": {
+          "items": {
+            "enum": [
+              "visual",
+              "multimeter",
+              "bench_supply",
+              "oscilloscope",
+              "logic_analyzer",
+              "function_generator",
+              "thermal_probe",
+              "serial"
+            ],
+            "type": "string"
+          },
+          "title": "Instrument",
+          "type": "array"
+        },
+        "instrument_setting": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instrument Setting"
+        },
+        "kind": {
+          "enum": [
+            "questionnaire",
+            "visual_inspection",
+            "measurement",
+            "functional_check"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "measurement_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "resistance",
+                "continuity",
+                "dc_voltage",
+                "ac_voltage",
+                "current",
+                "waveform",
+                "frequency",
+                "temperature",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measurement Kind"
+        },
+        "on_abnormal": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Abnormal"
+        },
+        "power_state": {
+          "$ref": "#/$defs/PowerState"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/Risk"
+        },
+        "safety_prerequisites": {
+          "items": {
+            "enum": [
+              "DISCONNECTED",
+              "STORED_ENERGY_SAFE",
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Prerequisites",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "BLOCKED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "test_point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestPoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "visual_refs": {
+          "items": {
+            "$ref": "#/$defs/VisualReference"
+          },
+          "title": "Visual Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task_id",
+        "title",
+        "kind",
+        "status",
+        "candidate_ids",
+        "required",
+        "depends_on",
+        "instrument",
+        "capability_status",
+        "power_state",
+        "risk_level",
+        "safety_prerequisites",
+        "test_point",
+        "conditions",
+        "instructions",
+        "expected",
+        "input_fields",
+        "visual_refs"
+      ],
+      "title": "Task",
+      "type": "object",
+      "x-boardtrace-model": "Task"
+    },
+    "TaskResult": {
+      "additionalProperties": false,
+      "properties": {
+        "attachment_ids": {
+          "items": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "title": "Attachment Ids",
+          "type": "array"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObservedConditions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confirmed_safety": {
+          "default": [],
+          "items": {
+            "enum": [
+              "DISCONNECTED",
+              "STORED_ENERGY_SAFE",
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ],
+            "type": "string"
+          },
+          "title": "Confirmed Safety",
+          "type": "array"
+        },
+        "instrument": {
+          "anyOf": [
+            {
+              "enum": [
+                "visual",
+                "multimeter",
+                "bench_supply",
+                "oscilloscope",
+                "logic_analyzer",
+                "function_generator",
+                "thermal_probe",
+                "serial"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instrument"
+        },
+        "power_state": {
+          "$ref": "#/$defs/PowerState"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "unanswered",
+            "normal",
+            "abnormal",
+            "unknown",
+            "unavailable",
+            "skipped",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "values": {
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Measurement"
+                },
+                {
+                  "items": {
+                    "maxLength": 8000,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "maxLength": 8000,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "propertyNames": {
+            "maxLength": 96
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "task_id",
+        "status",
+        "values",
+        "power_state",
+        "attachment_ids"
+      ],
+      "title": "TaskResult",
+      "type": "object",
+      "x-boardtrace-model": "TaskResult"
+    },
+    "TestPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "mapping_status": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "ambiguous",
+            "inaccessible"
+          ],
+          "title": "Mapping Status",
+          "type": "string"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Net"
+        },
+        "pin": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pin"
+        },
+        "refdes": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refdes"
+        },
+        "reference_net": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Net"
+        }
+      },
+      "required": [
+        "refdes",
+        "pin",
+        "net",
+        "mapping_status"
+      ],
+      "title": "TestPoint",
+      "type": "object",
+      "x-boardtrace-model": "TestPoint"
+    },
+    "TestTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "items": {
+            "enum": [
+              "visual",
+              "multimeter",
+              "bench_supply",
+              "oscilloscope",
+              "logic_analyzer",
+              "function_generator",
+              "thermal_probe",
+              "serial"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Instrument",
+          "type": "array"
+        },
+        "power_state": {
+          "$ref": "#/$defs/PowerState"
+        },
+        "requires_safety_gate": {
+          "const": true,
+          "title": "Requires Safety Gate",
+          "type": "boolean"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/Risk"
+        },
+        "safety_prerequisites": {
+          "items": {
+            "enum": [
+              "DISCONNECTED",
+              "STORED_ENERGY_SAFE",
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Prerequisites",
+          "type": "array"
+        },
+        "template_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Template Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_id",
+        "instrument",
+        "power_state",
+        "risk_level",
+        "safety_prerequisites",
+        "requires_safety_gate"
+      ],
+      "title": "TestTemplate",
+      "type": "object"
+    },
+    "Unit": {
+      "enum": [
+        "V",
+        "mV",
+        "uV",
+        "A",
+        "mA",
+        "uA",
+        "ohm",
+        "kohm",
+        "Mohm",
+        "F",
+        "uF",
+        "nF",
+        "pF",
+        "Hz",
+        "kHz",
+        "MHz",
+        "s",
+        "ms",
+        "us",
+        "degC",
+        "%",
+        "1"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "VisualOverlay": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_frame": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Coordinate Frame",
+          "type": "string"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Layer"
+        },
+        "point": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Point",
+          "type": "array"
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom",
+            "inner",
+            "schematic"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "transform": {
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Transform",
+          "type": "array"
+        }
+      },
+      "required": [
+        "coordinate_frame",
+        "side",
+        "layer",
+        "transform",
+        "point"
+      ],
+      "title": "VisualOverlay",
+      "type": "object"
+    },
+    "VisualReference": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "mapping_status": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "ambiguous",
+            "inaccessible"
+          ],
+          "title": "Mapping Status",
+          "type": "string"
+        },
+        "overlay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VisualOverlay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "project_revision",
+        "mapping_status",
+        "label"
+      ],
+      "title": "VisualReference",
+      "type": "object",
+      "x-boardtrace-model": "VisualReference"
+    },
+    "WaitRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "desired_wait_sec": {
+          "maximum": 90,
+          "minimum": 0,
+          "title": "Desired Wait Sec",
+          "type": "number"
+        },
+        "host_timeout_sec": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Host Timeout Sec"
+        },
+        "host_timeout_source": {
+          "enum": [
+            "installer_verified",
+            "project_verified",
+            "measured",
+            "unknown"
+          ],
+          "title": "Host Timeout Source",
+          "type": "string"
+        },
+        "owner_instance": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Instance",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "wait_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Wait Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "wait_id",
+        "owner_instance",
+        "desired_wait_sec",
+        "host_timeout_sec",
+        "host_timeout_source"
+      ],
+      "title": "WaitRequest",
+      "type": "object",
+      "x-boardtrace-model": "WaitRequest"
+    },
+    "WaitResult": {
+      "additionalProperties": false,
+      "properties": {
+        "grant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimGrant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manual_resume_required": {
+          "$ref": "#/$defs/ManualResume"
+        },
+        "outcome": {
+          "enum": [
+            "event",
+            "timeout",
+            "cancelled",
+            "manual_required"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "resume_hint": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resume Hint"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "wait": {
+          "$ref": "#/$defs/WaitState"
+        }
+      },
+      "required": [
+        "schema_version",
+        "outcome",
+        "wait",
+        "grant",
+        "manual_resume_required",
+        "resume_hint"
+      ],
+      "title": "WaitResult",
+      "type": "object",
+      "x-boardtrace-model": "WaitResult"
+    },
+    "WaitState": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline At"
+        },
+        "effective_wait_sec": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Wait Sec"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "server_now": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Server Now",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "state": {
+          "$ref": "#/$defs/WaitStatus"
+        },
+        "timeout_source": {
+          "enum": [
+            "installer_verified",
+            "project_verified",
+            "measured",
+            "conservative",
+            "unknown"
+          ],
+          "title": "Timeout Source",
+          "type": "string"
+        },
+        "wait_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wait Id"
+        }
+      },
+      "required": [
+        "schema_version",
+        "state",
+        "server_now",
+        "timeout_source"
+      ],
+      "title": "WaitState",
+      "type": "object",
+      "x-boardtrace-model": "WaitState"
+    },
+    "WaitStatus": {
+      "enum": [
+        "WAIT_ACTIVE",
+        "WAIT_EXPIRED",
+        "WAIT_UNKNOWN",
+        "WAIT_INACTIVE"
+      ],
+      "title": "WaitStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://boardtrace.invalid/contracts/1.0/bundle.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "AnalysisResult": {
+      "$ref": "#/$defs/AnalysisResult"
+    },
+    "Artifact": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "AttachmentRequest": {
+      "$ref": "#/$defs/AttachmentRequest"
+    },
+    "Candidate": {
+      "$ref": "#/$defs/Candidate"
+    },
+    "CaptureRequest": {
+      "$ref": "#/$defs/CaptureRequest"
+    },
+    "CircuitSnapshot": {
+      "$ref": "#/$defs/CircuitSnapshot"
+    },
+    "Claim": {
+      "$ref": "#/$defs/Claim"
+    },
+    "ClaimAction": {
+      "$ref": "#/$defs/ClaimAction"
+    },
+    "ClaimGrant": {
+      "$ref": "#/$defs/ClaimGrant"
+    },
+    "ClaimRequest": {
+      "$ref": "#/$defs/ClaimRequest"
+    },
+    "CommittedAnalysis": {
+      "$ref": "#/$defs/CommittedAnalysis"
+    },
+    "CreateSession": {
+      "$ref": "#/$defs/CreateSession"
+    },
+    "CreatedSession": {
+      "$ref": "#/$defs/CreatedSession"
+    },
+    "Draft": {
+      "$ref": "#/$defs/Draft"
+    },
+    "Error": {
+      "$ref": "#/$defs/Error"
+    },
+    "EvidenceSnapshot": {
+      "$ref": "#/$defs/EvidenceSnapshot"
+    },
+    "FeedbackEvent": {
+      "$ref": "#/$defs/FeedbackEvent"
+    },
+    "Field": {
+      "$ref": "#/$defs/Field"
+    },
+    "GraphQuery": {
+      "$ref": "#/$defs/GraphQuery"
+    },
+    "GraphView": {
+      "$ref": "#/$defs/GraphView"
+    },
+    "Health": {
+      "$ref": "#/$defs/Health"
+    },
+    "HistoryPage": {
+      "$ref": "#/$defs/HistoryPage"
+    },
+    "ImportProject": {
+      "$ref": "#/$defs/ImportProject"
+    },
+    "ImportedProject": {
+      "$ref": "#/$defs/ImportedProject"
+    },
+    "KnowledgeQuery": {
+      "$ref": "#/$defs/KnowledgeQuery"
+    },
+    "KnowledgeResult": {
+      "$ref": "#/$defs/KnowledgeResult"
+    },
+    "LocationResult": {
+      "$ref": "#/$defs/LocationResult"
+    },
+    "PauseRequest": {
+      "$ref": "#/$defs/PauseRequest"
+    },
+    "PendingFeedback": {
+      "$ref": "#/$defs/PendingFeedback"
+    },
+    "PublishPlan": {
+      "$ref": "#/$defs/PublishPlan"
+    },
+    "PublishedPlan": {
+      "$ref": "#/$defs/PublishedPlan"
+    },
+    "Receipt": {
+      "$ref": "#/$defs/Receipt"
+    },
+    "ReleaseClaim": {
+      "$ref": "#/$defs/ReleaseClaim"
+    },
+    "ReportRequest": {
+      "$ref": "#/$defs/ReportRequest"
+    },
+    "ReportResult": {
+      "$ref": "#/$defs/ReportResult"
+    },
+    "Rule": {
+      "$ref": "#/$defs/Rule"
+    },
+    "SessionPage": {
+      "$ref": "#/$defs/SessionPage"
+    },
+    "SessionView": {
+      "$ref": "#/$defs/SessionView"
+    },
+    "SnapshotChanged": {
+      "$ref": "#/$defs/SnapshotChanged"
+    },
+    "SourceCitation": {
+      "$ref": "#/$defs/SourceCitation"
+    },
+    "StagePlan": {
+      "$ref": "#/$defs/StagePlan"
+    },
+    "StoredEvent": {
+      "$ref": "#/$defs/StoredEvent"
+    },
+    "Task": {
+      "$ref": "#/$defs/Task"
+    },
+    "WaitRequest": {
+      "$ref": "#/$defs/WaitRequest"
+    },
+    "WaitResult": {
+      "$ref": "#/$defs/WaitResult"
+    },
+    "WaitState": {
+      "$ref": "#/$defs/WaitState"
+    }
+  },
+  "required": [
+    "AnalysisResult",
+    "Artifact",
+    "AttachmentRequest",
+    "Candidate",
+    "CaptureRequest",
+    "CircuitSnapshot",
+    "Claim",
+    "ClaimAction",
+    "ClaimGrant",
+    "ClaimRequest",
+    "CommittedAnalysis",
+    "CreateSession",
+    "CreatedSession",
+    "Draft",
+    "Error",
+    "EvidenceSnapshot",
+    "FeedbackEvent",
+    "Field",
+    "GraphQuery",
+    "GraphView",
+    "Health",
+    "HistoryPage",
+    "ImportProject",
+    "ImportedProject",
+    "KnowledgeQuery",
+    "KnowledgeResult",
+    "LocationResult",
+    "PauseRequest",
+    "PendingFeedback",
+    "PublishPlan",
+    "PublishedPlan",
+    "Receipt",
+    "ReleaseClaim",
+    "ReportRequest",
+    "ReportResult",
+    "Rule",
+    "SessionPage",
+    "SessionView",
+    "SnapshotChanged",
+    "SourceCitation",
+    "StagePlan",
+    "StoredEvent",
+    "Task",
+    "WaitRequest",
+    "WaitResult",
+    "WaitState"
+  ],
+  "title": "BoardTraceContracts",
+  "type": "object"
+}

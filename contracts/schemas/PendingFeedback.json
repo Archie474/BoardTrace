@@ -1,0 +1,5 @@
+{
+  "$id": "https://boardtrace.invalid/contracts/1.0/PendingFeedback.json",
+  "$ref": "bundle.json#/$defs/PendingFeedback",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

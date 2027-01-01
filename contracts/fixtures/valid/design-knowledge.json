@@ -1,0 +1,251 @@
+{
+  "artifact": {
+    "schema_version": "1.0",
+    "artifact_id": "00000000-0000-4000-8000-000000000061",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "mime": "image/png",
+    "size_bytes": 1024,
+    "sha256": "sha256:ec864fe99b539704b8872ac591067ef22d836a8d942087f2dba274b301ebe6e5",
+    "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+    "data_mode": "mock",
+    "source": "mock",
+    "created_at": "2027-01-01T08:00:00Z",
+    "display_name": "模拟示意图.png"
+  },
+  "circuit": {
+    "schema_version": "1.0",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "snapshot_id": "00000000-0000-4000-8000-000000000060",
+    "source": "mock",
+    "data_mode": "mock",
+    "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+    "completeness": "partial",
+    "metadata": {
+      "project_name": "DemoBoard",
+      "eda_version": null,
+      "cli_version": null,
+      "board_revision": null,
+      "captured_at": "2027-01-01T08:00:00Z"
+    },
+    "components": [
+      {
+        "refdes": "U2",
+        "part_number": null,
+        "package": null,
+        "pin_ids": [
+          "U2:1",
+          "U2:2"
+        ],
+        "source_ref": "mock:sch"
+      }
+    ],
+    "pins": [
+      {
+        "id": "U2:1",
+        "refdes": "U2",
+        "pin_number": "1",
+        "pin_name": null,
+        "net_id": "N1",
+        "role": "unknown",
+        "source_ref": "mock:sch"
+      },
+      {
+        "id": "U2:2",
+        "refdes": "U2",
+        "pin_number": "2",
+        "pin_name": null,
+        "net_id": null,
+        "role": "unknown",
+        "source_ref": "mock:sch"
+      }
+    ],
+    "nets": [
+      {
+        "id": "N1",
+        "name": "IN+",
+        "pin_ids": [
+          "U2:1"
+        ]
+      }
+    ],
+    "pcb_locations": [
+      {
+        "refdes": "U2",
+        "pin_number": "1",
+        "pad_id": null,
+        "side": "unknown",
+        "x": null,
+        "y": null,
+        "unit": null,
+        "coordinate_frame": null,
+        "mapping_status": "unknown",
+        "artifact_id": null
+      }
+    ],
+    "visual_refs": [],
+    "warnings": [
+      "模拟板未提供 PCB 定位"
+    ],
+    "provenance": [
+      {
+        "source_ref": "mock:sch",
+        "kind": "mock",
+        "artifact_id": null,
+        "detail": "合成拓扑"
+      }
+    ]
+  },
+  "graph": {
+    "schema_version": "1.0",
+    "snapshot_id": "00000000-0000-4000-8000-000000000060",
+    "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+    "data_mode": "mock",
+    "nodes": [
+      {
+        "id": "U2",
+        "kind": "component",
+        "label": "U2"
+      },
+      {
+        "id": "U2:1",
+        "kind": "pin",
+        "label": "引脚 1"
+      },
+      {
+        "id": "N1",
+        "kind": "net",
+        "label": "IN+"
+      }
+    ],
+    "edges": [
+      {
+        "source": "U2:1",
+        "target": "U2",
+        "kind": "belongs_to"
+      },
+      {
+        "source": "U2:1",
+        "target": "N1",
+        "kind": "connects"
+      }
+    ],
+    "modules": [
+      {
+        "module_id": "AMP",
+        "label": "模拟运放",
+        "members": [
+          "U2"
+        ],
+        "confidence": "tentative",
+        "evidence_refs": [
+          "mock:sch"
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "source_module": "AMP",
+        "target_module": "AMP",
+        "relation": "feedback"
+      }
+    ],
+    "warnings": []
+  },
+  "rule": {
+    "schema_version": "1.0",
+    "rule_id": "MOCK-OPAMP",
+    "version": "1.0",
+    "module": "opamp_noninverting",
+    "category": "topology",
+    "symptoms": [
+      "gain_error"
+    ],
+    "applies_if": [
+      "已确认负反馈"
+    ],
+    "requires": [
+      "Rf",
+      "Rg"
+    ],
+    "normal_model": {
+      "calculator_id": null,
+      "formula": "1+Rf/Rg",
+      "validity": [
+        "模拟线性工作区"
+      ]
+    },
+    "failure_modes": [
+      {
+        "mode": "feedback_resistance_wrong",
+        "effect": "模拟增益偏离"
+      }
+    ],
+    "test_templates": [],
+    "candidate_priority": "context_dependent",
+    "source_ids": [
+      "MOCK-SPEC"
+    ],
+    "review_state": "needs_review",
+    "limitations": [
+      "虚构来源用于契约测试"
+    ],
+    "data_mode": "mock"
+  },
+  "knowledge": {
+    "schema_version": "1.0",
+    "rules": [
+      {
+        "schema_version": "1.0",
+        "rule_id": "MOCK-OPAMP",
+        "version": "1.0",
+        "module": "opamp_noninverting",
+        "category": "topology",
+        "symptoms": [
+          "gain_error"
+        ],
+        "applies_if": [
+          "已确认负反馈"
+        ],
+        "requires": [
+          "Rf",
+          "Rg"
+        ],
+        "normal_model": {
+          "calculator_id": null,
+          "formula": "1+Rf/Rg",
+          "validity": [
+            "模拟线性工作区"
+          ]
+        },
+        "failure_modes": [
+          {
+            "mode": "feedback_resistance_wrong",
+            "effect": "模拟增益偏离"
+          }
+        ],
+        "test_templates": [],
+        "candidate_priority": "context_dependent",
+        "source_ids": [
+          "MOCK-SPEC"
+        ],
+        "review_state": "needs_review",
+        "limitations": [
+          "虚构来源用于契约测试"
+        ],
+        "data_mode": "mock"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "MOCK-SPEC",
+        "title": "模拟规格",
+        "publisher": "BoardTrace synthetic fixture",
+        "revision": "0.1",
+        "locator": "样例 1",
+        "url": "https://boardtrace.invalid/mock/spec",
+        "artifact_id": null,
+        "review_state": "needs_review"
+      }
+    ]
+  }
+}

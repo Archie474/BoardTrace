@@ -1,0 +1,854 @@
+{
+  "events": {
+    "intake": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000011",
+      "plan_version": 1,
+      "project_revision": null,
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000044",
+      "draft_revision": 3,
+      "event_type": "intake_submission",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000021",
+          "status": "normal",
+          "values": {
+            "symptom": "模拟无输出",
+            "instruments": [
+              "multimeter"
+            ],
+            "first_power": false
+          },
+          "instrument": null,
+          "power_state": "NOT_APPLICABLE",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": []
+        }
+      ]
+    },
+    "consultation": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000012",
+      "plan_version": 2,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000041",
+      "draft_revision": 3,
+      "event_type": "interim_consultation",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000023",
+          "status": "abnormal",
+          "values": {
+            "reading": {
+              "state": "measured",
+              "value": 0,
+              "unit": "V",
+              "raw_text": "0 V"
+            }
+          },
+          "instrument": "multimeter",
+          "power_state": "ON_CURRENT_LIMITED",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "BOARD_LIMITS_CONFIRMED",
+            "CURRENT_LIMIT_SET",
+            "REFERENCE_GROUND_CONFIRMED",
+            "INSTRUMENT_RATED",
+            "USER_CONFIRMED_SAFE"
+          ]
+        }
+      ],
+      "question": "模拟零值需怎样复核？"
+    },
+    "stage": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000012",
+      "plan_version": 3,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000042",
+      "draft_revision": 3,
+      "event_type": "stage_submission",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000024",
+          "status": "normal",
+          "values": {
+            "reading": {
+              "state": "measured",
+              "value": -0.125,
+              "unit": "V",
+              "raw_text": "-0.125 V"
+            }
+          },
+          "instrument": "multimeter",
+          "power_state": "ON_CURRENT_LIMITED",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "BOARD_LIMITS_CONFIRMED",
+            "CURRENT_LIMIT_SET",
+            "REFERENCE_GROUND_CONFIRMED",
+            "INSTRUMENT_RATED",
+            "USER_CONFIRMED_SAFE"
+          ]
+        },
+        {
+          "task_id": "00000000-0000-4000-8000-000000000025",
+          "status": "unavailable",
+          "values": {},
+          "instrument": null,
+          "power_state": "OFF_AND_SAFE",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": "模拟焊盘不可测",
+          "confirmed_safety": []
+        }
+      ],
+      "notes": "含负值与不可测项"
+    },
+    "stage_unknown": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000012",
+      "plan_version": 3,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000045",
+      "draft_revision": 3,
+      "event_type": "stage_submission",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000024",
+          "status": "unknown",
+          "values": {
+            "reading": {
+              "state": "unknown",
+              "value": null,
+              "unit": "V",
+              "raw_text": "OL",
+              "reason": "模拟仪表无读数"
+            }
+          },
+          "instrument": "multimeter",
+          "power_state": "ON_CURRENT_LIMITED",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": "模拟仪表无读数",
+          "confirmed_safety": []
+        },
+        {
+          "task_id": "00000000-0000-4000-8000-000000000025",
+          "status": "unavailable",
+          "values": {},
+          "instrument": null,
+          "power_state": "OFF_AND_SAFE",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": "模拟焊盘不可测",
+          "confirmed_safety": []
+        }
+      ]
+    },
+    "power_stage": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000012",
+      "plan_version": 2,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000046",
+      "draft_revision": 3,
+      "event_type": "stage_submission",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000022",
+          "status": "normal",
+          "values": {
+            "assembly": "matches"
+          },
+          "instrument": "visual",
+          "power_state": "OFF_AND_SAFE",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "DISCONNECTED",
+            "STORED_ENERGY_SAFE"
+          ]
+        },
+        {
+          "task_id": "00000000-0000-4000-8000-000000000023",
+          "status": "abnormal",
+          "values": {
+            "reading": {
+              "state": "measured",
+              "value": 0,
+              "unit": "V",
+              "raw_text": "0 V"
+            }
+          },
+          "instrument": "multimeter",
+          "power_state": "ON_CURRENT_LIMITED",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "BOARD_LIMITS_CONFIRMED",
+            "CURRENT_LIMIT_SET",
+            "REFERENCE_GROUND_CONFIRMED",
+            "INSTRUMENT_RATED",
+            "USER_CONFIRMED_SAFE"
+          ]
+        }
+      ]
+    },
+    "repair": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000014",
+      "plan_version": 4,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000047",
+      "draft_revision": 3,
+      "event_type": "repair_feedback",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000027",
+          "status": "normal",
+          "values": {
+            "result": "模拟修复建议未采用"
+          },
+          "instrument": "visual",
+          "power_state": "OFF_AND_SAFE",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "DISCONNECTED",
+            "STORED_ENERGY_SAFE"
+          ]
+        }
+      ]
+    },
+    "verification": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000015",
+      "plan_version": 5,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000048",
+      "draft_revision": 3,
+      "event_type": "verification_feedback",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000027",
+          "status": "normal",
+          "values": {
+            "result": "模拟外观核对结束"
+          },
+          "instrument": "visual",
+          "power_state": "OFF_AND_SAFE",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "DISCONNECTED",
+            "STORED_ENERGY_SAFE"
+          ]
+        }
+      ]
+    },
+    "safety_stop": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": null,
+      "plan_version": null,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000043",
+      "draft_revision": null,
+      "event_type": "safety_stop",
+      "results": [],
+      "notes": "模拟急停，设备能力待确认"
+    }
+  },
+  "wait": {
+    "schema_version": "1.0",
+    "state": "WAIT_ACTIVE",
+    "server_now": "2027-01-01T08:00:00Z",
+    "wait_id": "00000000-0000-4000-8000-000000000072",
+    "started_at": "2027-01-01T08:00:00Z",
+    "deadline_at": "2027-01-01T08:00:20Z",
+    "effective_wait_sec": 20,
+    "timeout_source": "conservative"
+  },
+  "expired_wait": {
+    "schema_version": "1.0",
+    "state": "WAIT_EXPIRED",
+    "server_now": "2027-01-01T08:00:20Z",
+    "wait_id": "00000000-0000-4000-8000-000000000072",
+    "started_at": "2027-01-01T08:00:00Z",
+    "deadline_at": "2027-01-01T08:00:20Z",
+    "effective_wait_sec": 20,
+    "timeout_source": "conservative"
+  },
+  "receipt": {
+    "schema_version": "1.0",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "submission_id": "00000000-0000-4000-8000-000000000041",
+    "event_id": "00000000-0000-4000-8000-000000000051",
+    "evidence_snapshot_id": "00000000-0000-4000-8000-000000000052",
+    "event_status": "QUEUED",
+    "analysis_status": "NOT_STARTED",
+    "session_revision": 10,
+    "saved_at": "2027-01-01T08:00:00Z",
+    "data_mode": "mock",
+    "manual_resume_required": "yes",
+    "resume_hint": "$pcb-diagnosis 继续诊断会话 00000000-0000-4000-8000-000000000001，处理反馈事件 00000000-0000-4000-8000-000000000051"
+  },
+  "session": {
+    "schema_version": "1.0",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "session_revision": 10,
+    "data_mode": "mock",
+    "project": {
+      "name": "DemoBoard",
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "snapshot_id": "00000000-0000-4000-8000-000000000060",
+      "mode": "mock"
+    },
+    "phase": "PHYSICAL_TEST",
+    "run_state": "FEEDBACK_QUEUED",
+    "stage_id": "00000000-0000-4000-8000-000000000012",
+    "plan_version": 2,
+    "wait": {
+      "schema_version": "1.0",
+      "state": "WAIT_EXPIRED",
+      "server_now": "2027-01-01T08:00:20Z",
+      "wait_id": "00000000-0000-4000-8000-000000000072",
+      "started_at": "2027-01-01T08:00:00Z",
+      "deadline_at": "2027-01-01T08:00:20Z",
+      "effective_wait_sec": 20,
+      "timeout_source": "conservative"
+    },
+    "pending_event_id": "00000000-0000-4000-8000-000000000051",
+    "analysis_status": "NOT_STARTED",
+    "candidate_summary": [
+      {
+        "candidate_id": "00000000-0000-4000-8000-000000000031",
+        "label": "模拟电源或反馈网络异常",
+        "priority": "high",
+        "state": "suspected",
+        "rule_ids": [
+          "MOCK-OPAMP"
+        ],
+        "evidence_ids": []
+      }
+    ],
+    "latest_advice": null,
+    "manual_resume_required": "yes",
+    "resume_hint": "$pcb-diagnosis 继续诊断会话 00000000-0000-4000-8000-000000000001，处理反馈事件 00000000-0000-4000-8000-000000000051"
+  },
+  "claim": {
+    "schema_version": "1.0",
+    "claim_id": "00000000-0000-4000-8000-000000000071",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "event_id": "00000000-0000-4000-8000-000000000051",
+    "owner_instance": "00000000-0000-4000-8000-000000000073",
+    "lease_revision": 2,
+    "claimed_at": "2027-01-01T08:00:00Z",
+    "expires_at": "2027-01-01T08:02:00Z",
+    "status": "PROCESSING",
+    "begin_ack_at": "2027-01-01T08:00:01Z"
+  },
+  "analysis": {
+    "schema_version": "1.0",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "analysis_id": "00000000-0000-4000-8000-000000000074",
+    "event_id": "00000000-0000-4000-8000-000000000051",
+    "claim_id": "00000000-0000-4000-8000-000000000071",
+    "owner_instance": "00000000-0000-4000-8000-000000000073",
+    "based_on_plan_version": 2,
+    "based_on_project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+    "data_mode": "mock",
+    "outcome": "need_more_evidence",
+    "candidate_updates": [],
+    "advice": "模拟建议：保留候选并继续核对",
+    "proposed_phase": "PHYSICAL_TEST",
+    "next_plan": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000012",
+      "plan_version": 3,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "phase": "PHYSICAL_TEST",
+      "title": "模拟运放检查",
+      "summary": "虚构板卡的契约夹具",
+      "data_mode": "mock",
+      "candidates": [
+        {
+          "candidate_id": "00000000-0000-4000-8000-000000000031",
+          "label": "模拟电源或反馈网络异常",
+          "priority": "high",
+          "state": "suspected",
+          "rule_ids": [
+            "MOCK-OPAMP"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000024",
+          "title": "记录模拟运放输入差值",
+          "kind": "measurement",
+          "status": "READY",
+          "candidate_ids": [
+            "00000000-0000-4000-8000-000000000031"
+          ],
+          "required": true,
+          "depends_on": [],
+          "instrument": [
+            "multimeter"
+          ],
+          "capability_status": "available",
+          "power_state": "ON_CURRENT_LIMITED",
+          "risk_level": "LOW",
+          "safety_prerequisites": [
+            "BOARD_LIMITS_CONFIRMED",
+            "CURRENT_LIMIT_SET",
+            "REFERENCE_GROUND_CONFIRMED",
+            "INSTRUMENT_RATED",
+            "USER_CONFIRMED_SAFE"
+          ],
+          "test_point": {
+            "refdes": "U2",
+            "pin": "2",
+            "net": "IN-",
+            "reference_net": "IN+",
+            "mapping_status": "confirmed"
+          },
+          "conditions": [
+            "模拟线性工作区"
+          ],
+          "instructions": [
+            "这是模拟任务，请填写示例数据。"
+          ],
+          "expected": {
+            "type": "range",
+            "description": "模拟输入差值范围",
+            "minimum": -0.125,
+            "maximum": 0,
+            "unit": "V",
+            "source_ids": [
+              "MOCK-SPEC"
+            ]
+          },
+          "input_fields": [
+            {
+              "field_id": "reading",
+              "label": "输入差值",
+              "type": "measurement",
+              "required": true,
+              "unit": "V"
+            }
+          ],
+          "visual_refs": [],
+          "measurement_kind": "dc_voltage",
+          "instrument_setting": "模拟 DC V 量程"
+        },
+        {
+          "task_id": "00000000-0000-4000-8000-000000000025",
+          "title": "补查反馈网络",
+          "kind": "measurement",
+          "status": "BLOCKED",
+          "candidate_ids": [],
+          "required": true,
+          "depends_on": [
+            "00000000-0000-4000-8000-000000000024"
+          ],
+          "instrument": [
+            "multimeter"
+          ],
+          "capability_status": "unavailable",
+          "power_state": "OFF_AND_SAFE",
+          "risk_level": "UNKNOWN",
+          "safety_prerequisites": [],
+          "test_point": {
+            "refdes": "U2",
+            "pin": null,
+            "net": null,
+            "reference_net": "GND",
+            "mapping_status": "inaccessible"
+          },
+          "conditions": [],
+          "instructions": [
+            "这是模拟任务，请填写示例数据。"
+          ],
+          "expected": {
+            "type": "unknown",
+            "description": "模拟资料未提供有效范围",
+            "source_ids": []
+          },
+          "input_fields": [
+            {
+              "field_id": "reading",
+              "label": "反馈电阻",
+              "type": "measurement",
+              "required": true,
+              "unit": "ohm"
+            }
+          ],
+          "visual_refs": [],
+          "measurement_kind": "resistance",
+          "block_reason": "焊盘被屏蔽且未确认测点"
+        },
+        {
+          "task_id": "00000000-0000-4000-8000-000000000026",
+          "title": "核对串口记录",
+          "kind": "functional_check",
+          "status": "BLOCKED",
+          "candidate_ids": [],
+          "required": false,
+          "depends_on": [],
+          "instrument": [
+            "serial"
+          ],
+          "capability_status": "not_implemented",
+          "power_state": "UNKNOWN",
+          "risk_level": "LOW",
+          "safety_prerequisites": [],
+          "test_point": null,
+          "conditions": [],
+          "instructions": [
+            "这是模拟任务，请填写示例数据。"
+          ],
+          "expected": {
+            "type": "unknown",
+            "description": "模拟资料未提供有效范围",
+            "source_ids": []
+          },
+          "input_fields": [],
+          "visual_refs": [],
+          "block_reason": "串口适配未实现"
+        }
+      ],
+      "submit_policy": {
+        "allow_interim": true,
+        "require_resolved_required_tasks": true
+      }
+    },
+    "report_updates": [],
+    "safety_flags": []
+  },
+  "evidence": {
+    "schema_version": "1.0",
+    "event_id": "00000000-0000-4000-8000-000000000051",
+    "evidence_snapshot_id": "00000000-0000-4000-8000-000000000052",
+    "submitted": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000012",
+      "plan_version": 2,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000041",
+      "draft_revision": 3,
+      "event_type": "interim_consultation",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000023",
+          "status": "abnormal",
+          "values": {
+            "reading": {
+              "state": "measured",
+              "value": 0,
+              "unit": "V",
+              "raw_text": "0 V"
+            }
+          },
+          "instrument": "multimeter",
+          "power_state": "ON_CURRENT_LIMITED",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "BOARD_LIMITS_CONFIRMED",
+            "CURRENT_LIMIT_SET",
+            "REFERENCE_GROUND_CONFIRMED",
+            "INSTRUMENT_RATED",
+            "USER_CONFIRMED_SAFE"
+          ]
+        }
+      ],
+      "question": "模拟零值需怎样复核？"
+    },
+    "frozen_at": "2027-01-01T08:00:00Z",
+    "content_digest": "sha256:558852a1f7d96fcfcf0f497412ce592c5e763ac51521f3ba8b24b09598bfaae5"
+  },
+  "draft": {
+    "schema_version": "1.0",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "stage_id": "00000000-0000-4000-8000-000000000012",
+    "plan_version": 2,
+    "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+    "data_mode": "mock",
+    "draft_revision": 3,
+    "results": [
+      {
+        "task_id": "00000000-0000-4000-8000-000000000023",
+        "status": "abnormal",
+        "values": {
+          "reading": {
+            "state": "measured",
+            "value": 0,
+            "unit": "V",
+            "raw_text": "0 V"
+          }
+        },
+        "instrument": "multimeter",
+        "power_state": "ON_CURRENT_LIMITED",
+        "conditions": {
+          "observed_at": "2027-01-01T08:00:00Z"
+        },
+        "attachment_ids": [],
+        "reason": null,
+        "confirmed_safety": [
+          "BOARD_LIMITS_CONFIRMED",
+          "CURRENT_LIMIT_SET",
+          "REFERENCE_GROUND_CONFIRMED",
+          "INSTRUMENT_RATED",
+          "USER_CONFIRMED_SAFE"
+        ]
+      }
+    ]
+  },
+  "stored": {
+    "schema_version": "1.0",
+    "event_id": "00000000-0000-4000-8000-000000000051",
+    "feedback": {
+      "schema_version": "1.0",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "stage_id": "00000000-0000-4000-8000-000000000012",
+      "plan_version": 2,
+      "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+      "data_mode": "mock",
+      "submission_id": "00000000-0000-4000-8000-000000000041",
+      "draft_revision": 3,
+      "event_type": "interim_consultation",
+      "results": [
+        {
+          "task_id": "00000000-0000-4000-8000-000000000023",
+          "status": "abnormal",
+          "values": {
+            "reading": {
+              "state": "measured",
+              "value": 0,
+              "unit": "V",
+              "raw_text": "0 V"
+            }
+          },
+          "instrument": "multimeter",
+          "power_state": "ON_CURRENT_LIMITED",
+          "conditions": {
+            "observed_at": "2027-01-01T08:00:00Z"
+          },
+          "attachment_ids": [],
+          "reason": null,
+          "confirmed_safety": [
+            "BOARD_LIMITS_CONFIRMED",
+            "CURRENT_LIMIT_SET",
+            "REFERENCE_GROUND_CONFIRMED",
+            "INSTRUMENT_RATED",
+            "USER_CONFIRMED_SAFE"
+          ]
+        }
+      ],
+      "question": "模拟零值需怎样复核？"
+    },
+    "evidence_snapshot_id": "00000000-0000-4000-8000-000000000052",
+    "event_status": "PROCESSING",
+    "sequence": 1,
+    "created_at": "2027-01-01T08:00:00Z"
+  },
+  "wait_result": {
+    "schema_version": "1.0",
+    "outcome": "timeout",
+    "wait": {
+      "schema_version": "1.0",
+      "state": "WAIT_EXPIRED",
+      "server_now": "2027-01-01T08:00:20Z",
+      "wait_id": "00000000-0000-4000-8000-000000000072",
+      "started_at": "2027-01-01T08:00:00Z",
+      "deadline_at": "2027-01-01T08:00:20Z",
+      "effective_wait_sec": 20,
+      "timeout_source": "conservative"
+    },
+    "grant": null,
+    "manual_resume_required": "yes",
+    "resume_hint": "$pcb-diagnosis 继续诊断会话 00000000-0000-4000-8000-000000000001，处理反馈事件 00000000-0000-4000-8000-000000000051"
+  },
+  "claim_grant": {
+    "schema_version": "1.0",
+    "claim": {
+      "schema_version": "1.0",
+      "claim_id": "00000000-0000-4000-8000-000000000071",
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "event_id": "00000000-0000-4000-8000-000000000051",
+      "owner_instance": "00000000-0000-4000-8000-000000000073",
+      "lease_revision": 2,
+      "claimed_at": "2027-01-01T08:00:00Z",
+      "expires_at": "2027-01-01T08:02:00Z",
+      "status": "PROCESSING",
+      "begin_ack_at": "2027-01-01T08:00:01Z"
+    },
+    "event": {
+      "schema_version": "1.0",
+      "event_id": "00000000-0000-4000-8000-000000000051",
+      "feedback": {
+        "schema_version": "1.0",
+        "session_id": "00000000-0000-4000-8000-000000000001",
+        "stage_id": "00000000-0000-4000-8000-000000000012",
+        "plan_version": 2,
+        "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+        "data_mode": "mock",
+        "submission_id": "00000000-0000-4000-8000-000000000041",
+        "draft_revision": 3,
+        "event_type": "interim_consultation",
+        "results": [
+          {
+            "task_id": "00000000-0000-4000-8000-000000000023",
+            "status": "abnormal",
+            "values": {
+              "reading": {
+                "state": "measured",
+                "value": 0,
+                "unit": "V",
+                "raw_text": "0 V"
+              }
+            },
+            "instrument": "multimeter",
+            "power_state": "ON_CURRENT_LIMITED",
+            "conditions": {
+              "observed_at": "2027-01-01T08:00:00Z"
+            },
+            "attachment_ids": [],
+            "reason": null,
+            "confirmed_safety": [
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ]
+          }
+        ],
+        "question": "模拟零值需怎样复核？"
+      },
+      "evidence_snapshot_id": "00000000-0000-4000-8000-000000000052",
+      "event_status": "PROCESSING",
+      "sequence": 1,
+      "created_at": "2027-01-01T08:00:00Z"
+    },
+    "evidence": {
+      "schema_version": "1.0",
+      "event_id": "00000000-0000-4000-8000-000000000051",
+      "evidence_snapshot_id": "00000000-0000-4000-8000-000000000052",
+      "submitted": {
+        "schema_version": "1.0",
+        "session_id": "00000000-0000-4000-8000-000000000001",
+        "stage_id": "00000000-0000-4000-8000-000000000012",
+        "plan_version": 2,
+        "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+        "data_mode": "mock",
+        "submission_id": "00000000-0000-4000-8000-000000000041",
+        "draft_revision": 3,
+        "event_type": "interim_consultation",
+        "results": [
+          {
+            "task_id": "00000000-0000-4000-8000-000000000023",
+            "status": "abnormal",
+            "values": {
+              "reading": {
+                "state": "measured",
+                "value": 0,
+                "unit": "V",
+                "raw_text": "0 V"
+              }
+            },
+            "instrument": "multimeter",
+            "power_state": "ON_CURRENT_LIMITED",
+            "conditions": {
+              "observed_at": "2027-01-01T08:00:00Z"
+            },
+            "attachment_ids": [],
+            "reason": null,
+            "confirmed_safety": [
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ]
+          }
+        ],
+        "question": "模拟零值需怎样复核？"
+      },
+      "frozen_at": "2027-01-01T08:00:00Z",
+      "content_digest": "sha256:558852a1f7d96fcfcf0f497412ce592c5e763ac51521f3ba8b24b09598bfaae5"
+    }
+  },
+  "notice": {
+    "schema_version": "1.0",
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "session_revision": 10
+  },
+  "stale_plan": {
+    "schema_version": "1.0",
+    "code": "STALE_PLAN",
+    "message": "模拟旧页，请刷新并确认",
+    "retryable": false,
+    "details": [
+      {
+        "field": "plan_version",
+        "reason": "已发布新计划"
+      }
+    ],
+    "current_revision": 11
+  }
+}

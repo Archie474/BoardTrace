@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "stage_id": "00000000-0000-4000-8000-000000000014",
+  "plan_version": 4,
+  "project_revision": "sha256:838e5d4df809036ce938cc551950cdca482f21a32e06293217b9dd52822020c3",
+  "phase": "REPAIR",
+  "title": "模拟修复反馈",
+  "summary": "虚构板卡的契约夹具",
+  "data_mode": "mock",
+  "candidates": [],
+  "tasks": [
+    {
+      "task_id": "00000000-0000-4000-8000-000000000027",
+      "title": "复查安装状态",
+      "kind": "visual_inspection",
+      "status": "READY",
+      "candidate_ids": [],
+      "required": true,
+      "depends_on": [],
+      "instrument": [
+        "visual"
+      ],
+      "capability_status": "available",
+      "power_state": "OFF_AND_SAFE",
+      "risk_level": "LOW",
+      "safety_prerequisites": [
+        "DISCONNECTED",
+        "STORED_ENERGY_SAFE"
+      ],
+      "test_point": {
+        "refdes": "C1",
+        "pin": null,
+        "net": "VIN",
+        "reference_net": "GND",
+        "mapping_status": "confirmed"
+      },
+      "conditions": [],
+      "instructions": [
+        "这是模拟任务，请填写示例数据。"
+      ],
+      "expected": {
+        "type": "unknown",
+        "description": "模拟资料未提供有效范围",
+        "source_ids": []
+      },
+      "input_fields": [
+        {
+          "field_id": "result",
+          "label": "复测说明",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "visual_refs": []
+    }
+  ],
+  "submit_policy": {
+    "allow_interim": true,
+    "require_resolved_required_tasks": true
+  }
+}

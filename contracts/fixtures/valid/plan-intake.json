@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "stage_id": "00000000-0000-4000-8000-000000000011",
+  "plan_version": 1,
+  "project_revision": null,
+  "phase": "INTAKE",
+  "title": "模拟初始问诊",
+  "summary": "虚构板卡的契约夹具",
+  "data_mode": "mock",
+  "candidates": [],
+  "tasks": [
+    {
+      "task_id": "00000000-0000-4000-8000-000000000021",
+      "title": "描述现象和可用仪器",
+      "kind": "questionnaire",
+      "status": "READY",
+      "candidate_ids": [],
+      "required": true,
+      "depends_on": [],
+      "instrument": [],
+      "capability_status": "available",
+      "power_state": "NOT_APPLICABLE",
+      "risk_level": "LOW",
+      "safety_prerequisites": [],
+      "test_point": null,
+      "conditions": [],
+      "instructions": [
+        "这是模拟任务，请填写示例数据。"
+      ],
+      "expected": {
+        "type": "unknown",
+        "description": "模拟资料未提供有效范围",
+        "source_ids": []
+      },
+      "input_fields": [
+        {
+          "field_id": "symptom",
+          "label": "症状",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "field_id": "instruments",
+          "label": "仪器",
+          "type": "multi_select",
+          "required": true,
+          "options": [
+            "multimeter",
+            "oscilloscope"
+          ]
+        },
+        {
+          "field_id": "first_power",
+          "label": "是否首次上电",
+          "type": "checkbox",
+          "required": true
+        }
+      ],
+      "visual_refs": []
+    }
+  ],
+  "submit_policy": {
+    "allow_interim": true,
+    "require_resolved_required_tasks": true
+  }
+}
