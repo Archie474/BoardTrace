@@ -36,7 +36,7 @@ def sse_record(lines):
     raise AssertionError("Missing SSE record")
 
 
-class LoopbackTests(unittest.TestCase):
+class LoopbackService(unittest.TestCase):
     def setUp(self):
         local = self.enterContext(TemporaryDirectory())
         self.database = Path(local) / "service.sqlite3"
@@ -49,8 +49,6 @@ class LoopbackTests(unittest.TestCase):
         self.start()
         self.addCleanup(self.stop)
         self.flow = Scenario(self.client, self.origin)
-        self.flow.create()
-        self.flow.publish(self.flow.plan())
 
     def start(self):
         self.process = subprocess.Popen(
@@ -76,6 +74,13 @@ class LoopbackTests(unittest.TestCase):
         if self.process.poll() is None:
             self.process.kill()
         self.process.wait(timeout=7)
+
+
+class LoopbackTests(LoopbackService):
+    def setUp(self):
+        super().setUp()
+        self.flow.create()
+        self.flow.publish(self.flow.plan())
 
     @staticmethod
     def wait_body(seconds=5, host=None):

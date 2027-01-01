@@ -1,0 +1,2 @@
+# Optional dependency for the Codex skill-creator frontmatter validator.
+PyYAML==6.0.3

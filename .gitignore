@@ -12,3 +12,4 @@ __pycache__/
 /.env
 /.env.*
 /.codex/config.toml
+/.agents/skills/pcb-diagnosis/
