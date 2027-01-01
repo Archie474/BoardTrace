@@ -23,7 +23,7 @@
 | GET `/sessions` | A / list_sessions | cursor、limit → SessionPage | 200。授权范围内分页，只读。 |
 | GET `{s}` | A、U / get_session | sid → SessionView | 200 或 404，只读。 |
 | GET `{s}/history` | A、U / get_history | cursor、limit → HistoryPage | 200 或 404，只读。包含历史计划、证据、反馈和分析，保留原版本。 |
-| POST `{s}/browser-access` | A | 空正文 → BrowserTicket 201 | 一次性短期票据。仅交给需要访问该会话的本机用户。 |
+| POST `{s}/browser-access` | A / issue_workspace_ticket | 空正文 → BrowserTicket 201 | 一次性短期票据。仅交给需要访问该会话的本机用户。 |
 | POST `/browser/exchange` | 同源浏览器 | BrowserExchange → BrowserContext 200 | 消费票据并设置该会话路径下的 HttpOnly Cookie。过期或使用过的票据回 401。 |
 | GET `{s}/browser-context` | U | sid → BrowserContext 200 | 页面刷新后凭 Cookie 取得 CSRF token。 |
 | POST `{s}/reviews` | U | UserReviewRequest → UserReview 201 | 409 STALE_SESSION/INVALID_TRANSITION。记录显式用户复核，凭 Cookie、Origin 和 CSRF 授权。 |
@@ -51,7 +51,9 @@
 | POST `{s}/reports` | A / generate_report | ReportRequest → ReportResult 201 | 404 NOT_FOUND。409 IDEMPOTENCY_CONFLICT。用 request_id 固定目标 revision，重试复用 Markdown/JSON artifact ID。 |
 | POST `{s}/pause` | A、U / pause_session | PauseRequest → SessionView 200 | 409 STALE_SESSION/INVALID_TRANSITION。412 SAFETY_BLOCKED。支持 pause 和显式 resume。按 request_id 去重。 |
 
-列表 limit 默认 50、最大 100。cursor 是服务生成并限制于当前会话/查询的标记。Graph depth 默认 1、最大 8。读取快照及查询响应体积限制由 T02/T06 实测，并在超限时回 413。MCP 成功输出为表中模型，业务失败输出为 Error 并保留 code、retryable、details、current_revision，服务内部堆栈、凭据和文件路径不经接口返回。
+REST 列表 limit 默认 50、最大 100。cursor 是服务生成并限制于当前会话/查询的标记。Graph depth 默认 1、最大 8。读取快照及查询响应体积限制由 T02/T06 实测，并在超限时回 413。MCP 通过 `structuredContent` 和等值的 JSON 文本输出表中模型或下述集合结果。业务失败用 `isError: true` 输出 Error，保留 code、retryable、current_revision 和通过脱敏校验的 details。服务内部堆栈、Agent 凭据和文件路径留在本机。
+
+MCP 的 `capture_eda_snapshot`、`read_eda_project` 和 `analyze_topology` 对大于 40 KiB 的已验证结果输出集合摘要，包含 `session_id`、`snapshot_id`、`project_revision`、`data_mode`、各集合计数和有限条告警。需要具体条目时，在 `read_eda_project` 或 `analyze_topology` 中绑定同一快照并传 `section`、`offset` 和 `limit`，按 `next_offset` 继续。`next_offset: null` 表示该集合已读完。`limit` 默认 20、最大 100，条目总字节数达到上限时页面可能提前结束。MCP 的 REST 响应读取上限为 8 MiB，REST 数据模型仍使用契约 1.0。
 
 | HTTP | 通用错误语义 |
 | --- | --- |

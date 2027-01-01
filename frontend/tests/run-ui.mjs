@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
-import { mkdir, mkdtemp, open, stat } from "node:fs/promises";
+import { mkdir, mkdtemp, open, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -62,8 +62,19 @@ try {
       { ...process.env, BOARDTRACE_BACKEND_PORT: String(port) });
     await ready(url, vite.process);
   }
+  const nativeEnv = {};
+  if (process.env.BOARDTRACE_NATIVE_SMOKE === "1") {
+    const tokenFile = join(work, "agent-token");
+    await writeFile(tokenFile, token, { mode: 0o600, flag: "wx" });
+    Object.assign(nativeEnv, {
+      BOARDTRACE_NATIVE_CWD: work,
+      BOARDTRACE_NATIVE_PYTHON: python,
+      BOARDTRACE_NATIVE_PORT: String(port),
+      BOARDTRACE_NATIVE_TOKEN_FILE: tokenFile,
+    });
+  }
   const runner = child(process.execPath, [join(frontend, "node_modules/@playwright/test/cli.js"), "test", ...process.argv.slice(2)],
-    frontend, { ...process.env, BOARDTRACE_UI_TEST_URL: url, BOARDTRACE_UI_TEST_TOKEN: token,
+    frontend, { ...process.env, ...nativeEnv, BOARDTRACE_UI_TEST_URL: url, BOARDTRACE_UI_TEST_TOKEN: token,
       BOARDTRACE_UI_TEST_OUTPUT: join(work, "playwright") }, "inherit");
   const [code] = await runner.exit;
   process.exitCode = code ?? 1;

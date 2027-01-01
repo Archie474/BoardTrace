@@ -1,6 +1,6 @@
 # BoardTrace · 板诊 AI
 
-BoardTrace 面向已装配低压 PCB 的本地辅助诊断。计划由 Windows 上的原生 Codex 发起，MCP 通过本地 REST 与 FastAPI 通信，工作台负责呈现任务和收集用户反馈。T03 交付 Vue 工作台，并通过 T02 的 FastAPI 和 SQLite 验证模拟诊断闭环。
+BoardTrace 面向已装配低压 PCB 的本地辅助诊断。Windows 上的原生 Codex 通过 Python stdio MCP 调用 FastAPI。Vue 工作台展示计划和采集反馈，FastAPI 与 SQLite 保存工作流状态。
 
 - [路线图](docs/BoardTrace_Development_Roadmap.md)
 - [T00 可运行实验](poc/README.md)
@@ -8,6 +8,7 @@ BoardTrace 面向已装配低压 PCB 的本地辅助诊断。计划由 Windows �
 - [T01 交接](docs/handoffs/T01.md)
 - [T02 交接](docs/handoffs/T02.md)
 - [T03 启动、演示与交接](docs/handoffs/T03.md)
+- [T04 MCP 接入与交接](docs/handoffs/T04.md)
 
 ## 开发环境
 
@@ -56,6 +57,17 @@ npm.cmd --prefix frontend run build
 ```powershell
 npm.cmd --prefix frontend run demo
 ```
+
+## 接入原生 Codex CLI
+
+从仓库根目录生成 BoardTrace 的项目级配置。把生成的 `[mcp_servers.boardtrace]` 块合并到可信项目的 `.codex/config.toml`，再从仓库根目录启动 Codex。服务应已在同一端口独立运行。
+
+```powershell
+.\.venv\Scripts\python.exe -m boardtrace_mcp.doctor config --host-timeout-sec 60
+.\.venv\Scripts\python.exe -m boardtrace_mcp.doctor check --host-timeout-sec 60
+```
+
+使用自定义数据库时给两条命令加上 `--token-file` 和服务生成的凭据文件绝对路径。可给 `check` 加 `--check-override`，在写入项目配置前检查临时 CLI 配置。首次接入步骤见 [T04 交接](docs/handoffs/T04.md#接入原生-codex)。
 
 ## 验证
 

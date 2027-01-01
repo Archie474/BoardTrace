@@ -1,0 +1,8 @@
+# Generate an absolute-path block with python -m boardtrace_mcp.doctor config --host-timeout-sec 60.
+# Merge only the BoardTrace block into the trusted project's .codex/config.toml.
+[mcp_servers.boardtrace]
+command = "C:/path/to/BoardTrace/.venv/Scripts/python.exe"
+args = ["-m", "boardtrace_mcp.server", "--port", "8765", "--host-timeout-sec", "60"]
+cwd = "C:/path/to/BoardTrace"
+startup_timeout_sec = 20
+tool_timeout_sec = 60

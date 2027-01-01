@@ -8,12 +8,28 @@ version = "0.1.0"
 description = "Local BoardTrace PCB diagnostics service and wire models"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.170,<1", "pydantic>=2.14,<3", "python-multipart>=0.0.37,<1", "uvicorn>=0.58,<1"]
+dependencies = [
+    "anyio>=4,<5",
+    "fastapi>=0.170,<1",
+    "httpx>=0.28,<1",
+    "mcp==1.30.0",
+    "pydantic>=2.14,<3",
+    "python-multipart>=0.0.37,<1",
+    "uvicorn>=0.58,<1",
+]
 
-[tool.setuptools.packages.find]
-where = ["backend"]
-include = ["boardtrace", "boardtrace.*"]
-namespaces = false
+[tool.setuptools]
+package-dir = {"" = "backend", boardtrace_mcp = "mcp_server"}
+packages = [
+    "boardtrace",
+    "boardtrace.api",
+    "boardtrace.domain",
+    "boardtrace.persistence",
+    "boardtrace.reports",
+    "boardtrace.schemas",
+    "boardtrace.workflow",
+    "boardtrace_mcp",
+]
 
 [tool.setuptools.package-data]
 "boardtrace.persistence" = ["migrations/*.sql"]

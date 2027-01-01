@@ -11,6 +11,8 @@ T02 服务运行在 `http://127.0.0.1:8765`，端口可配置。JSON 请求和�
 
 Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览器已访问的会话。访问其他会话需要它自己的票据或已有 Cookie。报告的服务生成接口由 Agent 调用，用户在报告页粘贴该接口返回的 ReportResult 后，可下载同一会话授权的 Markdown 和 JSON。开发及手工联调见 [T03 交接](handoffs/T03.md)。
 
+通过原生 Codex 调用时，用 `issue_workspace_ticket(sid)` 换取同样的一次性票据，交给申请访问该会话的本机用户。MCP 接入、工具检查与实机联调见 [T04 交接](handoffs/T04.md)。
+
 服务接受精确的配置 Host 和同源 Origin。即使在本机也应使用 `127.0.0.1` 访问。常规 JSON 请求上限为 512 KiB，附件上限为 4 MiB。上传使用 multipart 字段 `file` 与 `meta`，后者为 AttachmentRequest 的 JSON。接收 PNG、JPEG、WebP、JSON、UTF-8 纯文本和 CSV。以 artifact UUID 查询内容。报告 Markdown 和 JSON 下载使用同一接口。
 
 ## 消费数据
@@ -42,6 +44,8 @@ Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览
 ### 恢复与导出
 
 未知宿主预算时最多等待 20 秒。已确认的宿主预算扣除 10 秒余量，并受 45 秒服务上限约束。无有效预算时返回 `manual_required`。客户端断开或服务重启后，用原 session_id 与 event_id 查询 pending，再领取可用的原事件。旧 claim 在重启后失效。
+
+MCP 等待在服务预算外预留 4 秒 HTTP 传输余量，宿主预算过短时使用更短的 HTTP 截止时间。服务的 `timeout` 和 `manual_required` 都是正常的结构化结果。若工具返回 `MCP_TIMEOUT` 或连接错误，先读取会话等待状态及精确的 pending 事件，再决定是否重新发起等待。网页保存的恢复指令进入新的 Codex turn 后才能执行。
 
 首次 claim 默认 30 秒，begin 后默认 120 秒，续租距离首次 claim 最长 300 秒。领取只表示服务暂时锁定处理权。从 begin ACK 开始才展示 ANALYZING。历史报告按 session_revision 生成，结束提交会自动保存该修订的 Markdown 和 JSON。重复生成同一修订会返回相同的 artifact ID。
 
