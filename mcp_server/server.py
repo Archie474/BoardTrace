@@ -21,6 +21,7 @@ from boardtrace.schemas.api import (
 )
 from boardtrace.schemas.common import Code, Digest, Identifier, SCHEMA_VERSION, Seconds, WireModel
 from boardtrace.schemas.eda import Artifact, CircuitSnapshot, GraphView
+from boardtrace.schemas.knowledge import CalculationRequest, CalculationResult, KnowledgeContextQuery, KnowledgeContextResult
 from boardtrace.schemas.local import BrowserTicket
 from boardtrace.schemas.planning import StagePlan
 from boardtrace.schemas.workflow import AnalysisResult, Claim, SessionView
@@ -183,8 +184,12 @@ ROUTES = {
                             LocationArgs, (LocationResult,), "sessions/{sid}/eda/locations"),
     "analyze_topology": Route("Query the graph by current snapshot and revision. Candidate modules are tentative. Section results can be paged.",
                               GraphArgs, (GraphView, CollectionSummary, CollectionPage), "sessions/{sid}/graph/analyze", "POST", GraphQuery),
-    "lookup_knowledge": Route("Search applicable knowledge with citations. Adapter pending T07.",
+    "lookup_knowledge": Route("Search curated diagnostic rules with citations. Terms and tags select candidate causes.",
                               KnowledgeQuery, (KnowledgeResult,), "knowledge/search", "POST", KnowledgeQuery),
+    "lookup_knowledge_context": Route("Filter candidate rules by confirmed part, topology, net, pin role and operating context. Inspect template constraints.",
+                                      KnowledgeContextQuery, (KnowledgeContextResult,), "knowledge/search/context", "POST", KnowledgeContextQuery),
+    "calculate_circuit": Route("Compute a registered ideal circuit model with units, tolerances and separate applicability. TIA current is positive into the summing node.",
+                               CalculationRequest, (CalculationResult,), "knowledge/calculate", "POST", CalculationRequest),
     "publish_stage": Route("Publish a structured StagePlan for the current phase. Returns the actual plan version and workspace path.",
                            PublishArgs, (PublishedPlan,), "sessions/{sid}/plans", "POST", PublishPlan, read_only=False),
     "get_current_plan": Route("Read the current StagePlan with service safety gates applied.",

@@ -1,5 +1,81 @@
 {
   "$defs": {
+    "AnalogTopology": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "anyOf": [
+            {
+              "enum": [
+                "opamp",
+                "comparator"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device"
+        },
+        "feedback": {
+          "anyOf": [
+            {
+              "enum": [
+                "negative",
+                "positive"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feedback"
+        },
+        "inverting_input": {
+          "anyOf": [
+            {
+              "enum": [
+                "reference_divider",
+                "voltage_sum",
+                "output_direct",
+                "current_sum",
+                "signal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inverting Input"
+        },
+        "noninverting_input": {
+          "anyOf": [
+            {
+              "enum": [
+                "signal",
+                "reference",
+                "weighted_signal",
+                "positive_feedback_divider"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Noninverting Input"
+        }
+      },
+      "title": "AnalogTopology",
+      "type": "object"
+    },
     "AnalysisResult": {
       "additionalProperties": false,
       "properties": {
@@ -443,6 +519,247 @@
         "expires_at"
       ],
       "title": "BrowserTicket",
+      "type": "object"
+    },
+    "CalculatedValue": {
+      "additionalProperties": false,
+      "properties": {
+        "max_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Value"
+        },
+        "min_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Value"
+        },
+        "unit": {
+          "enum": [
+            "V",
+            "W",
+            "s",
+            "Hz",
+            "1",
+            "V/A"
+          ],
+          "title": "CalculatedUnit",
+          "type": "string"
+        },
+        "value": {
+          "title": "IdealValue",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "min_value",
+        "max_value"
+      ],
+      "title": "CalculatedValue",
+      "type": "object"
+    },
+    "CalculationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "calculator_id": {
+          "enum": [
+            "ohm_voltage",
+            "resistor_power",
+            "loaded_divider",
+            "rc_lowpass",
+            "noninv_gain_with_reference",
+            "inverting_gain_with_reference",
+            "voltage_follower",
+            "transimpedance_dc",
+            "matched_difference",
+            "comparator_inverting_thresholds"
+          ],
+          "title": "Calculator Id",
+          "type": "string"
+        },
+        "common_mode_window": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VoltageWindow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conditions": {
+          "maxProperties": 12,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "propertyNames": {
+            "maxLength": 96
+          },
+          "title": "Conditions",
+          "type": "object"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "inputs": {
+          "maxProperties": 12,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$": {
+              "$ref": "#/$defs/Quantity"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 96
+          },
+          "title": "Inputs",
+          "type": "object"
+        },
+        "output_window": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VoltageWindow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "calculator_id",
+        "data_mode",
+        "inputs"
+      ],
+      "title": "CalculationRequest",
+      "type": "object"
+    },
+    "CalculationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "enum": [
+            "conditions_met",
+            "unknown",
+            "outside_model"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "calculator_id": {
+          "enum": [
+            "ohm_voltage",
+            "resistor_power",
+            "loaded_divider",
+            "rc_lowpass",
+            "noninv_gain_with_reference",
+            "inverting_gain_with_reference",
+            "voltage_follower",
+            "transimpedance_dc",
+            "matched_difference",
+            "comparator_inverting_thresholds"
+          ],
+          "title": "Calculator Id",
+          "type": "string"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceCitation"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "calculated",
+            "missing_input",
+            "invalid_input"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "values": {
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$": {
+              "$ref": "#/$defs/CalculatedValue"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 96
+          },
+          "title": "CalculatedValues",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "calculator_id",
+        "data_mode",
+        "status",
+        "applicability",
+        "values",
+        "issues",
+        "sources"
+      ],
+      "title": "CalculationResult",
       "type": "object"
     },
     "Candidate": {
@@ -1606,6 +1923,73 @@
       "type": "object",
       "x-boardtrace-model": "Expected"
     },
+    "FailureAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "detectability": {
+          "enum": [
+            "direct",
+            "indirect",
+            "context_dependent"
+          ],
+          "title": "Detectability",
+          "type": "string"
+        },
+        "evidence": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Evidence",
+          "type": "string"
+        },
+        "exclusion": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Exclusion",
+          "type": "string"
+        },
+        "mode": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Mode",
+          "type": "string"
+        },
+        "occurrence": {
+          "const": "unknown",
+          "title": "Occurrence",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "context_dependent"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "system_effect": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "System Effect",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "system_effect",
+        "evidence",
+        "exclusion",
+        "severity",
+        "detectability",
+        "occurrence"
+      ],
+      "title": "FailureAssessment",
+      "type": "object"
+    },
     "FailureMode": {
       "additionalProperties": false,
       "properties": {
@@ -2371,6 +2755,303 @@
         "session_revision"
       ],
       "title": "ImportedProject",
+      "type": "object"
+    },
+    "KnowledgeContextQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "available_instruments": {
+          "items": {
+            "enum": [
+              "visual",
+              "multimeter",
+              "bench_supply",
+              "oscilloscope",
+              "logic_analyzer",
+              "function_generator",
+              "thermal_probe",
+              "serial"
+            ],
+            "type": "string"
+          },
+          "title": "Available Instruments",
+          "type": "array"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "max_risk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Risk"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "module": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net"
+        },
+        "operating_mode": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operating Mode"
+        },
+        "part_number": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Part Number"
+        },
+        "pin_role": {
+          "anyOf": [
+            {
+              "enum": [
+                "power",
+                "ground",
+                "input",
+                "output",
+                "bidirectional",
+                "passive",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pin Role"
+        },
+        "power_state": {
+          "$ref": "#/$defs/PowerState",
+          "default": "UNKNOWN"
+        },
+        "query": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Query",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "topology": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnalogTopology"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "schema_version",
+        "query",
+        "tags",
+        "available_instruments",
+        "data_mode"
+      ],
+      "title": "KnowledgeContextQuery",
+      "type": "object"
+    },
+    "KnowledgeContextResult": {
+      "additionalProperties": false,
+      "properties": {
+        "matches": {
+          "items": {
+            "$ref": "#/$defs/KnowledgeMatch"
+          },
+          "title": "Matches",
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/Rule"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceCitation"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "rules",
+        "sources",
+        "matches",
+        "warnings",
+        "truncated"
+      ],
+      "title": "KnowledgeContextResult",
+      "type": "object",
+      "x-boardtrace-model": "KnowledgeContextResult"
+    },
+    "KnowledgeMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "enum": [
+            "candidate",
+            "needs_confirmation"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "failure_assessments": {
+          "items": {
+            "$ref": "#/$defs/FailureAssessment"
+          },
+          "title": "Failure Assessments",
+          "type": "array"
+        },
+        "matched_on": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Matched On",
+          "type": "array"
+        },
+        "normal_mechanism": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Normal Mechanism",
+          "type": "string"
+        },
+        "rule_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "templates": {
+          "items": {
+            "$ref": "#/$defs/TemplateMatch"
+          },
+          "title": "Templates",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "normal_mechanism",
+        "failure_assessments",
+        "matched_on",
+        "applicability",
+        "unresolved",
+        "templates"
+      ],
+      "title": "KnowledgeMatch",
       "type": "object"
     },
     "KnowledgeQuery": {
@@ -3323,6 +4004,63 @@
       "title": "PublishedPlan",
       "type": "object",
       "x-boardtrace-model": "PublishedPlan"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "tolerance_percent": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tolerance Percent"
+        },
+        "unit": {
+          "enum": [
+            "V",
+            "mV",
+            "uV",
+            "A",
+            "mA",
+            "uA",
+            "nA",
+            "ohm",
+            "kohm",
+            "Mohm",
+            "F",
+            "uF",
+            "nF",
+            "pF",
+            "1"
+          ],
+          "title": "QuantityUnit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "QuantityValue"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
     },
     "Receipt": {
       "additionalProperties": false,
@@ -4688,6 +5426,110 @@
       "type": "object",
       "x-boardtrace-model": "TaskResult"
     },
+    "TemplateMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_evidence": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Expected Evidence",
+          "type": "string"
+        },
+        "instrument": {
+          "items": {
+            "enum": [
+              "visual",
+              "multimeter",
+              "bench_supply",
+              "oscilloscope",
+              "logic_analyzer",
+              "function_generator",
+              "thermal_probe",
+              "serial"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Instrument",
+          "type": "array"
+        },
+        "power_state": {
+          "$ref": "#/$defs/PowerState"
+        },
+        "purpose": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "requires_safety_gate": {
+          "const": true,
+          "title": "Requires Safety Gate",
+          "type": "boolean"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/Risk"
+        },
+        "safety_prerequisites": {
+          "items": {
+            "enum": [
+              "DISCONNECTED",
+              "STORED_ENERGY_SAFE",
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Prerequisites",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "context_matches",
+            "blocked",
+            "unknown",
+            "review_required"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "template_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Template Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_id",
+        "instrument",
+        "power_state",
+        "risk_level",
+        "safety_prerequisites",
+        "requires_safety_gate",
+        "purpose",
+        "expected_evidence",
+        "status",
+        "reasons"
+      ],
+      "title": "TemplateMatch",
+      "type": "object"
+    },
     "TestPoint": {
       "additionalProperties": false,
       "properties": {
@@ -5127,6 +5969,25 @@
       "type": "object",
       "x-boardtrace-model": "VisualReference"
     },
+    "VoltageWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "max_v": {
+          "title": "Max V",
+          "type": "number"
+        },
+        "min_v": {
+          "title": "Min V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_v",
+        "max_v"
+      ],
+      "title": "VoltageWindow",
+      "type": "object"
+    },
     "WaitRequest": {
       "additionalProperties": false,
       "properties": {
@@ -5380,6 +6241,12 @@
     "BrowserTicket": {
       "$ref": "#/$defs/BrowserTicket"
     },
+    "CalculationRequest": {
+      "$ref": "#/$defs/CalculationRequest"
+    },
+    "CalculationResult": {
+      "$ref": "#/$defs/CalculationResult"
+    },
     "Candidate": {
       "$ref": "#/$defs/Candidate"
     },
@@ -5442,6 +6309,12 @@
     },
     "ImportedProject": {
       "$ref": "#/$defs/ImportedProject"
+    },
+    "KnowledgeContextQuery": {
+      "$ref": "#/$defs/KnowledgeContextQuery"
+    },
+    "KnowledgeContextResult": {
+      "$ref": "#/$defs/KnowledgeContextResult"
     },
     "KnowledgeQuery": {
       "$ref": "#/$defs/KnowledgeQuery"
@@ -5523,6 +6396,8 @@
     "BrowserContext",
     "BrowserExchange",
     "BrowserTicket",
+    "CalculationRequest",
+    "CalculationResult",
     "Candidate",
     "CaptureRequest",
     "CircuitSnapshot",
@@ -5544,6 +6419,8 @@
     "HistoryPage",
     "ImportProject",
     "ImportedProject",
+    "KnowledgeContextQuery",
+    "KnowledgeContextResult",
     "KnowledgeQuery",
     "KnowledgeResult",
     "LocationResult",

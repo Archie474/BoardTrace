@@ -45,7 +45,29 @@ Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览
 
 在 real 会话中，`project/import` 以 `authorized_copy` 和本地 `authorization_id` 导入来源，或以 `uploaded_export` 和会话自己的真实 JLCEDA JSON 附件导入。两种方式均需 `confirmed_board_revision`。在线工程先在原理图页导入，随后在同板 PCB 标签页调用 `eda/capture`，传 `capabilities: ["pcb", "locations"]`、同一授权 ID 和最新会话 revision。
 
-`circuit` 可按快照 ID 读取已保存快照。拓扑查询携带 `snapshot_id` 和 `project_revision`，`neighborhood` 模式附加 `focus` 和有限深度，`modules` 模式接受模块 ID。工作台按当前快照查询位号、脚号或网络 ID，浏览器通过同会话附件权限加载结果图像。网表和图超过 MCP 单次返回预算时可分页。具体配置、降级及已验证版本见 [EDA 兼容性](eda-compatibility.md)。知识检索当前返回 `501 NOT_SUPPORTED`。
+`circuit` 可按快照 ID 读取已保存快照。拓扑查询携带 `snapshot_id` 和 `project_revision`，`neighborhood` 模式附加 `focus` 和有限深度，`modules` 模式接受模块 ID。工作台按当前快照查询位号、脚号或网络 ID，浏览器通过同会话附件权限加载结果图像。网表和图超过 MCP 单次返回预算时可分页。具体配置、降级及已验证版本见 [EDA 兼容性](eda-compatibility.md)。
+
+### 知识检索与计算
+
+三个端点使用 Agent 本机凭据和契约版本头。读取规则、计算预期值、发布会话计划分别通过各自的端点。
+
+1. 用 `POST /api/v1/knowledge/search` 或 MCP `lookup_knowledge` 提供 `schema_version`、`query`、`tags`、`available_instruments` 与会话 `data_mode`，可选 `module` 和 `max_risk`。列表为空时继续核对型号、症状与未知条件。
+2. 需要器件、工作区或反馈拓扑筛选时用 `POST /api/v1/knowledge/search/context` 或 `lookup_knowledge_context`。兼容基础查询字段，另外接受 `part_number`、`net`、`pin_role`、`power_state`、`operating_mode`、`topology` 和 `limit`。返回 `matched_on`、`unresolved`、FMEA 和模板状态。每次上下文查询最多 12 条，`truncated` 表示可缩小筛选项以查看剩余条目。
+3. 规则给出经核实的 `calculator_id` 时，用 `POST /api/v1/knowledge/calculate` 或 `calculate_circuit` 输入对应参数。以下模拟示例得到理想输出 2 V。供电条件缺失使状态为 `missing_input`，模型适用性为 `unknown`。详细条件和量纲见 [注册计算器](../knowledge-base/explanations/circuit-models.md#注册计算器)。
+
+```json
+{
+  "schema_version": "1.0",
+  "data_mode": "mock",
+  "calculator_id": "noninv_gain_with_reference",
+  "inputs": {
+    "vin": { "value": 1500, "unit": "mV" },
+    "vref": { "value": 1, "unit": "V" },
+    "rf": { "value": 10, "unit": "kohm" },
+    "rg": { "value": 10, "unit": "kohm" }
+  }
+}
+```
 
 ### 恢复与导出
 

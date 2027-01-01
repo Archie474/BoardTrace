@@ -1,6 +1,6 @@
 import type {
   AnalysisResult, Artifact, Candidate, CandidateUpdate, CircuitSnapshot, Claim, ClaimGrant,
-  CreatedSession, Draft, Expected, FeedbackEvent, Field, GraphView, ImportProject, KnowledgeResult,
+  CreatedSession, Draft, Expected, FeedbackEvent, Field, GraphView, ImportProject, KnowledgeContextResult, KnowledgeResult,
   LocationResult, Measurement, PcbLocation, PendingFeedback, PublishedPlan, Receipt, SessionView,
   SourceCitation, StagePlan, Task, TaskResult, TestPoint, VisualReference, WaitRequest, WaitResult, WaitState,
 } from "./generated/boardtrace.ts";
@@ -228,6 +228,9 @@ export const semanticChecks = new Map<string, Guard>(Object.entries({
     ? present(item.authorization_id) && !present(item.artifact_id)
     : present(item.artifact_id) && !present(item.authorization_id)),
   KnowledgeResult: typed(knowledgeSources),
+  KnowledgeContextResult: typed((item: KnowledgeContextResult) => knowledgeSources(item)
+    && item.matches.length === item.rules.length
+    && item.matches.every((match, index) => match.rule_id === item.rules[index].rule_id)),
   LocationResult: typed((item: LocationResult) => item.visuals.every((ref) => ref.project_revision === item.project_revision)),
   Measurement: typed((item: Measurement) => item.state === "measured"
     ? item.value !== null : item.value === null && present(item.reason)),

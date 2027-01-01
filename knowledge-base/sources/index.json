@@ -1,0 +1,399 @@
+[
+  {
+    "citation": {
+      "source_id": "TEK-PROBES",
+      "title": "ABCs of Probes Primer",
+      "publisher": "Tektronix",
+      "revision": "Online primer",
+      "locator": "Floating Measurements and Safety Precautions",
+      "url": "https://www.tek.com/en/documents/whitepaper/abcs-probes-primer",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Reference compatibility and loading for instrument review. Use the model-specific instrument and probe ratings.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-LDO",
+      "title": "LDO basics: dropout",
+      "publisher": "Texas Instruments",
+      "revision": "SSZTAC2",
+      "locator": "Dropout and load-current discussion",
+      "url": "https://www.ti.com/lit/ta/ssztac2/ssztac2.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "General LDO headroom principle.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-TLV755P",
+      "title": "TLV755P Low-Dropout Regulator",
+      "publisher": "Texas Instruments",
+      "revision": "SBVS320D, Rev. D, September 2024",
+      "locator": "Sections 5.3–5.5 and 6.3",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv755p.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [
+      "TLV755P"
+    ],
+    "scope": "TLV755P family only. Select the ordered voltage and package and confirm test conditions.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-BUCK",
+      "title": "Basic Calculation of a Buck Converter's Power Stage",
+      "publisher": "Texas Instruments",
+      "revision": "SLVA477C, Rev. C",
+      "locator": "Sections 1–4",
+      "url": "https://www.ti.com/lit/an/slva477c/slva477c.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Integrated-switch continuous-conduction example; verify actual controller operating mode.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-BOOST",
+      "title": "Basic Calculation of a Boost Converter's Power Stage",
+      "publisher": "Texas Instruments",
+      "revision": "SLVA372D, Rev. D",
+      "locator": "Sections 1–4",
+      "url": "https://www.ti.com/lit/an/slva372d/slva372d.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Integrated-switch continuous-conduction example; verify rectifier and shutdown behavior separately.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "NXP-MCU",
+      "title": "Hardware Design Guidelines for LPC55(S)xx Microcontrollers",
+      "publisher": "NXP Semiconductors",
+      "revision": "AN13033, Rev. 2.2, 11 June 2025",
+      "locator": "Power supply, clock, reset, and ISP boot sections",
+      "url": "https://www.nxp.com/docs/en/application-note/AN13033.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [
+      "LPC55"
+    ],
+    "scope": "Checklist pattern for general MCU review; pin numbers, limits and boot selections apply only to specified NXP variants.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "NXP-I2C",
+      "title": "I2C-bus specification and user manual",
+      "publisher": "NXP Semiconductors",
+      "revision": "UM10204, Rev. 7.0, 1 October 2021",
+      "locator": "Sections 3.1.1, 3.1.6 and 6",
+      "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Standard bus behavior; mode and endpoints set electrical limits.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "MCHP-SPI",
+      "title": "Getting Started with SPI",
+      "publisher": "Microchip Technology",
+      "revision": "Online technical brief, en-US-3",
+      "locator": "Sections 12.2 and Changing Data Transfer Type",
+      "url": "https://onlinedocs.microchip.com/oxy/GUID-78D70ED6-D060-4984-8F25-B119A2A89ABB-en-US-3/GUID-84BFB298-D23F-45AC-90A4-310DC623C063.html",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [
+      "ATmega4809",
+      "AVR128DA48"
+    ],
+    "scope": "General SPI signal roles; example register settings are device specific.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "MCHP-UART",
+      "title": "Getting Started with USART",
+      "publisher": "Microchip Technology",
+      "revision": "DS90003216B, 2019",
+      "locator": "USART overview and asynchronous mode",
+      "url": "https://ww1.microchip.com/downloads/en/appnotes/tb3216-getting-started-with-usart-90003216b.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Logic-level USART examples; line-standard transceivers have separate requirements.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "NASA-SMT",
+      "title": "Workmanship Standard for Surface Mount Technology",
+      "publisher": "NASA",
+      "revision": "NASA-STD-8739.2, August 1999",
+      "locator": "Sections 12.6–12.9, examinations and inspection criteria",
+      "url": "https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/NASA-STD-8739-2.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Historical workmanship examples for visual diagnostic screening; use responsible authority for contractual acceptance.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-MOS",
+      "title": "Fundamentals of MOSFET and IGBT Gate Driver Circuits",
+      "publisher": "Texas Instruments",
+      "revision": "SLUA618A, Rev. A, October 2018",
+      "locator": "Sections 2–3, MOSFET technology and gate-drive fundamentals",
+      "url": "https://www.ti.com/lit/ml/slua618a/slua618a.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "General gate-drive behavior; only low-voltage MOSFET diagnosis is in project scope.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "AAC-DIODE",
+      "title": "Introduction to Diodes and Rectifiers",
+      "publisher": "All About Circuits",
+      "revision": "Online Electronics Textbook",
+      "locator": "Semiconductors, chapter 3, introduction",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "General polarity and bias behavior.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "AAC-BJT",
+      "title": "The Bipolar Junction Transistor as a Switch",
+      "publisher": "All About Circuits",
+      "revision": "Online Electronics Textbook",
+      "locator": "Semiconductors, chapter 4, cutoff and saturation",
+      "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/transistor-switch-bjt/",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Discrete BJT switch interpretation; device conditions come from the datasheet.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "OPENSTAX-DC",
+      "title": "University Physics Volume 2",
+      "publisher": "OpenStax",
+      "revision": "2016 online edition",
+      "locator": "Sections 10.2–10.3, resistor networks and Kirchhoff's rules",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Lumped circuit and resistor network models.",
+    "reuse": "Reference only. The source edition declares CC BY-NC-SA 4.0; no text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "OPENSTAX-POWER",
+      "title": "University Physics Volume 2",
+      "publisher": "OpenStax",
+      "revision": "2016 online edition",
+      "locator": "Sections 9.4–9.5, Ohm's law and electrical power",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Resistor dissipation. Use part rating and conditions separately.",
+    "reuse": "Reference only. The source edition declares CC BY-NC-SA 4.0; no text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "OPENSTAX-RC",
+      "title": "University Physics Volume 2",
+      "publisher": "OpenStax",
+      "revision": "2016 online edition",
+      "locator": "Section 10.5, RC circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "First-order linear RC model.",
+    "reuse": "Reference only. The source edition declares CC BY-NC-SA 4.0; no text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-ADC",
+      "title": "Driving a SAR ADC Directly Without a Front-End Buffer Circuit",
+      "publisher": "Texas Instruments",
+      "revision": "SBAA256B, Rev. B, September 2024",
+      "locator": "Pages 1–2, design notes and input settling",
+      "url": "https://www.ti.com/lit/an/sbaa256b/sbaa256b.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [
+      "ADS7056"
+    ],
+    "scope": "Low-power low-rate worked example; check acquisition model and reference for actual ADC.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-NONINV",
+      "title": "Noninverting Amplifier Circuit",
+      "publisher": "Texas Instruments",
+      "revision": "SBOA271A, Rev. A",
+      "locator": "Pages 1–2, schematic and design notes",
+      "url": "https://www.ti.com/lit/an/sboa271a/sboa271a.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [
+      "OPA171"
+    ],
+    "scope": "Reference example for feedback and common-mode checks; use actual device limits.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-INVERT",
+      "title": "Inverting Amplifier Circuit",
+      "publisher": "Texas Instruments",
+      "revision": "CIRCUIT060020, online design tool",
+      "locator": "Design description and design document",
+      "url": "https://www.ti.com/tool/CIRCUIT060020",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Ground-referenced example; generalized reference equation follows node balance.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-OPAMP-HANDBOOK",
+      "title": "Handbook of Operational Amplifier Applications",
+      "publisher": "Texas Instruments",
+      "revision": "SBOA092B, Rev. B",
+      "locator": "Buffers and Isolation Amplifiers, pp. 50–52",
+      "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Closed-loop follower topology and buffer use.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-OPAMP-SPECS",
+      "title": "Understanding Operational Amplifier Specifications",
+      "publisher": "Texas Instruments",
+      "revision": "SLOA011B, Rev. B",
+      "locator": "Operational amplifier parameters, input common-mode, output swing, slew rate and bandwidth",
+      "url": "https://www.ti.com/lit/an/sloa011b/sloa011b.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Parameter interpretation; verify actual part variant, temperature and load.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-TIA",
+      "title": "Photodiode Amplifier Circuit",
+      "publisher": "Texas Instruments",
+      "revision": "SBOA220B, Rev. B, May 2024",
+      "locator": "Pages 1–2, design notes and feedback network",
+      "url": "https://www.ti.com/lit/an/sboa220b/sboa220b.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [
+      "OPA323"
+    ],
+    "scope": "Illustrative TIA; current sign in BoardTrace is positive into the summing node.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-DIFF",
+      "title": "Using An Op Amp for High-Side Current Sensing",
+      "publisher": "Texas Instruments",
+      "revision": "SBOA347A, Rev. A, December 2021",
+      "locator": "Figure 1, equation 1 and resistor matching, pp. 1–2",
+      "url": "https://www.ti.com/lit/ab/sboa347a/sboa347a.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Use for difference amplifier principles and ratio-mismatch effects only.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  },
+  {
+    "citation": {
+      "source_id": "TI-COMPARATOR",
+      "title": "Comparator with and without Hysteresis Circuit",
+      "publisher": "Texas Instruments",
+      "revision": "SBOA219B, Rev. B, October 2024",
+      "locator": "Pages 1–3, inverting comparator and design steps",
+      "url": "https://www.ti.com/lit/an/sboa219b/sboa219b.pdf",
+      "artifact_id": null,
+      "review_state": "verified_source"
+    },
+    "accessed_on": "2027-01-01",
+    "applicable_parts": [],
+    "scope": "Positive-feedback threshold example; actual loaded output levels are required.",
+    "reuse": "Reference only. Consult publisher terms before redistribution; no document text or figures were included."
+  }
+]

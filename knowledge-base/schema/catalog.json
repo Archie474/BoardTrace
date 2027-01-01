@@ -1,0 +1,918 @@
+{
+  "$defs": {
+    "AnalogTopology": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "anyOf": [
+            {
+              "enum": [
+                "opamp",
+                "comparator"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device"
+        },
+        "feedback": {
+          "anyOf": [
+            {
+              "enum": [
+                "negative",
+                "positive"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feedback"
+        },
+        "inverting_input": {
+          "anyOf": [
+            {
+              "enum": [
+                "reference_divider",
+                "voltage_sum",
+                "output_direct",
+                "current_sum",
+                "signal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inverting Input"
+        },
+        "noninverting_input": {
+          "anyOf": [
+            {
+              "enum": [
+                "signal",
+                "reference",
+                "weighted_signal",
+                "positive_feedback_divider"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Noninverting Input"
+        }
+      },
+      "title": "AnalogTopology",
+      "type": "object"
+    },
+    "FailureAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "detectability": {
+          "enum": [
+            "direct",
+            "indirect",
+            "context_dependent"
+          ],
+          "title": "Detectability",
+          "type": "string"
+        },
+        "evidence": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Evidence",
+          "type": "string"
+        },
+        "exclusion": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Exclusion",
+          "type": "string"
+        },
+        "mode": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Mode",
+          "type": "string"
+        },
+        "occurrence": {
+          "const": "unknown",
+          "title": "Occurrence",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "context_dependent"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "system_effect": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "System Effect",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "system_effect",
+        "evidence",
+        "exclusion",
+        "severity",
+        "detectability",
+        "occurrence"
+      ],
+      "title": "FailureAssessment",
+      "type": "object"
+    },
+    "FailureMode": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Effect",
+          "type": "string"
+        },
+        "mode": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "effect"
+      ],
+      "title": "FailureMode",
+      "type": "object"
+    },
+    "FaultNode": {
+      "additionalProperties": false,
+      "properties": {
+        "children": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Children",
+          "type": "array"
+        },
+        "label": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "node_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "and",
+            "or",
+            "leaf"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "rule_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "node_id",
+        "label",
+        "operator",
+        "children",
+        "rule_ids"
+      ],
+      "title": "FaultNode",
+      "type": "object"
+    },
+    "FaultTree": {
+      "additionalProperties": false,
+      "properties": {
+        "limitations": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Limitations",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/FaultNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "root": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Root",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tree_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Tree Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tree_id",
+        "root",
+        "limitations",
+        "nodes"
+      ],
+      "title": "FaultTree",
+      "type": "object"
+    },
+    "NormalModel": {
+      "additionalProperties": false,
+      "properties": {
+        "calculator_id": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calculator Id"
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Formula"
+        },
+        "validity": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Validity",
+          "type": "array"
+        }
+      },
+      "required": [
+        "calculator_id",
+        "formula",
+        "validity"
+      ],
+      "title": "NormalModel",
+      "type": "object"
+    },
+    "PowerState": {
+      "enum": [
+        "NOT_APPLICABLE",
+        "OFF_AND_SAFE",
+        "ON_CURRENT_LIMITED",
+        "UNKNOWN"
+      ],
+      "title": "PowerState",
+      "type": "string"
+    },
+    "Risk": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "UNKNOWN"
+      ],
+      "title": "Risk",
+      "type": "string"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "applies_if": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Applies If",
+          "type": "array"
+        },
+        "candidate_priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "context_dependent"
+          ],
+          "title": "Candidate Priority",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "component",
+            "topology",
+            "symptom",
+            "failure_mode",
+            "test_method",
+            "safety",
+            "instrument",
+            "repair_verification"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "failure_modes": {
+          "items": {
+            "$ref": "#/$defs/FailureMode"
+          },
+          "title": "Failure Modes",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "module": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Module",
+          "type": "string"
+        },
+        "normal_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalModel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requires": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "review_state": {
+          "enum": [
+            "verified_source",
+            "needs_review",
+            "deprecated"
+          ],
+          "title": "Review State",
+          "type": "string"
+        },
+        "rule_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "symptoms": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Symptoms",
+          "type": "array"
+        },
+        "test_templates": {
+          "items": {
+            "$ref": "#/$defs/TestTemplate"
+          },
+          "title": "Test Templates",
+          "type": "array"
+        },
+        "version": {
+          "maxLength": 8000,
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "rule_id",
+        "version",
+        "module",
+        "category",
+        "symptoms",
+        "applies_if",
+        "requires",
+        "normal_model",
+        "failure_modes",
+        "test_templates",
+        "candidate_priority",
+        "source_ids",
+        "review_state",
+        "limitations",
+        "data_mode"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "RuleEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "fmea": {
+          "items": {
+            "$ref": "#/$defs/FailureAssessment"
+          },
+          "title": "Fmea",
+          "type": "array"
+        },
+        "net_aliases": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Net Aliases",
+          "type": "array"
+        },
+        "normal_mechanism": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Normal Mechanism",
+          "type": "string"
+        },
+        "operating_modes": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Operating Modes",
+          "type": "array"
+        },
+        "part_numbers": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Part Numbers",
+          "type": "array"
+        },
+        "part_prefixes": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Part Prefixes",
+          "type": "array"
+        },
+        "pin_roles": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Pin Roles",
+          "type": "array"
+        },
+        "power_states": {
+          "items": {
+            "$ref": "#/$defs/PowerState"
+          },
+          "title": "Power States",
+          "type": "array"
+        },
+        "rule": {
+          "$ref": "#/$defs/Rule"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "template_ids": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Template Ids",
+          "type": "array"
+        },
+        "terms": {
+          "items": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Terms",
+          "type": "array"
+        },
+        "topology": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnalogTopology"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "schema_version",
+        "rule",
+        "normal_mechanism",
+        "tags",
+        "terms",
+        "part_numbers",
+        "part_prefixes",
+        "net_aliases",
+        "pin_roles",
+        "operating_modes",
+        "power_states",
+        "template_ids",
+        "fmea"
+      ],
+      "title": "RuleEntry",
+      "type": "object"
+    },
+    "SourceCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Id"
+        },
+        "locator": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Locator",
+          "type": "string"
+        },
+        "publisher": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Publisher",
+          "type": "string"
+        },
+        "review_state": {
+          "enum": [
+            "verified_source",
+            "needs_review",
+            "deprecated"
+          ],
+          "title": "Review State",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "pattern": "^https://[A-Za-z0-9.-]+([:/?#][^\\s@]*)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "publisher",
+        "revision",
+        "locator",
+        "url",
+        "artifact_id",
+        "review_state"
+      ],
+      "title": "SourceCitation",
+      "type": "object"
+    },
+    "SourceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "accessed_on": {
+          "format": "date",
+          "title": "Accessed On",
+          "type": "string"
+        },
+        "applicable_parts": {
+          "items": {
+            "maxLength": 96,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Applicable Parts",
+          "type": "array"
+        },
+        "citation": {
+          "$ref": "#/$defs/SourceCitation"
+        },
+        "reuse": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reuse",
+          "type": "string"
+        },
+        "scope": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "citation",
+        "accessed_on",
+        "applicable_parts",
+        "scope",
+        "reuse"
+      ],
+      "title": "SourceEntry",
+      "type": "object"
+    },
+    "TemplateEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_evidence": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Expected Evidence",
+          "type": "string"
+        },
+        "instrument": {
+          "items": {
+            "enum": [
+              "visual",
+              "multimeter",
+              "bench_supply",
+              "oscilloscope",
+              "logic_analyzer",
+              "function_generator",
+              "thermal_probe",
+              "serial"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Instrument",
+          "type": "array"
+        },
+        "power_state": {
+          "$ref": "#/$defs/PowerState"
+        },
+        "purpose": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "requires_safety_gate": {
+          "const": true,
+          "title": "Requires Safety Gate",
+          "type": "boolean"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/Risk"
+        },
+        "safety_prerequisites": {
+          "items": {
+            "enum": [
+              "DISCONNECTED",
+              "STORED_ENERGY_SAFE",
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Prerequisites",
+          "type": "array"
+        },
+        "template_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Template Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_id",
+        "instrument",
+        "power_state",
+        "risk_level",
+        "safety_prerequisites",
+        "requires_safety_gate",
+        "purpose",
+        "expected_evidence"
+      ],
+      "title": "TemplateEntry",
+      "type": "object"
+    },
+    "TestTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "items": {
+            "enum": [
+              "visual",
+              "multimeter",
+              "bench_supply",
+              "oscilloscope",
+              "logic_analyzer",
+              "function_generator",
+              "thermal_probe",
+              "serial"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Instrument",
+          "type": "array"
+        },
+        "power_state": {
+          "$ref": "#/$defs/PowerState"
+        },
+        "requires_safety_gate": {
+          "const": true,
+          "title": "Requires Safety Gate",
+          "type": "boolean"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/Risk"
+        },
+        "safety_prerequisites": {
+          "items": {
+            "enum": [
+              "DISCONNECTED",
+              "STORED_ENERGY_SAFE",
+              "BOARD_LIMITS_CONFIRMED",
+              "CURRENT_LIMIT_SET",
+              "REFERENCE_GROUND_CONFIRMED",
+              "INSTRUMENT_RATED",
+              "USER_CONFIRMED_SAFE"
+            ],
+            "type": "string"
+          },
+          "title": "Safety Prerequisites",
+          "type": "array"
+        },
+        "template_id": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Template Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_id",
+        "instrument",
+        "power_state",
+        "risk_level",
+        "safety_prerequisites",
+        "requires_safety_gate"
+      ],
+      "title": "TestTemplate",
+      "type": "object"
+    }
+  },
+  "$id": "https://boardtrace.invalid/knowledge/1.0/catalog.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BoardTraceKnowledgeCorpus"
+}

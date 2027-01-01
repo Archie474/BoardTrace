@@ -10,11 +10,15 @@ from starlette.concurrency import run_in_threadpool
 from ..adapters.easyeda.locations import locate
 from ..domain.constraints import VERSION, Problem, not_found, utc
 from ..graph.analysis import analyze
+from ..knowledge.calculators import calculate
+from ..knowledge.catalog import load_catalog
+from ..knowledge.search import search
 from ..schemas.api import (
     AttachmentRequest, CaptureRequest, ClaimAction, ClaimRequest, CreateSession, GraphQuery, Health, ImportProject,
     KnowledgeQuery, PauseRequest, PublishPlan, ReleaseClaim, ReportRequest, WaitRequest,
 )
 from ..schemas.common import Code, Identifier
+from ..schemas.knowledge import CalculationRequest, CalculationResult, KnowledgeContextQuery, KnowledgeContextResult
 from ..schemas.local import BrowserContext, BrowserExchange, UserReviewRequest
 from ..schemas.workflow import AnalysisResult, Draft, FeedbackEvent
 from ..workflow.delivery import Delivery
@@ -27,8 +31,12 @@ Limit = Annotated[int, Query(ge=1, le=100)]
 CursorQuery = Annotated[str | None, Query(max_length=256)]
 
 
-def unsupported() -> Problem:
-    return Problem(501, "NOT_SUPPORTED", "This adapter is not installed in the local service")
+def knowledge_catalog():
+    try:
+        return load_catalog()
+    except (ValueError, OSError, ModuleNotFoundError) as exc:
+        logger.error("Knowledge corpus unavailable type=%s", type(exc).__name__)
+        raise Problem(503, "SERVICE_UNAVAILABLE", "The packaged knowledge corpus is unavailable.") from None
 
 
 def attachment_type(media: str | None, content: bytes) -> str:
@@ -131,7 +139,17 @@ def router_for(workflow: Workflow, delivery: Delivery, access: Access, changes: 
     @router.post("/knowledge/search")
     def knowledge(body: KnowledgeQuery, request: Request):
         access.agent(request)
-        raise unsupported()
+        return search(body, knowledge_catalog())
+
+    @router.post("/knowledge/search/context")
+    def context_knowledge(body: KnowledgeContextQuery, request: Request) -> KnowledgeContextResult:
+        access.agent(request)
+        return search(body, knowledge_catalog())
+
+    @router.post("/knowledge/calculate")
+    def circuit_calculation(body: CalculationRequest, request: Request) -> CalculationResult:
+        access.agent(request)
+        return calculate(body, knowledge_catalog())
 
     @router.post("/sessions/{sid}/plans", status_code=201)
     def publish(sid: Identifier, body: PublishPlan, request: Request):

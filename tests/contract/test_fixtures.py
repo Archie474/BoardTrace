@@ -6,6 +6,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 from pydantic import ValidationError
+from referencing import Registry, Resource
 
 from boardtrace.schemas.workflow import FeedbackEvent, validate_feedback_against_plan
 from boardtrace.schemas.planning import StagePlan
@@ -47,8 +48,18 @@ class FixtureTests(unittest.TestCase):
                 if path.suffix == ".json":
                     Draft202012Validator.check_schema(json.loads(expected))
         self.assertEqual(set((CONTRACTS / "schemas").glob("*.json")), {
-            path for path in generated if path.suffix == ".json"
+            path for path in generated if path.parent == CONTRACTS / "schemas"
         })
+
+    def test_packaged_knowledge_data_matches_catalog_schemas(self):
+        root = CONTRACTS.parent / "knowledge-base"
+        schemas = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in (root / "schema").glob("*.json")}
+        registry = Registry().with_resources((schema["$id"], Resource.from_contents(schema)) for schema in schemas.values())
+        for key, path in {"sources": "sources/index.json", "fmea": "rules/fmea.json",
+                          "fta": "rules/fta.json", "templates": "templates/tests.json"}.items():
+            with self.subTest(file=path):
+                validator = Draft202012Validator(schemas[key], registry=registry)
+                validator.validate(json.loads((root / path).read_text(encoding="utf-8")))
 
     def test_public_payload_shapes(self):
         for case in CASES["shapes"]:

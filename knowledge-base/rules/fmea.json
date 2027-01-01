@@ -1,0 +1,2335 @@
+[
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "SAFETY-PROBE-REF-001",
+      "version": "1.0",
+      "module": "probe_reference",
+      "category": "safety",
+      "symptoms": [
+        "unexpected_current",
+        "measurement_loading"
+      ],
+      "applies_if": [
+        "只审阅当前低压板卡、仪器和探头配置。"
+      ],
+      "requires": [
+        "reference_ground",
+        "instrument_rating",
+        "instrument_input_type"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "reference_path_conflict",
+          "effect": "仪器参考端引入未预期的连接。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TEK-PROBES"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "模板只供设计审阅。保护地与仪器接地按厂家规范保持完整。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "仪器参考端、保护接地和负载回路需要与设计参考匹配。",
+    "tags": [
+      "instrument",
+      "safety"
+    ],
+    "terms": [
+      "探头地夹",
+      "浮地",
+      "probe ground",
+      "参考地",
+      "测量加载"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review"
+    ],
+    "fmea": [
+      {
+        "mode": "reference_path_conflict",
+        "system_effect": "读数失真、保护动作或设备受损。",
+        "evidence": "先用仪器手册和授权电路审阅参考链路。",
+        "exclusion": "参考关系或额定值未核实则停止物理任务。",
+        "severity": "high",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "SUPPLY-PATH-DROP-001",
+      "version": "1.0",
+      "module": "supply_path",
+      "category": "test_method",
+      "symptoms": [
+        "rail_low",
+        "load_dependent_drop"
+      ],
+      "applies_if": [
+        "已确认工作电流和可用的参考点。"
+      ],
+      "requires": [
+        "load_current",
+        "series_resistance",
+        "reference_ground"
+      ],
+      "normal_model": {
+        "calculator_id": "ohm_voltage",
+        "formula": "ΔV = I × R",
+        "validity": [
+          "电流、参考方向和路径电阻已知。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "series_resistance",
+          "effect": "接触或路径阻抗引起负载相关压降。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "OPENSTAX-DC"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "估算适用于已确认的线性电阻路径；动态响应和局部发热另行核验。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "有电流的导线、连接器和公共回流阻抗会产生电压差。",
+    "tags": [
+      "power",
+      "measurement"
+    ],
+    "terms": [
+      "供电压降",
+      "接触电阻",
+      "voltage drop",
+      "供电路径"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "dc_power_path"
+    ],
+    "fmea": [
+      {
+        "mode": "series_resistance",
+        "system_effect": "低电压、复位或模拟偏差。",
+        "evidence": "比较原始供电端与负载端在相同负载条件下的数据。",
+        "exclusion": "区分稳压保护、回流压降和测点差异。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "ASSEMBLY-001",
+      "version": "1.0",
+      "module": "assembly",
+      "category": "component",
+      "symptoms": [
+        "board_dead",
+        "no_output",
+        "intermittent"
+      ],
+      "applies_if": [
+        "有确认的装配资料及可访问位置。"
+      ],
+      "requires": [
+        "board_revision",
+        "assembly_drawing"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "open_joint",
+          "effect": "互连断开或间歇导通。"
+        },
+        {
+          "mode": "solder_bridge",
+          "effect": "焊桥连接邻近节点。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "NASA-SMT",
+        "OPENSTAX-DC"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "装配外观筛查使用参考示例，验收标准取决于制造规范。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "正确器件、方向和焊接使设计网络在实板形成预期电流路径。",
+    "tags": [
+      "assembly",
+      "continuity"
+    ],
+    "terms": [
+      "装配",
+      "漏焊",
+      "虚焊",
+      "桥连",
+      "板卡不工作"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "inspect_assembly",
+      "compare_unpowered_paths"
+    ],
+    "fmea": [
+      {
+        "mode": "open_joint",
+        "system_effect": "下游器件失去供电或信号。",
+        "evidence": "可疑焊点、走线两端不符合设计连通。",
+        "exclusion": "连通证据需排除并联路径与接触不良。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "solder_bridge",
+        "system_effect": "电源受负载拖低或通信线固定。",
+        "evidence": "外观或安全断电检测提示相邻网异常关联。",
+        "exclusion": "先确认设计中是否有合法低阻连接。",
+        "severity": "high",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "LDO-HEADROOM-001",
+      "version": "1.0",
+      "module": "ldo",
+      "category": "topology",
+      "symptoms": [
+        "no_output",
+        "rail_low",
+        "board_dead"
+      ],
+      "applies_if": [
+        "已确认该电源级为 LDO。"
+      ],
+      "requires": [
+        "part_number",
+        "input_voltage",
+        "load_current",
+        "temperature"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "insufficient_headroom",
+          "effect": "输入相对目标输出的余量不足。"
+        },
+        {
+          "mode": "overload_protection",
+          "effect": "输出限流或热保护改变电压。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-LDO"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "不同型号的压差、使能极性、输出电容与热行为分别核对。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "稳压器在使能、输入余量、负载和输出网络符合实际规格时维持目标电压。",
+    "tags": [
+      "power",
+      "regulator"
+    ],
+    "terms": [
+      "电源无输出",
+      "欠压",
+      "低压差",
+      "dropout",
+      "ldo"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "VIN",
+      "VOUT",
+      "EN"
+    ],
+    "pin_roles": [
+      "power",
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "dc_power_path"
+    ],
+    "fmea": [
+      {
+        "mode": "insufficient_headroom",
+        "system_effect": "下游复位或模拟读数偏低。",
+        "evidence": "记录负载变化时输入与输出同步变化的条件。",
+        "exclusion": "规格须对应实际电流和温度；也排查使能和负载。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "overload_protection",
+        "system_effect": "供电不稳或出现循环启动。",
+        "evidence": "核对故障是否随负载或热状态变化。",
+        "exclusion": "须区分上游限流、输出短路与芯片保护。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "LDO-TLV755P-001",
+      "version": "1.0",
+      "module": "ldo",
+      "category": "component",
+      "symptoms": [
+        "no_output",
+        "rail_low"
+      ],
+      "applies_if": [
+        "已核对 TLV755P 订货型号及稳态工况。"
+      ],
+      "requires": [
+        "part_number",
+        "ordered_output_variant",
+        "load_current",
+        "temperature"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "invalid_enable",
+          "effect": "EN 没有达到启用条件。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-TLV755P"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "电压、限流和压差取手册对应行；通用规则未列数值。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "固定输出 LDO 依赖订货版本、输入条件、EN、有效输出电容及负载。",
+    "tags": [
+      "power",
+      "regulator",
+      "part_specific"
+    ],
+    "terms": [
+      "tlv755p",
+      "电源无输出",
+      "输出偏低"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [
+      "TLV755"
+    ],
+    "net_aliases": [
+      "EN",
+      "VIN",
+      "VOUT"
+    ],
+    "pin_roles": [
+      "power",
+      "input",
+      "output"
+    ],
+    "operating_modes": [
+      "steady_state"
+    ],
+    "power_states": [
+      "ON_CURRENT_LIMITED"
+    ],
+    "template_ids": [
+      "design_review",
+      "dc_power_path"
+    ],
+    "fmea": [
+      {
+        "mode": "invalid_enable",
+        "system_effect": "本地输出及下游功能缺失。",
+        "evidence": "在已确认封装映射和参考端的条件下核对 EN、VIN、VOUT。",
+        "exclusion": "核对逻辑来源、拉高或拉低连接和待机状态。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "BUCK-POWER-001",
+      "version": "1.0",
+      "module": "buck",
+      "category": "topology",
+      "symptoms": [
+        "no_output",
+        "rail_low",
+        "ripple",
+        "board_dead"
+      ],
+      "applies_if": [
+        "确认降压转换器和实际反馈结构。"
+      ],
+      "requires": [
+        "part_number",
+        "input_voltage",
+        "enable_state",
+        "load_current"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "no_switching",
+          "effect": "开关级停振。"
+        },
+        {
+          "mode": "feedback_path_fault",
+          "effect": "分压或取样连线偏差。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-BUCK"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "开关节点探头、参考端和仪器额定值必须由安全流程核准。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "开关、电感和续流路径向负载交换能量，反馈调节输出。",
+    "tags": [
+      "power",
+      "switching"
+    ],
+    "terms": [
+      "buck",
+      "降压",
+      "电源无输出",
+      "纹波"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "VIN",
+      "FB",
+      "SW",
+      "VOUT"
+    ],
+    "pin_roles": [
+      "power",
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "dc_power_path",
+      "observe_regulator_activity"
+    ],
+    "fmea": [
+      {
+        "mode": "no_switching",
+        "system_effect": "输出消失或间歇恢复。",
+        "evidence": "核对供电、使能、保护和启动时是否有活动。",
+        "exclusion": "轻载跳脉冲、待机和故障停机需要区分。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "feedback_path_fault",
+        "system_effect": "输出偏离目标或进入保护。",
+        "evidence": "分压器料号和网表与反馈节点情况不一致。",
+        "exclusion": "取样参考端和手册调节条件必须确认。",
+        "severity": "high",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "BOOST-POWER-001",
+      "version": "1.0",
+      "module": "boost",
+      "category": "topology",
+      "symptoms": [
+        "no_output",
+        "rail_low",
+        "ripple"
+      ],
+      "applies_if": [
+        "确认是升压而非反相或多拓扑转换器。"
+      ],
+      "requires": [
+        "part_number",
+        "input_voltage",
+        "load_current",
+        "rectifier_type"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "rectifier_path_fault",
+          "effect": "整流、同步开关或电感路径异常。"
+        },
+        {
+          "mode": "boost_current_limit",
+          "effect": "电感或开关级受到电流限制。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-BOOST"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "稳态连续导通模型不外推到启动或限流。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "升压级通过电感储能和整流路径向输出供能。",
+    "tags": [
+      "power",
+      "switching"
+    ],
+    "terms": [
+      "boost",
+      "升压",
+      "电源无输出",
+      "输出偏低"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "VIN",
+      "SW",
+      "VOUT"
+    ],
+    "pin_roles": [
+      "power",
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "dc_power_path",
+      "observe_regulator_activity"
+    ],
+    "fmea": [
+      {
+        "mode": "rectifier_path_fault",
+        "system_effect": "输出低于目标或被输入路径反向影响。",
+        "evidence": "对照输入、输出、使能和整流器方向。",
+        "exclusion": "某些拓扑禁用后仍可能从输入向输出供电；核对实际手册。",
+        "severity": "high",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "boost_current_limit",
+        "system_effect": "输出随负载下跌或反复启动。",
+        "evidence": "负载条件和输入余量与异常同步。",
+        "exclusion": "结合实际软启动、模式和电感额定值识别原因。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "MCU-BOOT-001",
+      "version": "1.0",
+      "module": "mcu",
+      "category": "topology",
+      "symptoms": [
+        "board_dead",
+        "no_boot",
+        "communication_failure"
+      ],
+      "applies_if": [
+        "已识别具体 MCU、启动方式和封装。"
+      ],
+      "requires": [
+        "part_number",
+        "reset_polarity",
+        "clock_source",
+        "boot_mode"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "reset_not_released",
+          "effect": "复位保持有效或反复触发。"
+        },
+        {
+          "mode": "boot_or_clock_config",
+          "effect": "启动绑带、镜像或时钟配置不匹配。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "NXP-MCU"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "资料为 LPC55(S)xx 示例，其他家族采用其自身手册。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "MCU 依赖所需电源域、复位释放、有效启动配置和所选时钟源。",
+    "tags": [
+      "digital",
+      "boot"
+    ],
+    "terms": [
+      "mcu",
+      "不开机",
+      "不启动",
+      "板卡不工作",
+      "复位",
+      "启动",
+      "boot"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "RESET",
+      "NRST",
+      "BOOT0",
+      "VDD"
+    ],
+    "pin_roles": [
+      "power",
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "dc_power_path",
+      "verify_boot_signals"
+    ],
+    "fmea": [
+      {
+        "mode": "reset_not_released",
+        "system_effect": "程序无法进入预期状态。",
+        "evidence": "对照各供电域的建立、复位状态与时序。",
+        "exclusion": "确认复位有效极性、内部上拉、掉电检测配置。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "boot_or_clock_config",
+        "system_effect": "芯片进入其他启动路径或接口静默。",
+        "evidence": "实际启动状态和固件设计假设不一致。",
+        "exclusion": "内置时钟可用的器件无需假设外部晶振必振。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "I2C-BUS-001",
+      "version": "1.0",
+      "module": "i2c",
+      "category": "topology",
+      "symptoms": [
+        "communication_failure",
+        "no_ack",
+        "bus_stuck"
+      ],
+      "applies_if": [
+        "已确认总线类型、端点模式和参考地。"
+      ],
+      "requires": [
+        "part_number",
+        "bus_mode",
+        "pullup_rail",
+        "address"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "pullup_or_line_fault",
+          "effect": "上拉缺失、电容负载过重或某端持续拉低。"
+        },
+        {
+          "mode": "address_or_readiness",
+          "effect": "地址、使能状态或时间窗不适合。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "NXP-I2C"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "数字解码不能确认满足模拟阈值和上升时间。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "典型 I²C 双线通过开漏和上拉形成逻辑电平，帧中应答与角色、地址和时序相关。",
+    "tags": [
+      "communication",
+      "i2c"
+    ],
+    "terms": [
+      "i2c",
+      "通信失败",
+      "无应答",
+      "无 ack",
+      "总线卡死",
+      "上拉"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "SCL",
+      "SDA"
+    ],
+    "pin_roles": [
+      "bidirectional",
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "check_bus_waveforms",
+      "decode_bus_frames"
+    ],
+    "fmea": [
+      {
+        "mode": "pullup_or_line_fault",
+        "system_effect": "高电平建立异常，可能无法传输。",
+        "evidence": "对比 SCL、SDA 空闲值和上升时间。",
+        "exclusion": "时钟延展、上电复位和端点模式也可表现为低电平。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "address_or_readiness",
+        "system_effect": "目标在该帧无应答。",
+        "evidence": "区分第九拍的应答与整帧电平失真。",
+        "exclusion": "确认 7 位地址和读写位处理；正常 NACK 有多种语义。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "SPI-BUS-001",
+      "version": "1.0",
+      "module": "spi",
+      "category": "topology",
+      "symptoms": [
+        "communication_failure",
+        "word_corruption"
+      ],
+      "applies_if": [
+        "已核对主从和引脚复用。"
+      ],
+      "requires": [
+        "part_number",
+        "clock_mode",
+        "chip_select_polarity",
+        "word_format"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "spi_phase_or_select",
+          "effect": "采样边沿或片选窗口错误。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "MCHP-SPI"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "接口时序以双方手册为准。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "SPI 依赖片选窗口、同一时钟边沿约定和正确的数据方向。",
+    "tags": [
+      "communication",
+      "spi"
+    ],
+    "terms": [
+      "spi",
+      "通信失败",
+      "错码",
+      "片选",
+      "cpol",
+      "cpha"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "SCK",
+      "SCLK",
+      "MOSI",
+      "MISO",
+      "CS"
+    ],
+    "pin_roles": [
+      "input",
+      "output",
+      "bidirectional"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "check_bus_waveforms",
+      "decode_bus_frames"
+    ],
+    "fmea": [
+      {
+        "mode": "spi_phase_or_select",
+        "system_effect": "读回数据错位、固定或无响应。",
+        "evidence": "比较片选、第一位和实际采样边沿。",
+        "exclusion": "区分接口设置、未连接的 MISO 和端点未被选中。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "UART-FRAME-001",
+      "version": "1.0",
+      "module": "uart",
+      "category": "topology",
+      "symptoms": [
+        "communication_failure",
+        "framing_error"
+      ],
+      "applies_if": [
+        "已核对逻辑电平接口与实际收发器类型。"
+      ],
+      "requires": [
+        "part_number",
+        "baud_rate",
+        "frame_format",
+        "logic_levels"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "async_frame_mismatch",
+          "effect": "收发端采样时钟或帧格式不一致。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "MCHP-UART"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "逻辑电平串口和 RS-232/差分接口使用各自标准。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "异步链路依靠约定的速率、极性、位宽、校验和停止位。",
+    "tags": [
+      "communication",
+      "uart"
+    ],
+    "terms": [
+      "uart",
+      "串口",
+      "通信失败",
+      "帧错误",
+      "乱码"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "TX",
+      "RX",
+      "TXD",
+      "RXD"
+    ],
+    "pin_roles": [
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "check_bus_waveforms",
+      "decode_bus_frames"
+    ],
+    "fmea": [
+      {
+        "mode": "async_frame_mismatch",
+        "system_effect": "上层报文丢失或解释错误。",
+        "evidence": "记录空闲电平、实际位时长并按正确配置解码。",
+        "exclusion": "还需排查 TX/RX、线制转换与参考地。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "DIODE-BIAS-001",
+      "version": "1.0",
+      "module": "diode",
+      "category": "component",
+      "symptoms": [
+        "no_output",
+        "rail_low",
+        "reverse_current"
+      ],
+      "applies_if": [
+        "已确认器件类型和方向。"
+      ],
+      "requires": [
+        "part_number",
+        "bias",
+        "parallel_paths"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "wrong_polarity_or_fault",
+          "effect": "反装、开路或短路改变电流路径。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "AAC-DIODE"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "通用模型没有固定正向压降；型号、测试电流和温度必须匹配。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "二极管的偏置状态取决于端子方向、实际电流和器件类型。",
+    "tags": [
+      "devices",
+      "polarity"
+    ],
+    "terms": [
+      "二极管",
+      "极性",
+      "diode",
+      "反接"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [
+      "passive"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "inspect_assembly",
+      "compare_unpowered_paths",
+      "check_transistor_bias"
+    ],
+    "fmea": [
+      {
+        "mode": "wrong_polarity_or_fault",
+        "system_effect": "供电或整流功能异常。",
+        "evidence": "在安全断电下核对方向；根据实际型号解释测试。",
+        "exclusion": "在板并联可造成单次读数歧义。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "BJT-SWITCH-001",
+      "version": "1.0",
+      "module": "bjt",
+      "category": "component",
+      "symptoms": [
+        "no_switch",
+        "overheating"
+      ],
+      "applies_if": [
+        "已确认 NPN/PNP、端子与负载。"
+      ],
+      "requires": [
+        "part_number",
+        "base_current",
+        "load_current"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "insufficient_base_drive",
+          "effect": "负载要求超过给定基极驱动能力。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "AAC-BJT"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "手册规定的饱和压降与基极、集电极电流配套。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "BJT 作为开关时需按拓扑确认截止和饱和条件以及基极驱动。",
+    "tags": [
+      "devices",
+      "bias"
+    ],
+    "terms": [
+      "bjt",
+      "三极管",
+      "基极",
+      "晶体管开关"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "check_transistor_bias"
+    ],
+    "fmea": [
+      {
+        "mode": "insufficient_base_drive",
+        "system_effect": "压降或损耗上升，负载动作异常。",
+        "evidence": "比较基极驱动与集电极回路状态。",
+        "exclusion": "线性放大电路不能按开关饱和判断。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "MOS-GATE-001",
+      "version": "1.0",
+      "module": "mos",
+      "category": "component",
+      "symptoms": [
+        "no_switch",
+        "overheating"
+      ],
+      "applies_if": [
+        "已确认增强型器件、沟道方向和驱动拓扑。"
+      ],
+      "requires": [
+        "part_number",
+        "load_current",
+        "drive_waveform"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "weak_gate_drive",
+          "effect": "栅源驱动不足或切换过慢。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-MOS"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "高侧和浮地参考需验证仪器接法；实物检查遵守当前门控。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "导通能力与 VGS、负载、热状态和实际栅极回路相关。",
+    "tags": [
+      "devices",
+      "gate_drive"
+    ],
+    "terms": [
+      "mosfet",
+      "mos",
+      "栅极",
+      "开关发热"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "GATE"
+    ],
+    "pin_roles": [
+      "input",
+      "output"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "check_transistor_bias",
+      "check_bus_waveforms"
+    ],
+    "fmea": [
+      {
+        "mode": "weak_gate_drive",
+        "system_effect": "导通损耗、开关损耗或负载电压异常。",
+        "evidence": "核对栅对源而非栅对板地的驱动与数据表条件。",
+        "exclusion": "VGS(th) 仅描述特定小电流测试。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "PASSIVE-DIVIDER-001",
+      "version": "1.0",
+      "module": "divider",
+      "category": "topology",
+      "symptoms": [
+        "gain_error",
+        "rail_low",
+        "adc_error"
+      ],
+      "applies_if": [
+        "直流、能用等效电阻表征负载。"
+      ],
+      "requires": [
+        "resistance_values",
+        "reference_voltage",
+        "load_model"
+      ],
+      "normal_model": {
+        "calculator_id": "loaded_divider",
+        "formula": "Vout = Vref + (Vin − Vref) × Rlower_eff / (Rtop + Rlower_eff)",
+        "validity": [
+          "已确认参考源、稳态及负载模型。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "divider_loading",
+          "effect": "负载或仪表并联拉低等效下臂阻抗。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "OPENSTAX-DC"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "电阻容差、参考源和仪器负载需分别量化。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "分压比随电阻和负载阻抗变化，参考端可能是偏置电压。",
+    "tags": [
+      "passive",
+      "analog"
+    ],
+    "terms": [
+      "分压",
+      "divider",
+      "采样值偏差"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "divider_loading",
+        "system_effect": "下游阈值或 ADC 读数错误。",
+        "evidence": "核对输入阻抗随状态的变化及加载前后偏差。",
+        "exclusion": "开关采样负载需按动态模型检查。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "PASSIVE-RC-001",
+      "version": "1.0",
+      "module": "rc",
+      "category": "topology",
+      "symptoms": [
+        "gain_error",
+        "settling_error",
+        "oscillation"
+      ],
+      "applies_if": [
+        "已识别有效一阶低通网络。"
+      ],
+      "requires": [
+        "effective_r",
+        "effective_c",
+        "load_model"
+      ],
+      "normal_model": {
+        "calculator_id": "rc_lowpass",
+        "formula": "τ = R × C；fc = 1 / (2πRC)",
+        "validity": [
+          "小信号线性一阶低通。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "rc_corner_shift",
+          "effect": "阻容错值或偏置使时间常数偏离。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "OPENSTAX-RC"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "电容标称值与有偏压的有效容量可能不同。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "一阶 RC 的响应受实际等效电阻和有效电容量约束。",
+    "tags": [
+      "passive",
+      "analog"
+    ],
+    "terms": [
+      "rc",
+      "滤波",
+      "时间常数",
+      "建立时间"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "rc_corner_shift",
+        "system_effect": "采样时数据未充分建立或信号衰减。",
+        "evidence": "用确认的源、负载和电容工况计算并对照波形。",
+        "exclusion": "多极点和反馈稳定性另行分析。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "SAR-ADC-001",
+      "version": "1.0",
+      "module": "adc",
+      "category": "topology",
+      "symptoms": [
+        "adc_error",
+        "settling_error",
+        "gain_error"
+      ],
+      "applies_if": [
+        "已确认 ADC 类型、采集时间及源阻抗。"
+      ],
+      "requires": [
+        "part_number",
+        "reference_voltage",
+        "acquisition_time",
+        "source_impedance"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "adc_acquisition_unsettled",
+          "effect": "采样电容在采集窗口结束前尚未建立。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-ADC"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "参考端的噪声和瞬态负载需按所用 ADC 另行核对。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "SAR ADC 需要稳定参考和与实际采集窗口匹配的驱动。",
+    "tags": [
+      "analog",
+      "adc"
+    ],
+    "terms": [
+      "adc",
+      "采样偏差",
+      "参考电压",
+      "sar",
+      "建立时间"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [
+      "AIN",
+      "VREF"
+    ],
+    "pin_roles": [
+      "input",
+      "power"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "adc_acquisition_unsettled",
+        "system_effect": "转换结果受采样率和通道序列影响。",
+        "evidence": "对比允许的采样条件和实际源驱动。",
+        "exclusion": "不要从其他 ADC 的位数或参考电压套用限值。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "OPAMP-NONINV-001",
+      "version": "1.0",
+      "module": "opamp_noninverting",
+      "category": "topology",
+      "symptoms": [
+        "gain_error",
+        "output_saturation",
+        "oscillation"
+      ],
+      "applies_if": [
+        "核对负反馈；− 端分压结构与信号端相符。"
+      ],
+      "requires": [
+        "part_number",
+        "feedback_topology",
+        "supply_conditions",
+        "verified_input_output_windows",
+        "reference_voltage",
+        "load_and_frequency"
+      ],
+      "normal_model": {
+        "calculator_id": "noninv_gain_with_reference",
+        "formula": "Vout = Vref + (1 + Rf/Rg)(Vin − Vref)",
+        "validity": [
+          "负反馈成立，器件线性工作。",
+          "供电、共模及差分输入、输出摆幅、负载和动态条件在经验证范围内。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "feedback_ratio_or_open",
+          "effect": "反馈电阻错值、遗漏或断路。"
+        },
+        {
+          "mode": "noninv_common_mode",
+          "effect": "输入共模超过工作区，或输出在负载下耗尽摆幅。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-NONINV",
+        "TI-OPAMP-SPECS"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "共模范围、差分输入限制、负载下输出摆幅及温度以实际手册为准。",
+        "增益带宽近似需满足主极点条件，同时检查噪声增益、压摆率、Vos、Ib 和容性负载。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "信号送 + 端；输出经 Rf 回 − 端，Rg 接到参考端，理想线性增益含参考偏置。",
+    "tags": [
+      "opamp",
+      "negative_feedback"
+    ],
+    "terms": [
+      "同相",
+      "同相比例",
+      "noninverting",
+      "non inverting",
+      "opamp",
+      "op amp",
+      "运放",
+      "贴轨",
+      "增益异常",
+      "振荡"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [
+      "input",
+      "output",
+      "power"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "topology": {
+      "device": "opamp",
+      "feedback": "negative",
+      "noninverting_input": "signal",
+      "inverting_input": "reference_divider"
+    },
+    "template_ids": [
+      "design_review",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "feedback_ratio_or_open",
+        "system_effect": "闭环增益偏差，开路时可能贴轨。",
+        "evidence": "检查连通和比例，比较相对 Vref 的输入输出变化。",
+        "exclusion": "确认误差不是参考漂移或输出削顶。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "noninv_common_mode",
+        "system_effect": "输出削顶或偏移，虚短近似失效。",
+        "evidence": "将 Vin 及预期 Vout 区间对照当前负载的已核实手册条件。",
+        "exclusion": "同一现象也可能由反馈错误造成。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "OPAMP-INV-001",
+      "version": "1.0",
+      "module": "opamp_inverting",
+      "category": "topology",
+      "symptoms": [
+        "gain_error",
+        "output_saturation",
+        "oscillation"
+      ],
+      "applies_if": [
+        "确认输入由电压经 Rin 注入，且反馈接 − 端。"
+      ],
+      "requires": [
+        "part_number",
+        "feedback_topology",
+        "supply_conditions",
+        "verified_input_output_windows",
+        "reference_voltage",
+        "load_and_frequency"
+      ],
+      "normal_model": {
+        "calculator_id": "inverting_gain_with_reference",
+        "formula": "Vout = Vref − (Rf/Rin)(Vin − Vref)",
+        "validity": [
+          "负反馈成立，器件线性工作。",
+          "供电、共模及差分输入、输出摆幅、负载和动态条件在经验证范围内。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "input_or_feedback_resistor",
+          "effect": "Rin、Rf 或参考源阻抗与模型不符。"
+        },
+        {
+          "mode": "inv_output_limit",
+          "effect": "输出摆幅或驱动电流达到边界。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-INVERT",
+        "TI-OPAMP-SPECS"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "共模范围、差分输入限制、负载下输出摆幅及温度以实际手册为准。",
+        "增益带宽近似需满足主极点条件，同时检查噪声增益、压摆率、Vos、Ib 和容性负载。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "输入经过 Rin 到 − 求和点；Rf 负反馈；+ 端在有能力维持的 Vref。",
+    "tags": [
+      "opamp",
+      "negative_feedback"
+    ],
+    "terms": [
+      "反相",
+      "反相比例",
+      "inverting",
+      "opamp",
+      "op amp",
+      "运放",
+      "贴轨",
+      "增益异常",
+      "振荡"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [
+      "input",
+      "output",
+      "power"
+    ],
+    "operating_modes": [],
+    "power_states": [],
+    "topology": {
+      "device": "opamp",
+      "feedback": "negative",
+      "noninverting_input": "reference",
+      "inverting_input": "voltage_sum"
+    },
+    "template_ids": [
+      "design_review",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "input_or_feedback_resistor",
+        "system_effect": "信号增益、工作点或输入负载异常。",
+        "evidence": "核对求和节点连接及相对 Vref 的符号。",
+        "exclusion": "电流输入拓扑需改用跨阻模型。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "inv_output_limit",
+        "system_effect": "预测增益可计算，但实际线性输出异常。",
+        "evidence": "在证实共模和参考满足手册后核对负载下摆幅。",
+        "exclusion": "需要区分限幅、输入保护和错误反馈。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "OPAMP-FOLLOW-001",
+      "version": "1.0",
+      "module": "opamp_buffer",
+      "category": "topology",
+      "symptoms": [
+        "gain_error",
+        "output_saturation",
+        "oscillation"
+      ],
+      "applies_if": [
+        "确认直接负反馈、单位增益稳定与可接受负载。"
+      ],
+      "requires": [
+        "part_number",
+        "feedback_topology",
+        "supply_conditions",
+        "verified_input_output_windows",
+        "reference_voltage",
+        "load_and_frequency"
+      ],
+      "normal_model": {
+        "calculator_id": "voltage_follower",
+        "formula": "Vout ≈ Vin",
+        "validity": [
+          "负反馈成立，器件线性工作。",
+          "供电、共模及差分输入、输出摆幅、负载和动态条件在经验证范围内。",
+          "器件与当前负载可在单位增益下稳定工作。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "capacitive_instability",
+          "effect": "负载或探头电容改变环路稳定性。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-OPAMP-HANDBOOK",
+        "TI-OPAMP-SPECS"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "共模范围、差分输入限制、负载下输出摆幅及温度以实际手册为准。",
+        "增益带宽近似需满足主极点条件，同时检查噪声增益、压摆率、Vos、Ib 和容性负载。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "输出直连 − 端，输入在 + 端；适合单位增益稳定的器件。",
+    "tags": [
+      "opamp",
+      "negative_feedback"
+    ],
+    "terms": [
+      "跟随",
+      "缓冲器",
+      "buffer",
+      "voltage follower",
+      "opamp",
+      "运放",
+      "贴轨",
+      "振荡"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "topology": {
+      "device": "opamp",
+      "feedback": "negative",
+      "noninverting_input": "signal",
+      "inverting_input": "output_direct"
+    },
+    "template_ids": [
+      "design_review",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "capacitive_instability",
+        "system_effect": "输出振铃或持续振荡。",
+        "evidence": "记录负载与探头配置，观察已有信号的输出。",
+        "exclusion": "供电扰动与探头错误接地可能产生相似波形。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "OPAMP-TIA-001",
+      "version": "1.0",
+      "module": "opamp_tia",
+      "category": "topology",
+      "symptoms": [
+        "gain_error",
+        "output_saturation",
+        "oscillation",
+        "excess_noise"
+      ],
+      "applies_if": [
+        "核对电流方向、偏置、反馈网络和供电工作区。"
+      ],
+      "requires": [
+        "part_number",
+        "feedback_topology",
+        "supply_conditions",
+        "verified_input_output_windows",
+        "reference_voltage",
+        "load_and_frequency"
+      ],
+      "normal_model": {
+        "calculator_id": "transimpedance_dc",
+        "formula": "Vout = Vref − Iin × Rf，Iin 正方向为流入反相求和点",
+        "validity": [
+          "负反馈成立，器件线性工作。",
+          "供电、共模及差分输入、输出摆幅、负载和动态条件在经验证范围内。",
+          "已确认电流符号及直流稳态。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "tia_current_or_leakage",
+          "effect": "光电二极管方向、偏置、漏电或输入偏置改变净电流。"
+        },
+        {
+          "mode": "tia_loop_instability",
+          "effect": "反馈电容与传感器、运放输入寄生不匹配。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-TIA",
+        "TI-OPAMP-SPECS"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "共模范围、差分输入限制、负载下输出摆幅及温度以实际手册为准。",
+        "增益带宽近似需满足主极点条件，同时检查噪声增益、压摆率、Vos、Ib 和容性负载。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "电流进入反相求和点，Rf 将其转为相对 Vref 的反向电压变化。Cf 与寄生电容共同改变噪声增益和闭环稳定性。",
+    "tags": [
+      "opamp",
+      "negative_feedback"
+    ],
+    "terms": [
+      "跨阻",
+      "光电二极管",
+      "tia",
+      "transimpedance",
+      "opamp",
+      "运放",
+      "贴轨",
+      "振荡"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "topology": {
+      "device": "opamp",
+      "feedback": "negative",
+      "noninverting_input": "reference",
+      "inverting_input": "current_sum"
+    },
+    "template_ids": [
+      "tia_check_sensor_and_feedback",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "tia_current_or_leakage",
+        "system_effect": "暗态偏移、反号或输出触轨。",
+        "evidence": "审阅方向和连接，在经核验的可探测输出端比较条件变化。",
+        "exclusion": "高阻求和节点不可直接假定可测；探头、污染和环境光可改变结果。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      },
+      {
+        "mode": "tia_loop_instability",
+        "system_effect": "出现超调、振荡或噪声异常。",
+        "evidence": "记录传感器电容条件、Rf/Cf、负载和输出波形。",
+        "exclusion": "DC 跨阻系数不能确定带宽、相位裕度或 Cf。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "OPAMP-DIFF-001",
+      "version": "1.0",
+      "module": "opamp_difference",
+      "category": "topology",
+      "symptoms": [
+        "gain_error",
+        "output_saturation",
+        "common_mode_error"
+      ],
+      "applies_if": [
+        "确认单运放四电阻差分拓扑，两臂比名义匹配。"
+      ],
+      "requires": [
+        "part_number",
+        "feedback_topology",
+        "supply_conditions",
+        "verified_input_output_windows",
+        "reference_voltage",
+        "load_and_frequency",
+        "resistor_ratio_match"
+      ],
+      "normal_model": {
+        "calculator_id": "matched_difference",
+        "formula": "Vout = Vref + k(Vplus − Vminus)",
+        "validity": [
+          "负反馈成立，器件线性工作。",
+          "供电、共模及差分输入、输出摆幅、负载和动态条件在经验证范围内。",
+          "两边真实电阻比匹配；两个源和参考端足够低阻。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "ratio_mismatch",
+          "effect": "匹配误差让共模信号转为输出误差。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-DIFF",
+        "TI-OPAMP-SPECS"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "共模范围、差分输入限制、负载下输出摆幅及温度以实际手册为准。",
+        "增益带宽近似需满足主极点条件，同时检查噪声增益、压摆率、Vos、Ib 和容性负载。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "四电阻差分级在两组臂比匹配时按差模增益转换，共模抑制受比值误差限制。",
+    "tags": [
+      "opamp",
+      "negative_feedback"
+    ],
+    "terms": [
+      "差分",
+      "减法器",
+      "difference amplifier",
+      "opamp",
+      "运放",
+      "贴轨",
+      "增益异常"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "topology": {
+      "device": "opamp",
+      "feedback": "negative",
+      "noninverting_input": "weighted_signal",
+      "inverting_input": "voltage_sum"
+    },
+    "template_ids": [
+      "design_review",
+      "verify_analog_reference",
+      "check_analog_response"
+    ],
+    "fmea": [
+      {
+        "mode": "ratio_mismatch",
+        "system_effect": "输入差很小仍有明显偏移。",
+        "evidence": "检查配对电阻和同时变化的两路输入。",
+        "exclusion": "电阻网络的实际比值误差和运放失调需分别检查。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "COMPARATOR-HYST-001",
+      "version": "1.0",
+      "module": "comparator",
+      "category": "topology",
+      "symptoms": [
+        "chatter",
+        "wrong_threshold",
+        "oscillation",
+        "output_saturation"
+      ],
+      "applies_if": [
+        "确认正反馈、参考连接、输出结构及实际高低电平。"
+      ],
+      "requires": [
+        "part_number",
+        "feedback_topology",
+        "reference_voltage",
+        "output_levels",
+        "pullup_and_load"
+      ],
+      "normal_model": {
+        "calculator_id": "comparator_inverting_thresholds",
+        "formula": "Vth = (Rfb × Vref + Rref × Vout_state) / (Rfb + Rref)",
+        "validity": [
+          "反相外部正反馈拓扑。",
+          "已知带负载 VoLow/VoHigh，参考足够低阻。"
+        ]
+      },
+      "failure_modes": [
+        {
+          "mode": "threshold_reference_fault",
+          "effect": "阈值分压网络、参考或输出加载偏差。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "TI-COMPARATOR"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "比较器使用翻转判据；有意贴轨需结合输出类型解释。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "在指定反相拓扑中信号接 − 端，+ 端由参考和输出正反馈共同确定两个阈值。",
+    "tags": [
+      "comparator",
+      "positive_feedback"
+    ],
+    "terms": [
+      "比较器",
+      "迟滞",
+      "hysteresis",
+      "comparator",
+      "贴轨",
+      "振荡"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "topology": {
+      "device": "comparator",
+      "feedback": "positive",
+      "noninverting_input": "positive_feedback_divider",
+      "inverting_input": "signal"
+    },
+    "template_ids": [
+      "design_review",
+      "verify_comparator_edges"
+    ],
+    "fmea": [
+      {
+        "mode": "threshold_reference_fault",
+        "system_effect": "切换过早、过晚或迟滞不足。",
+        "evidence": "分别记录上下行翻转点、参考和输出高低值。",
+        "exclusion": "输入过慢、噪声、内部迟滞和输出上拉会影响观测。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "MEASUREMENT-PARALLEL-001",
+      "version": "1.0",
+      "module": "in_circuit_measurement",
+      "category": "instrument",
+      "symptoms": [
+        "resistance_mismatch",
+        "false_continuity"
+      ],
+      "applies_if": [
+        "实板断电、储能已确认安全，仪器和参考端可用。"
+      ],
+      "requires": [
+        "parallel_paths",
+        "instrument_mode"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "parallel_path_bias",
+          "effect": "测到等效网络而非单器件。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "OPENSTAX-DC"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "禁止把在板阻值看作器件单体值。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "在板表读数可能由多条并联路径和器件偏置共同决定。",
+    "tags": [
+      "instrument",
+      "safety"
+    ],
+    "terms": [
+      "在板测量",
+      "并联",
+      "通断",
+      "in circuit"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [
+      "OFF_AND_SAFE"
+    ],
+    "template_ids": [
+      "design_review",
+      "compare_unpowered_paths"
+    ],
+    "fmea": [
+      {
+        "mode": "parallel_path_bias",
+        "system_effect": "误判装配或器件损坏。",
+        "evidence": "记录测点、极性、量程和可见支路。",
+        "exclusion": "仅在授权流程和模型允许时用其他独立证据区分。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "REPAIR-VERIFY-001",
+      "version": "1.0",
+      "module": "verification",
+      "category": "repair_verification",
+      "symptoms": [
+        "intermittent",
+        "rail_low",
+        "no_output"
+      ],
+      "applies_if": [
+        "用户已确认实际修复及可重复的验证工况。"
+      ],
+      "requires": [
+        "baseline_evidence",
+        "repair_record",
+        "board_revision"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "non_equivalent_retest",
+          "effect": "修复后测量条件与原故障不等价。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "OPENSTAX-POWER"
+      ],
+      "review_state": "verified_source",
+      "limitations": [
+        "复测模板本身没有任务执行权限。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "复测使用可比的电源、负载与测量参考，记录原异常是否复现。",
+    "tags": [
+      "verification",
+      "safety"
+    ],
+    "terms": [
+      "复测",
+      "修复验证",
+      "verification",
+      "电源无输出"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "recheck_repaired_condition"
+    ],
+    "fmea": [
+      {
+        "mode": "non_equivalent_retest",
+        "system_effect": "待确认的异常被误认为解决。",
+        "evidence": "对照故障前后负载、参考、量程和输入条件。",
+        "exclusion": "只有可比复测和工作流证据能支持结论。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "DECOUPLING-REVIEW-001",
+      "version": "1.0",
+      "module": "decoupling",
+      "category": "failure_mode",
+      "symptoms": [
+        "rail_low",
+        "board_dead",
+        "ripple"
+      ],
+      "applies_if": [
+        "确认在供电支路上，并取得具体器件资料。"
+      ],
+      "requires": [
+        "part_number",
+        "source_impedance",
+        "load_current"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "suspected_leakage",
+          "effect": "某支路漏电可能增加负载。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "OPENSTAX-RC"
+      ],
+      "review_state": "needs_review",
+      "limitations": [
+        "通用 RC 资料不认证具体去耦电容或漏电阈值；本规则仅作待查线索。"
+      ],
+      "data_mode": "real"
+    },
+    "normal_mechanism": "推荐去耦网络按设计提供局部储能，实际元件漏电、偏置和频率特性需另查。",
+    "tags": [
+      "power",
+      "capacitor"
+    ],
+    "terms": [
+      "去耦",
+      "漏电",
+      "decoupling",
+      "供电纹波"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "design_review",
+      "compare_unpowered_paths"
+    ],
+    "fmea": [
+      {
+        "mode": "suspected_leakage",
+        "system_effect": "电源启动失败或电池耗电增加。",
+        "evidence": "异常轨下的可疑支路和温度相关证据。",
+        "exclusion": "静态低阻也可能来自正常负载；缺手册时保留待查。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "rule": {
+      "schema_version": "1.0",
+      "rule_id": "MOCK-FIXTURE-001",
+      "version": "1.0",
+      "module": "mock_fixture",
+      "category": "symptom",
+      "symptoms": [
+        "mock",
+        "no_output"
+      ],
+      "applies_if": [
+        "仅适用于明确的模拟会话。"
+      ],
+      "requires": [
+        "synthetic_context"
+      ],
+      "normal_model": null,
+      "failure_modes": [
+        {
+          "mode": "synthetic_fault",
+          "effect": "合成状态偏离演示预期。"
+        }
+      ],
+      "test_templates": [],
+      "candidate_priority": "context_dependent",
+      "source_ids": [
+        "OPENSTAX-DC"
+      ],
+      "review_state": "needs_review",
+      "limitations": [
+        "无实板证据。"
+      ],
+      "data_mode": "mock"
+    },
+    "normal_mechanism": "合成场景用于验证规则筛选。",
+    "tags": [
+      "mock"
+    ],
+    "terms": [
+      "mock",
+      "模拟"
+    ],
+    "part_numbers": [],
+    "part_prefixes": [],
+    "net_aliases": [],
+    "pin_roles": [],
+    "operating_modes": [],
+    "power_states": [],
+    "template_ids": [
+      "mock_visual_check"
+    ],
+    "fmea": [
+      {
+        "mode": "synthetic_fault",
+        "system_effect": "模拟场景需要后续检查。",
+        "evidence": "用合成证据验证数据流。",
+        "exclusion": "真实会话不使用此条目。",
+        "severity": "context_dependent",
+        "detectability": "indirect",
+        "occurrence": "unknown"
+      }
+    ]
+  }
+]

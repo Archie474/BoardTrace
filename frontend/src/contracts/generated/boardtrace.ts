@@ -202,11 +202,59 @@ export type ExpiresAt1 = string;
 export type SchemaVersion6 = "1.0";
 export type SessionId4 = string;
 export type Ticket1 = string;
+export type CalculatorId =
+  | "ohm_voltage"
+  | "resistor_power"
+  | "loaded_divider"
+  | "rc_lowpass"
+  | "noninv_gain_with_reference"
+  | "inverting_gain_with_reference"
+  | "voltage_follower"
+  | "transimpedance_dc"
+  | "matched_difference"
+  | "comparator_inverting_thresholds";
+export type MaxV = number;
+export type MinV = number;
+export type DataMode3 = "mock" | "real";
+export type TolerancePercent = number | null;
+export type QuantityUnit =
+  "V" | "mV" | "uV" | "A" | "mA" | "uA" | "nA" | "ohm" | "kohm" | "Mohm" | "F" | "uF" | "nF" | "pF" | "1";
+export type QuantityValue = number | null;
+export type SchemaVersion7 = "1.0";
+export type Applicability = "conditions_met" | "unknown" | "outside_model";
+export type CalculatorId1 =
+  | "ohm_voltage"
+  | "resistor_power"
+  | "loaded_divider"
+  | "rc_lowpass"
+  | "noninv_gain_with_reference"
+  | "inverting_gain_with_reference"
+  | "voltage_follower"
+  | "transimpedance_dc"
+  | "matched_difference"
+  | "comparator_inverting_thresholds";
+export type DataMode4 = "mock" | "real";
+export type Issues = string[];
+export type SchemaVersion8 = "1.0";
+export type ArtifactId2 = string | null;
+export type Locator = string;
+export type Publisher = string;
+export type ReviewState = "verified_source" | "needs_review" | "deprecated";
+export type Revision = string;
+export type SourceId = string;
+export type Title2 = string;
+export type Url = string | null;
+export type Sources = SourceCitation[];
+export type Status1 = "calculated" | "missing_input" | "invalid_input";
+export type MaxValue = number | null;
+export type MinValue = number | null;
+export type CalculatedUnit = "V" | "W" | "s" | "Hz" | "1" | "V/A";
+export type IdealValue = number;
 export type AuthorizationId = string;
 export type Capabilities = ("schematic" | "netlist" | "bom" | "pcb" | "locations")[];
 export type ExpectedSessionRevision = number;
 export type RequestId1 = string;
-export type SchemaVersion7 = "1.0";
+export type SchemaVersion9 = "1.0";
 export type Completeness = "complete" | "partial";
 export type Package = string | null;
 export type PartNumber = string | null;
@@ -214,7 +262,7 @@ export type PinIds = string[];
 export type Refdes1 = string;
 export type SourceRef = string | null;
 export type Components = Component[];
-export type DataMode3 = "mock" | "real";
+export type DataMode5 = "mock" | "real";
 export type BoardRevision = string | null;
 export type CapturedAt = string;
 export type CliVersion = string | null;
@@ -224,7 +272,7 @@ export type Id = string;
 export type Name = string | null;
 export type PinIds1 = string[];
 export type Nets = Net1[];
-export type ArtifactId2 = string | null;
+export type ArtifactId3 = string | null;
 export type CoordinateFrame1 = string | null;
 export type Layer1 = string | null;
 export type MappingStatus2 = "confirmed" | "unknown" | "ambiguous" | "inaccessible";
@@ -245,12 +293,12 @@ export type Role = "unknown" | "power" | "ground" | "input" | "output" | "bidire
 export type SourceRef1 = string | null;
 export type Pins = Pin1[];
 export type ProjectRevision4 = string;
-export type ArtifactId3 = string | null;
+export type ArtifactId4 = string | null;
 export type Detail = string;
 export type Kind1 = "schematic" | "netlist" | "bom" | "pcb" | "user_image" | "mock";
 export type SourceRef2 = string;
 export type Provenance = Provenance1[];
-export type SchemaVersion8 = "1.0";
+export type SchemaVersion10 = "1.0";
 export type SessionId5 = string;
 export type SnapshotId = string;
 export type Source1 = "eda_cli" | "offline_copy" | "user_export" | "mock";
@@ -263,20 +311,20 @@ export type EventId1 = string;
 export type ExpiresAt2 = string;
 export type LeaseRevision = number;
 export type OwnerInstance1 = string;
-export type SchemaVersion9 = "1.0";
+export type SchemaVersion11 = "1.0";
 export type SessionId6 = string;
-export type Status1 = "CLAIMED" | "PROCESSING" | "EXPIRED" | "RELEASED" | "COMMITTED" | "CANCELLED";
+export type Status2 = "CLAIMED" | "PROCESSING" | "EXPIRED" | "RELEASED" | "COMMITTED" | "CANCELLED";
 export type ClaimId2 = string;
 export type EventId2 = string;
 export type ExpectedLeaseRevision = number;
 export type OwnerInstance2 = string;
 export type RequestId2 = string;
-export type SchemaVersion10 = "1.0";
+export type SchemaVersion12 = "1.0";
 export type CreatedAt1 = string;
 export type EventId3 = string;
 export type EventStatus = "QUEUED" | "CLAIMED" | "PROCESSING" | "DONE" | "CANCELLED";
 export type EvidenceSnapshotId = string;
-export type DataMode4 = "mock" | "real";
+export type DataMode6 = "mock" | "real";
 export type DraftRevision = number | null;
 export type EventType =
   | "intake_submission"
@@ -316,44 +364,44 @@ export type Instrument1 =
     )
   | null;
 export type Reason1 = string | null;
-export type Status2 = "unanswered" | "normal" | "abnormal" | "unknown" | "unavailable" | "skipped" | "blocked";
+export type Status3 = "unanswered" | "normal" | "abnormal" | "unknown" | "unavailable" | "skipped" | "blocked";
 export type TaskId1 = string;
 export type RawText = string;
 export type Reason2 = string | null;
 export type State2 = "measured" | "unknown";
 export type Value = number | null;
 export type Results = TaskResult[];
-export type SchemaVersion11 = "1.0";
+export type SchemaVersion13 = "1.0";
 export type SessionId7 = string;
 export type StageId1 = string | null;
 export type SubmissionId = string;
-export type SchemaVersion12 = "1.0";
+export type SchemaVersion14 = "1.0";
 export type Sequence = number;
 export type ContentDigest = string;
 export type EventId4 = string;
 export type EvidenceSnapshotId1 = string;
 export type FrozenAt = string;
-export type SchemaVersion13 = "1.0";
-export type SchemaVersion14 = "1.0";
+export type SchemaVersion15 = "1.0";
+export type SchemaVersion16 = "1.0";
 export type EventId5 = string;
 export type OwnerInstance3 = string;
 export type RequestId3 = string;
-export type SchemaVersion15 = "1.0";
+export type SchemaVersion17 = "1.0";
 export type AnalysisId1 = string;
 export type CommittedAt = string;
 export type EventId6 = string;
 export type PublishedPlanVersion = number | null;
-export type SchemaVersion16 = "1.0";
-export type SessionRevision = number;
-export type DataMode5 = "mock" | "real";
-export type RequestId4 = string;
-export type SchemaVersion17 = "1.0";
-export type UserRequest = string;
 export type SchemaVersion18 = "1.0";
+export type SessionRevision = number;
+export type DataMode7 = "mock" | "real";
+export type RequestId4 = string;
+export type SchemaVersion19 = "1.0";
+export type UserRequest = string;
+export type SchemaVersion20 = "1.0";
 export type AnalysisStatus = "NONE" | "NOT_STARTED" | "ANALYZING" | "DONE" | "FAILED" | "UNKNOWN";
 export type BeginAckAt1 = string | null;
 export type CandidateSummary = Candidate[];
-export type DataMode6 = "mock" | "real";
+export type DataMode8 = "mock" | "real";
 export type FinishReason1 = ("RESOLVED" | "UNRESOLVED" | "USER_STOPPED") | null;
 export type LatestAdvice = string | null;
 export type ManualResume = "yes" | "no" | "unknown";
@@ -366,26 +414,26 @@ export type SnapshotId1 = string | null;
 export type ResumeHint = string | null;
 export type RunState =
   "PLANNING" | "AWAITING_USER" | "FEEDBACK_QUEUED" | "ANALYZING" | "PAUSED" | "SAFETY_STOPPED" | "FINISHED";
-export type SchemaVersion19 = "1.0";
+export type SchemaVersion21 = "1.0";
 export type SessionId8 = string;
 export type SessionRevision1 = number;
 export type StageId2 = string | null;
 export type DeadlineAt = string | null;
 export type EffectiveWaitSec = number | null;
-export type SchemaVersion20 = "1.0";
+export type SchemaVersion22 = "1.0";
 export type ServerNow = string;
 export type StartedAt = string | null;
 export type WaitStatus = "WAIT_ACTIVE" | "WAIT_EXPIRED" | "WAIT_UNKNOWN" | "WAIT_INACTIVE";
 export type TimeoutSource = "installer_verified" | "project_verified" | "measured" | "conservative" | "unknown";
 export type WaitId = string | null;
 export type WorkspaceUrl = string;
-export type DataMode7 = "mock" | "real";
+export type DataMode9 = "mock" | "real";
 export type DraftRevision1 = number;
 export type Notes1 = string | null;
 export type PlanVersion3 = number;
 export type ProjectRevision7 = string | null;
 export type Results1 = TaskResult[];
-export type SchemaVersion21 = "1.0";
+export type SchemaVersion23 = "1.0";
 export type SessionId9 = string;
 export type StageId3 = string;
 export type Code =
@@ -421,14 +469,14 @@ export type Reason3 = string;
 export type Details = ErrorDetail[];
 export type Message = string;
 export type Retryable = boolean;
-export type SchemaVersion22 = "1.0";
+export type SchemaVersion24 = "1.0";
 export type Depth = number;
 export type Focus = string | null;
 export type ProjectRevision8 = string;
 export type Query = "topology" | "neighborhood" | "modules";
-export type SchemaVersion23 = "1.0";
+export type SchemaVersion25 = "1.0";
 export type SnapshotId2 = string;
-export type DataMode8 = "mock" | "real";
+export type DataMode10 = "mock" | "real";
 export type Relation = "supply" | "signal" | "control" | "feedback" | "unknown";
 export type SourceModule = string;
 export type TargetModule = string;
@@ -448,26 +496,26 @@ export type Kind3 = "component" | "pin" | "net";
 export type Label4 = string;
 export type Nodes = GraphNode[];
 export type ProjectRevision9 = string;
-export type SchemaVersion24 = "1.0";
+export type SchemaVersion26 = "1.0";
 export type SnapshotId3 = string;
 export type Warnings1 = string[];
-export type SchemaVersion25 = "1.0";
+export type SchemaVersion27 = "1.0";
 export type ServerNow1 = string;
 export type Service = "boardtrace";
 export type ServiceVersion = string;
-export type Status3 = "ready" | "degraded" | "starting";
+export type Status4 = "ready" | "degraded" | "starting";
 export type Items = (StagePlan | EvidenceSnapshot | StoredEvent | AnalysisResult | Artifact)[];
 export type NextCursor = string | null;
-export type SchemaVersion26 = "1.0";
+export type SchemaVersion28 = "1.0";
 export type SessionRevision2 = number;
-export type ArtifactId4 = string | null;
+export type ArtifactId5 = string | null;
 export type AuthorizationId1 = string | null;
 export type ConfirmedBoardRevision = string;
 export type ExpectedSessionRevision1 = number;
 export type RequestId5 = string;
-export type SchemaVersion27 = "1.0";
+export type SchemaVersion29 = "1.0";
 export type Source3 = "authorized_copy" | "uploaded_export";
-export type SchemaVersion28 = "1.0";
+export type SchemaVersion30 = "1.0";
 export type SessionRevision3 = number;
 export type AvailableInstruments = (
   | "visual"
@@ -479,40 +527,35 @@ export type AvailableInstruments = (
   | "thermal_probe"
   | "serial"
 )[];
-export type DataMode9 = "mock" | "real";
+export type DataMode11 = "mock" | "real";
+export type Limit = number;
 export type Module = string | null;
+export type Net2 = string | null;
+export type OperatingMode = string | null;
+export type PartNumber1 = string | null;
+export type PinRole = ("power" | "ground" | "input" | "output" | "bidirectional" | "passive" | "unknown") | null;
+export type PowerState1 = "NOT_APPLICABLE" | "OFF_AND_SAFE" | "ON_CURRENT_LIMITED" | "UNKNOWN";
 export type Query1 = string;
-export type SchemaVersion29 = "1.0";
+export type SchemaVersion31 = "1.0";
 export type Tags = string[];
-export type AppliesIf = string[];
-export type CandidatePriority = "high" | "medium" | "low" | "context_dependent";
-export type Category =
-  | "component"
-  | "topology"
-  | "symptom"
-  | "failure_mode"
-  | "test_method"
-  | "safety"
-  | "instrument"
-  | "repair_verification";
-export type DataMode10 = "mock" | "real";
-export type Effect = string;
+export type Device = ("opamp" | "comparator") | null;
+export type Feedback = ("negative" | "positive") | null;
+export type InvertingInput =
+  ("reference_divider" | "voltage_sum" | "output_direct" | "current_sum" | "signal") | null;
+export type NoninvertingInput = ("signal" | "reference" | "weighted_signal" | "positive_feedback_divider") | null;
+export type Applicability1 = "candidate" | "needs_confirmation";
+export type Detectability = "direct" | "indirect" | "context_dependent";
+export type Evidence = string;
+export type Exclusion = string;
 export type Mode1 = string;
-export type FailureModes = FailureMode[];
-export type Limitations = string[];
-export type Module1 = string;
-export type CalculatorId = string | null;
-export type Formula = string | null;
-export type Validity = string[];
-export type Requires = string[];
-export type ReviewState = "verified_source" | "needs_review" | "deprecated";
+export type Occurrence = "unknown";
+export type Severity = "low" | "medium" | "high" | "context_dependent";
+export type SystemEffect = string;
+export type FailureAssessments = FailureAssessment[];
+export type MatchedOn = string[];
+export type NormalMechanism = string;
 export type RuleId = string;
-export type SchemaVersion30 = "1.0";
-/**
- * @minItems 1
- */
-export type SourceIds1 = [string, ...string[]];
-export type Symptoms = string[];
+export type ExpectedEvidence = string;
 /**
  * @minItems 1
  */
@@ -538,6 +581,8 @@ export type Instrument2 = [
     | "serial"
   )[]
 ];
+export type Purpose = string;
+export type Reasons = string[];
 export type RequiresSafetyGate = true;
 export type SafetyPrerequisites1 = (
   | "DISCONNECTED"
@@ -548,49 +593,130 @@ export type SafetyPrerequisites1 = (
   | "INSTRUMENT_RATED"
   | "USER_CONFIRMED_SAFE"
 )[];
+export type Status5 = "context_matches" | "blocked" | "unknown" | "review_required";
 export type TemplateId = string;
+export type Templates = TemplateMatch[];
+export type Unresolved = string[];
+export type Matches = KnowledgeMatch[];
+export type AppliesIf = string[];
+export type CandidatePriority = "high" | "medium" | "low" | "context_dependent";
+export type Category =
+  | "component"
+  | "topology"
+  | "symptom"
+  | "failure_mode"
+  | "test_method"
+  | "safety"
+  | "instrument"
+  | "repair_verification";
+export type DataMode12 = "mock" | "real";
+export type Effect = string;
+export type Mode2 = string;
+export type FailureModes = FailureMode[];
+export type Limitations = string[];
+export type Module1 = string;
+export type CalculatorId2 = string | null;
+export type Formula = string | null;
+export type Validity = string[];
+export type Requires = string[];
+export type ReviewState1 = "verified_source" | "needs_review" | "deprecated";
+export type RuleId1 = string;
+export type SchemaVersion32 = "1.0";
+/**
+ * @minItems 1
+ */
+export type SourceIds1 = [string, ...string[]];
+export type Symptoms = string[];
+/**
+ * @minItems 1
+ */
+export type Instrument3 = [
+  (
+    | "visual"
+    | "multimeter"
+    | "bench_supply"
+    | "oscilloscope"
+    | "logic_analyzer"
+    | "function_generator"
+    | "thermal_probe"
+    | "serial"
+  ),
+  ...(
+    | "visual"
+    | "multimeter"
+    | "bench_supply"
+    | "oscilloscope"
+    | "logic_analyzer"
+    | "function_generator"
+    | "thermal_probe"
+    | "serial"
+  )[]
+];
+export type RequiresSafetyGate1 = true;
+export type SafetyPrerequisites2 = (
+  | "DISCONNECTED"
+  | "STORED_ENERGY_SAFE"
+  | "BOARD_LIMITS_CONFIRMED"
+  | "CURRENT_LIMIT_SET"
+  | "REFERENCE_GROUND_CONFIRMED"
+  | "INSTRUMENT_RATED"
+  | "USER_CONFIRMED_SAFE"
+)[];
+export type TemplateId1 = string;
 export type TestTemplates = TestTemplate[];
 export type Version = string;
 export type Rules = Rule[];
-export type SchemaVersion31 = "1.0";
-export type ArtifactId5 = string | null;
-export type Locator = string;
-export type Publisher = string;
-export type ReviewState1 = "verified_source" | "needs_review" | "deprecated";
-export type Revision = string;
-export type SourceId = string;
-export type Title2 = string;
-export type Url = string | null;
-export type Sources = SourceCitation[];
-export type DataMode11 = "mock" | "real";
+export type SchemaVersion33 = "1.0";
+export type Sources1 = SourceCitation[];
+export type Truncated = boolean;
+export type Warnings2 = string[];
+export type AvailableInstruments1 = (
+  | "visual"
+  | "multimeter"
+  | "bench_supply"
+  | "oscilloscope"
+  | "logic_analyzer"
+  | "function_generator"
+  | "thermal_probe"
+  | "serial"
+)[];
+export type DataMode13 = "mock" | "real";
+export type Module2 = string | null;
+export type Query2 = string;
+export type SchemaVersion34 = "1.0";
+export type Tags1 = string[];
+export type Rules1 = Rule[];
+export type SchemaVersion35 = "1.0";
+export type Sources2 = SourceCitation[];
+export type DataMode14 = "mock" | "real";
 export type Locations = PcbLocation[];
 export type ProjectRevision10 = string;
-export type SchemaVersion32 = "1.0";
+export type SchemaVersion36 = "1.0";
 export type SnapshotId4 = string;
 export type Visuals = VisualReference[];
-export type Warnings2 = string[];
+export type Warnings3 = string[];
 export type Action = "pause" | "resume";
 export type ExpectedSessionRevision2 = number;
 export type Reason4 = string;
 export type RequestId6 = string;
 export type SafetyReviewId = string | null;
-export type SchemaVersion33 = "1.0";
+export type SchemaVersion37 = "1.0";
 export type Items1 = StoredEvent[];
 export type NextCursor1 = string | null;
 export type ResumeHint1 = string | null;
-export type SchemaVersion34 = "1.0";
+export type SchemaVersion38 = "1.0";
 export type ExpectedSessionRevision3 = number;
 export type RequestId7 = string;
-export type SchemaVersion35 = "1.0";
-export type SchemaVersion36 = "1.0";
+export type SchemaVersion39 = "1.0";
+export type SchemaVersion40 = "1.0";
 export type SessionRevision4 = number;
 export type WorkspaceUrl1 = string;
-export type DataMode12 = "mock" | "real";
+export type DataMode15 = "mock" | "real";
 export type EventId7 = string;
 export type EvidenceSnapshotId2 = string;
 export type ResumeHint2 = string | null;
 export type SavedAt = string;
-export type SchemaVersion37 = "1.0";
+export type SchemaVersion41 = "1.0";
 export type SessionId10 = string;
 export type SessionRevision5 = number;
 export type SubmissionId1 = string;
@@ -600,28 +726,28 @@ export type ExpectedLeaseRevision1 = number;
 export type OwnerInstance4 = string;
 export type Reason5 = "cancelled" | "failed" | "user_requested";
 export type RequestId8 = string;
-export type SchemaVersion38 = "1.0";
+export type SchemaVersion42 = "1.0";
 export type RequestId9 = string;
-export type SchemaVersion39 = "1.0";
+export type SchemaVersion43 = "1.0";
 export type SessionRevision6 = number;
-export type DataMode13 = "mock" | "real";
+export type DataMode16 = "mock" | "real";
 export type JsonArtifactId = string;
 export type MarkdownArtifactId = string;
 export type ReportId = string;
-export type SchemaVersion40 = "1.0";
+export type SchemaVersion44 = "1.0";
 export type SessionId11 = string;
 export type SessionRevision7 = number;
 export type Items2 = SessionView[];
 export type NextCursor2 = string | null;
-export type SchemaVersion41 = "1.0";
-export type SchemaVersion42 = "1.0";
+export type SchemaVersion45 = "1.0";
+export type SchemaVersion46 = "1.0";
 export type SessionId12 = string;
 export type SessionRevision8 = number;
 export type ConfirmedAt = string;
 export type EventId9 = string;
 export type Kind4 = "safety" | "finish";
 export type ReviewId = string;
-export type SchemaVersion43 = "1.0";
+export type SchemaVersion47 = "1.0";
 export type SessionId13 = string;
 export type Confirmed = true;
 export type ExpectedSessionRevision4 = number;
@@ -629,16 +755,16 @@ export type FinishReason2 = ("RESOLVED" | "UNRESOLVED" | "USER_STOPPED") | null;
 export type Kind5 = "safety" | "finish";
 export type Reason6 = string;
 export type RequestId10 = string;
-export type SchemaVersion44 = "1.0";
+export type SchemaVersion48 = "1.0";
 export type DesiredWaitSec = number;
 export type HostTimeoutSec = number | null;
 export type HostTimeoutSource = "installer_verified" | "project_verified" | "measured" | "unknown";
 export type OwnerInstance5 = string;
-export type SchemaVersion45 = "1.0";
+export type SchemaVersion49 = "1.0";
 export type WaitId1 = string;
 export type Outcome1 = "event" | "timeout" | "cancelled" | "manual_required";
 export type ResumeHint3 = string | null;
-export type SchemaVersion46 = "1.0";
+export type SchemaVersion50 = "1.0";
 
 export interface BoardTraceContracts {
   AnalysisResult: AnalysisResult;
@@ -647,6 +773,8 @@ export interface BoardTraceContracts {
   BrowserContext: BrowserContext;
   BrowserExchange: BrowserExchange;
   BrowserTicket: BrowserTicket;
+  CalculationRequest: CalculationRequest;
+  CalculationResult: CalculationResult;
   Candidate: Candidate;
   CaptureRequest: CaptureRequest;
   CircuitSnapshot: CircuitSnapshot;
@@ -668,6 +796,8 @@ export interface BoardTraceContracts {
   HistoryPage: HistoryPage;
   ImportProject: ImportProject;
   ImportedProject: ImportedProject;
+  KnowledgeContextQuery: KnowledgeContextQuery;
+  KnowledgeContextResult: KnowledgeContextResult;
   KnowledgeQuery: KnowledgeQuery;
   KnowledgeResult: KnowledgeResult;
   LocationResult: LocationResult;
@@ -842,24 +972,89 @@ export interface BrowserTicket {
   session_id: SessionId4;
   ticket: Ticket1;
 }
+export interface CalculationRequest {
+  calculator_id: CalculatorId;
+  common_mode_window?: VoltageWindow | null;
+  conditions?: Conditions1;
+  data_mode: DataMode3;
+  inputs: Inputs;
+  output_window?: VoltageWindow | null;
+  schema_version: SchemaVersion7;
+}
+export interface VoltageWindow {
+  max_v: MaxV;
+  min_v: MinV;
+}
+export interface Conditions1 {
+  /**
+   * This interface was referenced by `Conditions1`'s JSON-Schema definition
+   * via the `patternProperty` "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$".
+   */
+  [k: string]: boolean | null;
+}
+export interface Inputs {
+  [k: string]: Quantity;
+}
+/**
+ * This interface was referenced by `Inputs`'s JSON-Schema definition
+ * via the `patternProperty` "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$".
+ */
+export interface Quantity {
+  tolerance_percent?: TolerancePercent;
+  unit: QuantityUnit;
+  value: QuantityValue;
+}
+export interface CalculationResult {
+  applicability: Applicability;
+  calculator_id: CalculatorId1;
+  data_mode: DataMode4;
+  issues: Issues;
+  schema_version: SchemaVersion8;
+  sources: Sources;
+  status: Status1;
+  values: CalculatedValues;
+}
+export interface SourceCitation {
+  artifact_id: ArtifactId2;
+  locator: Locator;
+  publisher: Publisher;
+  review_state: ReviewState;
+  revision: Revision;
+  source_id: SourceId;
+  title: Title2;
+  url: Url;
+}
+export interface CalculatedValues {
+  [k: string]: CalculatedValue;
+}
+/**
+ * This interface was referenced by `CalculatedValues`'s JSON-Schema definition
+ * via the `patternProperty` "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$".
+ */
+export interface CalculatedValue {
+  max_value: MaxValue;
+  min_value: MinValue;
+  unit: CalculatedUnit;
+  value: IdealValue;
+}
 export interface CaptureRequest {
   authorization_id: AuthorizationId;
   capabilities: Capabilities;
   expected_session_revision: ExpectedSessionRevision;
   request_id: RequestId1;
-  schema_version: SchemaVersion7;
+  schema_version: SchemaVersion9;
 }
 export interface CircuitSnapshot {
   completeness: Completeness;
   components: Components;
-  data_mode: DataMode3;
+  data_mode: DataMode5;
   metadata: CircuitMetadata;
   nets: Nets;
   pcb_locations: PcbLocations;
   pins: Pins;
   project_revision: ProjectRevision4;
   provenance: Provenance;
-  schema_version: SchemaVersion8;
+  schema_version: SchemaVersion10;
   session_id: SessionId5;
   snapshot_id: SnapshotId;
   source: Source1;
@@ -886,7 +1081,7 @@ export interface Net1 {
   pin_ids: PinIds1;
 }
 export interface PcbLocation {
-  artifact_id: ArtifactId2;
+  artifact_id: ArtifactId3;
   coordinate_frame: CoordinateFrame1;
   layer?: Layer1;
   mapping_status: MappingStatus2;
@@ -908,7 +1103,7 @@ export interface Pin1 {
   source_ref: SourceRef1;
 }
 export interface Provenance1 {
-  artifact_id: ArtifactId3;
+  artifact_id: ArtifactId4;
   detail: Detail;
   kind: Kind1;
   source_ref: SourceRef2;
@@ -921,9 +1116,9 @@ export interface Claim {
   expires_at: ExpiresAt2;
   lease_revision: LeaseRevision;
   owner_instance: OwnerInstance1;
-  schema_version: SchemaVersion9;
+  schema_version: SchemaVersion11;
   session_id: SessionId6;
-  status: Status1;
+  status: Status2;
 }
 export interface ClaimAction {
   claim_id: ClaimId2;
@@ -931,13 +1126,13 @@ export interface ClaimAction {
   expected_lease_revision: ExpectedLeaseRevision;
   owner_instance: OwnerInstance2;
   request_id: RequestId2;
-  schema_version: SchemaVersion10;
+  schema_version: SchemaVersion12;
 }
 export interface ClaimGrant {
   claim: Claim;
   event: StoredEvent;
   evidence: EvidenceSnapshot;
-  schema_version: SchemaVersion14;
+  schema_version: SchemaVersion16;
 }
 export interface StoredEvent {
   created_at: CreatedAt1;
@@ -945,11 +1140,11 @@ export interface StoredEvent {
   event_status: EventStatus;
   evidence_snapshot_id: EvidenceSnapshotId;
   feedback: FeedbackEvent;
-  schema_version: SchemaVersion12;
+  schema_version: SchemaVersion14;
   sequence: Sequence;
 }
 export interface FeedbackEvent {
-  data_mode: DataMode4;
+  data_mode: DataMode6;
   draft_revision: DraftRevision;
   event_type: EventType;
   notes?: Notes;
@@ -957,7 +1152,7 @@ export interface FeedbackEvent {
   project_revision: ProjectRevision5;
   question?: Question;
   results: Results;
-  schema_version: SchemaVersion11;
+  schema_version: SchemaVersion13;
   session_id: SessionId7;
   stage_id: StageId1;
   submission_id: SubmissionId;
@@ -969,7 +1164,7 @@ export interface TaskResult {
   instrument?: Instrument1;
   power_state: PowerState;
   reason?: Reason1;
-  status: Status2;
+  status: Status3;
   task_id: TaskId1;
   values: Values;
 }
@@ -998,31 +1193,31 @@ export interface EvidenceSnapshot {
   event_id: EventId4;
   evidence_snapshot_id: EvidenceSnapshotId1;
   frozen_at: FrozenAt;
-  schema_version: SchemaVersion13;
+  schema_version: SchemaVersion15;
   submitted: FeedbackEvent;
 }
 export interface ClaimRequest {
   event_id: EventId5;
   owner_instance: OwnerInstance3;
   request_id: RequestId3;
-  schema_version: SchemaVersion15;
+  schema_version: SchemaVersion17;
 }
 export interface CommittedAnalysis {
   analysis_id: AnalysisId1;
   committed_at: CommittedAt;
   event_id: EventId6;
   published_plan_version: PublishedPlanVersion;
-  schema_version: SchemaVersion16;
+  schema_version: SchemaVersion18;
   session_revision: SessionRevision;
 }
 export interface CreateSession {
-  data_mode: DataMode5;
+  data_mode: DataMode7;
   request_id: RequestId4;
-  schema_version: SchemaVersion17;
+  schema_version: SchemaVersion19;
   user_request: UserRequest;
 }
 export interface CreatedSession {
-  schema_version: SchemaVersion18;
+  schema_version: SchemaVersion20;
   session: SessionView;
   workspace_url: WorkspaceUrl;
 }
@@ -1030,7 +1225,7 @@ export interface SessionView {
   analysis_status: AnalysisStatus;
   begin_ack_at?: BeginAckAt1;
   candidate_summary: CandidateSummary;
-  data_mode: DataMode6;
+  data_mode: DataMode8;
   finish_reason?: FinishReason1;
   latest_advice: LatestAdvice;
   manual_resume_required: ManualResume;
@@ -1040,7 +1235,7 @@ export interface SessionView {
   project: ProjectBinding | null;
   resume_hint?: ResumeHint;
   run_state: RunState;
-  schema_version: SchemaVersion19;
+  schema_version: SchemaVersion21;
   session_id: SessionId8;
   session_revision: SessionRevision1;
   stage_id: StageId2;
@@ -1055,7 +1250,7 @@ export interface ProjectBinding {
 export interface WaitState {
   deadline_at?: DeadlineAt;
   effective_wait_sec?: EffectiveWaitSec;
-  schema_version: SchemaVersion20;
+  schema_version: SchemaVersion22;
   server_now: ServerNow;
   started_at?: StartedAt;
   state: WaitStatus;
@@ -1063,13 +1258,13 @@ export interface WaitState {
   wait_id?: WaitId;
 }
 export interface Draft {
-  data_mode: DataMode7;
+  data_mode: DataMode9;
   draft_revision: DraftRevision1;
   notes?: Notes1;
   plan_version: PlanVersion3;
   project_revision: ProjectRevision7;
   results: Results1;
-  schema_version: SchemaVersion21;
+  schema_version: SchemaVersion23;
   session_id: SessionId9;
   stage_id: StageId3;
 }
@@ -1079,7 +1274,7 @@ export interface Error {
   details: Details;
   message: Message;
   retryable: Retryable;
-  schema_version: SchemaVersion22;
+  schema_version: SchemaVersion24;
 }
 export interface ErrorDetail {
   field?: Field1;
@@ -1090,17 +1285,17 @@ export interface GraphQuery {
   focus?: Focus;
   project_revision: ProjectRevision8;
   query: Query;
-  schema_version: SchemaVersion23;
+  schema_version: SchemaVersion25;
   snapshot_id: SnapshotId2;
 }
 export interface GraphView {
-  data_mode: DataMode8;
+  data_mode: DataMode10;
   dependencies: Dependencies;
   edges: Edges;
   modules: Modules;
   nodes: Nodes;
   project_revision: ProjectRevision9;
-  schema_version: SchemaVersion24;
+  schema_version: SchemaVersion26;
   snapshot_id: SnapshotId3;
   warnings: Warnings1;
 }
@@ -1127,59 +1322,105 @@ export interface GraphNode {
   label: Label4;
 }
 export interface Health {
-  schema_version: SchemaVersion25;
+  schema_version: SchemaVersion27;
   server_now: ServerNow1;
   service: Service;
   service_version: ServiceVersion;
-  status: Status3;
+  status: Status4;
 }
 export interface HistoryPage {
   items: Items;
   next_cursor: NextCursor;
-  schema_version: SchemaVersion26;
+  schema_version: SchemaVersion28;
   session_revision: SessionRevision2;
 }
 export interface ImportProject {
-  artifact_id: ArtifactId4;
+  artifact_id: ArtifactId5;
   authorization_id: AuthorizationId1;
   confirmed_board_revision: ConfirmedBoardRevision;
   expected_session_revision: ExpectedSessionRevision1;
   request_id: RequestId5;
-  schema_version: SchemaVersion27;
+  schema_version: SchemaVersion29;
   source: Source3;
 }
 export interface ImportedProject {
   project: ProjectBinding;
-  schema_version: SchemaVersion28;
+  schema_version: SchemaVersion30;
   session_revision: SessionRevision3;
 }
-export interface KnowledgeQuery {
+export interface KnowledgeContextQuery {
   available_instruments: AvailableInstruments;
-  data_mode: DataMode9;
+  data_mode: DataMode11;
+  limit?: Limit;
   max_risk?: Risk | null;
   module?: Module;
+  net?: Net2;
+  operating_mode?: OperatingMode;
+  part_number?: PartNumber1;
+  pin_role?: PinRole;
+  power_state?: PowerState1;
   query: Query1;
-  schema_version: SchemaVersion29;
-  tags: Tags;
-}
-export interface KnowledgeResult {
-  rules: Rules;
   schema_version: SchemaVersion31;
-  sources: Sources;
+  tags: Tags;
+  topology?: AnalogTopology | null;
+}
+export interface AnalogTopology {
+  device?: Device;
+  feedback?: Feedback;
+  inverting_input?: InvertingInput;
+  noninverting_input?: NoninvertingInput;
+}
+export interface KnowledgeContextResult {
+  matches: Matches;
+  rules: Rules;
+  schema_version: SchemaVersion33;
+  sources: Sources1;
+  truncated: Truncated;
+  warnings: Warnings2;
+}
+export interface KnowledgeMatch {
+  applicability: Applicability1;
+  failure_assessments: FailureAssessments;
+  matched_on: MatchedOn;
+  normal_mechanism: NormalMechanism;
+  rule_id: RuleId;
+  templates: Templates;
+  unresolved: Unresolved;
+}
+export interface FailureAssessment {
+  detectability: Detectability;
+  evidence: Evidence;
+  exclusion: Exclusion;
+  mode: Mode1;
+  occurrence: Occurrence;
+  severity: Severity;
+  system_effect: SystemEffect;
+}
+export interface TemplateMatch {
+  expected_evidence: ExpectedEvidence;
+  instrument: Instrument2;
+  power_state: PowerState;
+  purpose: Purpose;
+  reasons: Reasons;
+  requires_safety_gate: RequiresSafetyGate;
+  risk_level: Risk;
+  safety_prerequisites: SafetyPrerequisites1;
+  status: Status5;
+  template_id: TemplateId;
 }
 export interface Rule {
   applies_if: AppliesIf;
   candidate_priority: CandidatePriority;
   category: Category;
-  data_mode: DataMode10;
+  data_mode: DataMode12;
   failure_modes: FailureModes;
   limitations: Limitations;
   module: Module1;
   normal_model: NormalModel | null;
   requires: Requires;
-  review_state: ReviewState;
-  rule_id: RuleId;
-  schema_version: SchemaVersion30;
+  review_state: ReviewState1;
+  rule_id: RuleId1;
+  schema_version: SchemaVersion32;
   source_ids: SourceIds1;
   symptoms: Symptoms;
   test_templates: TestTemplates;
@@ -1187,39 +1428,43 @@ export interface Rule {
 }
 export interface FailureMode {
   effect: Effect;
-  mode: Mode1;
+  mode: Mode2;
 }
 export interface NormalModel {
-  calculator_id: CalculatorId;
+  calculator_id: CalculatorId2;
   formula: Formula;
   validity: Validity;
 }
 export interface TestTemplate {
-  instrument: Instrument2;
+  instrument: Instrument3;
   power_state: PowerState;
-  requires_safety_gate: RequiresSafetyGate;
+  requires_safety_gate: RequiresSafetyGate1;
   risk_level: Risk;
-  safety_prerequisites: SafetyPrerequisites1;
-  template_id: TemplateId;
+  safety_prerequisites: SafetyPrerequisites2;
+  template_id: TemplateId1;
 }
-export interface SourceCitation {
-  artifact_id: ArtifactId5;
-  locator: Locator;
-  publisher: Publisher;
-  review_state: ReviewState1;
-  revision: Revision;
-  source_id: SourceId;
-  title: Title2;
-  url: Url;
+export interface KnowledgeQuery {
+  available_instruments: AvailableInstruments1;
+  data_mode: DataMode13;
+  max_risk?: Risk | null;
+  module?: Module2;
+  query: Query2;
+  schema_version: SchemaVersion34;
+  tags: Tags1;
+}
+export interface KnowledgeResult {
+  rules: Rules1;
+  schema_version: SchemaVersion35;
+  sources: Sources2;
 }
 export interface LocationResult {
-  data_mode: DataMode11;
+  data_mode: DataMode14;
   locations: Locations;
   project_revision: ProjectRevision10;
-  schema_version: SchemaVersion32;
+  schema_version: SchemaVersion36;
   snapshot_id: SnapshotId4;
   visuals: Visuals;
-  warnings: Warnings2;
+  warnings: Warnings3;
 }
 export interface PauseRequest {
   action: Action;
@@ -1227,37 +1472,37 @@ export interface PauseRequest {
   reason: Reason4;
   request_id: RequestId6;
   safety_review_id?: SafetyReviewId;
-  schema_version: SchemaVersion33;
+  schema_version: SchemaVersion37;
 }
 export interface PendingFeedback {
   items: Items1;
   manual_resume_required: ManualResume;
   next_cursor: NextCursor1;
   resume_hint: ResumeHint1;
-  schema_version: SchemaVersion34;
+  schema_version: SchemaVersion38;
 }
 export interface PublishPlan {
   expected_session_revision: ExpectedSessionRevision3;
   plan: StagePlan;
   request_id: RequestId7;
-  schema_version: SchemaVersion35;
+  schema_version: SchemaVersion39;
 }
 export interface PublishedPlan {
   plan: StagePlan;
-  schema_version: SchemaVersion36;
+  schema_version: SchemaVersion40;
   session_revision: SessionRevision4;
   workspace_url: WorkspaceUrl1;
 }
 export interface Receipt {
   analysis_status: AnalysisStatus;
-  data_mode: DataMode12;
+  data_mode: DataMode15;
   event_id: EventId7;
   event_status: EventStatus;
   evidence_snapshot_id: EvidenceSnapshotId2;
   manual_resume_required: ManualResume;
   resume_hint?: ResumeHint2;
   saved_at: SavedAt;
-  schema_version: SchemaVersion37;
+  schema_version: SchemaVersion41;
   session_id: SessionId10;
   session_revision: SessionRevision5;
   submission_id: SubmissionId1;
@@ -1269,29 +1514,29 @@ export interface ReleaseClaim {
   owner_instance: OwnerInstance4;
   reason: Reason5;
   request_id: RequestId8;
-  schema_version: SchemaVersion38;
+  schema_version: SchemaVersion42;
 }
 export interface ReportRequest {
   request_id: RequestId9;
-  schema_version: SchemaVersion39;
+  schema_version: SchemaVersion43;
   session_revision: SessionRevision6;
 }
 export interface ReportResult {
-  data_mode: DataMode13;
+  data_mode: DataMode16;
   json_artifact_id: JsonArtifactId;
   markdown_artifact_id: MarkdownArtifactId;
   report_id: ReportId;
-  schema_version: SchemaVersion40;
+  schema_version: SchemaVersion44;
   session_id: SessionId11;
   session_revision: SessionRevision7;
 }
 export interface SessionPage {
   items: Items2;
   next_cursor: NextCursor2;
-  schema_version: SchemaVersion41;
+  schema_version: SchemaVersion45;
 }
 export interface SnapshotChanged {
-  schema_version: SchemaVersion42;
+  schema_version: SchemaVersion46;
   session_id: SessionId12;
   session_revision: SessionRevision8;
 }
@@ -1300,7 +1545,7 @@ export interface UserReview {
   event_id: EventId9;
   kind: Kind4;
   review_id: ReviewId;
-  schema_version: SchemaVersion43;
+  schema_version: SchemaVersion47;
   session_id: SessionId13;
 }
 export interface UserReviewRequest {
@@ -1310,14 +1555,14 @@ export interface UserReviewRequest {
   kind: Kind5;
   reason: Reason6;
   request_id: RequestId10;
-  schema_version: SchemaVersion44;
+  schema_version: SchemaVersion48;
 }
 export interface WaitRequest {
   desired_wait_sec: DesiredWaitSec;
   host_timeout_sec: HostTimeoutSec;
   host_timeout_source: HostTimeoutSource;
   owner_instance: OwnerInstance5;
-  schema_version: SchemaVersion45;
+  schema_version: SchemaVersion49;
   wait_id: WaitId1;
 }
 export interface WaitResult {
@@ -1325,6 +1570,6 @@ export interface WaitResult {
   manual_resume_required: ManualResume;
   outcome: Outcome1;
   resume_hint: ResumeHint3;
-  schema_version: SchemaVersion46;
+  schema_version: SchemaVersion50;
   wait: WaitState;
 }

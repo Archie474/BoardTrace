@@ -1,0 +1,409 @@
+[
+  {
+    "schema_version": "1.0",
+    "tree_id": "BOARD-NO-START",
+    "root": "top",
+    "limitations": "定性筛查，叶节点需对照该板证据。共同原因可影响多个分支，支持一个原因时仍可同时存在其他原因。",
+    "nodes": [
+      {
+        "node_id": "top",
+        "label": "板卡未按预期启动",
+        "operator": "or",
+        "children": [
+          "power",
+          "boot",
+          "interconnect"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "power",
+        "label": "供电路径或转换异常",
+        "operator": "or",
+        "children": [
+          "assembly",
+          "regulation"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "assembly",
+        "label": "供电装配或支路异常",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "ASSEMBLY-001",
+          "DECOUPLING-REVIEW-001"
+        ]
+      },
+      {
+        "node_id": "regulation",
+        "label": "稳压级无法按工况建立",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "LDO-HEADROOM-001",
+          "BUCK-POWER-001",
+          "BOOST-POWER-001"
+        ]
+      },
+      {
+        "node_id": "boot",
+        "label": "复位、时钟或启动配置",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "MCU-BOOT-001"
+        ]
+      },
+      {
+        "node_id": "interconnect",
+        "label": "关键互连同时存在异常且该路径是启动所必需",
+        "operator": "and",
+        "children": [
+          "assembly",
+          "boot-path-needed"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "boot-path-needed",
+        "label": "该连接属于实际启动链",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "MCU-BOOT-001"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "tree_id": "POWER-NO-OUTPUT",
+    "root": "top",
+    "limitations": "定性筛查，叶节点需对照该板证据。共同原因可影响多个分支，支持一个原因时仍可同时存在其他原因。",
+    "nodes": [
+      {
+        "node_id": "top",
+        "label": "电源没有预期输出",
+        "operator": "or",
+        "children": [
+          "input-path",
+          "disabled",
+          "conversion"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "input-path",
+        "label": "上游连接、装配或负载异常",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "ASSEMBLY-001",
+          "DECOUPLING-REVIEW-001",
+          "DIODE-BIAS-001"
+        ]
+      },
+      {
+        "node_id": "disabled",
+        "label": "控制条件不成立",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "LDO-TLV755P-001",
+          "BUCK-POWER-001"
+        ]
+      },
+      {
+        "node_id": "conversion",
+        "label": "已处于需要供电的状态且该拓扑不能维持转换",
+        "operator": "and",
+        "children": [
+          "requested",
+          "stage"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "requested",
+        "label": "额定工况下该电源应工作",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "LDO-HEADROOM-001"
+        ]
+      },
+      {
+        "node_id": "stage",
+        "label": "余量、保护、反馈或能量路径异常",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "LDO-HEADROOM-001",
+          "BUCK-POWER-001",
+          "BOOST-POWER-001"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "tree_id": "LINK-FAILURE",
+    "root": "top",
+    "limitations": "定性筛查，叶节点需对照该板证据。共同原因可影响多个分支，支持一个原因时仍可同时存在其他原因。",
+    "nodes": [
+      {
+        "node_id": "top",
+        "label": "链路通信失败",
+        "operator": "or",
+        "children": [
+          "common",
+          "protocol",
+          "config"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "common",
+        "label": "供电、复位或参考路径异常",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "MCU-BOOT-001",
+          "ASSEMBLY-001"
+        ]
+      },
+      {
+        "node_id": "protocol",
+        "label": "物理电平、边沿或应答不匹配",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "I2C-BUS-001",
+          "SPI-BUS-001",
+          "UART-FRAME-001"
+        ]
+      },
+      {
+        "node_id": "config",
+        "label": "物理连接可用但端点配置不匹配",
+        "operator": "and",
+        "children": [
+          "wiring",
+          "timing"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "wiring",
+        "label": "确认连接和实际工作模式",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "ASSEMBLY-001",
+          "MCU-BOOT-001"
+        ]
+      },
+      {
+        "node_id": "timing",
+        "label": "时钟、采样边沿或异步帧参数不一致",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "SPI-BUS-001",
+          "UART-FRAME-001"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "tree_id": "OPAMP-OUTPUT-RAIL",
+    "root": "top",
+    "limitations": "定性筛查，叶节点需对照该板证据。共同原因可影响多个分支，支持一个原因时仍可同时存在其他原因。",
+    "nodes": [
+      {
+        "node_id": "top",
+        "label": "运放输出触及有效摆幅边界",
+        "operator": "or",
+        "children": [
+          "working-range",
+          "feedback",
+          "source"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "working-range",
+        "label": "供电、负载、共模或差分输入条件不符",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-NONINV-001",
+          "OPAMP-INV-001",
+          "OPAMP-FOLLOW-001"
+        ]
+      },
+      {
+        "node_id": "feedback",
+        "label": "负反馈失效、极性错误或电阻开路",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-NONINV-001",
+          "OPAMP-INV-001",
+          "OPAMP-DIFF-001"
+        ]
+      },
+      {
+        "node_id": "source",
+        "label": "跨阻源异常且直流闭环预测超出摆幅",
+        "operator": "and",
+        "children": [
+          "current",
+          "headroom"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "current",
+        "label": "电流方向、漏电、偏置或光源异常",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-TIA-001"
+        ]
+      },
+      {
+        "node_id": "headroom",
+        "label": "有负载输出范围不足",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-TIA-001",
+          "OPAMP-INV-001"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "tree_id": "OPAMP-GAIN-ERROR",
+    "root": "top",
+    "limitations": "定性筛查，叶节点需对照该板证据。共同原因可影响多个分支，支持一个原因时仍可同时存在其他原因。",
+    "nodes": [
+      {
+        "node_id": "top",
+        "label": "闭环增益与预期不一致",
+        "operator": "or",
+        "children": [
+          "configuration",
+          "linear-range",
+          "load"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "configuration",
+        "label": "电阻比例、模型类别或参考条件错误",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-NONINV-001",
+          "OPAMP-INV-001",
+          "OPAMP-DIFF-001",
+          "OPAMP-TIA-001"
+        ]
+      },
+      {
+        "node_id": "linear-range",
+        "label": "触轨、共模异常或信号频率超出动态条件",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-INV-001",
+          "OPAMP-NONINV-001"
+        ]
+      },
+      {
+        "node_id": "load",
+        "label": "负载、并联或仪表改变实际工作点",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "PASSIVE-DIVIDER-001",
+          "MEASUREMENT-PARALLEL-001"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "tree_id": "ANALOG-OSCILLATION",
+    "root": "top",
+    "limitations": "定性筛查，叶节点需对照该板证据。共同原因可影响多个分支，支持一个原因时仍可同时存在其他原因。",
+    "nodes": [
+      {
+        "node_id": "top",
+        "label": "模拟级出现持续振荡或阈值抖动",
+        "operator": "or",
+        "children": [
+          "loop",
+          "reference",
+          "comparator"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "loop",
+        "label": "环路受额外极点影响并处于易激励工况",
+        "operator": "and",
+        "children": [
+          "poles",
+          "load"
+        ],
+        "rule_ids": []
+      },
+      {
+        "node_id": "poles",
+        "label": "Cf、传感器寄生或跟随器负载改变环路",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-TIA-001",
+          "OPAMP-FOLLOW-001"
+        ]
+      },
+      {
+        "node_id": "load",
+        "label": "实际负载或输入变化激励该工作点",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "OPAMP-FOLLOW-001",
+          "PASSIVE-RC-001"
+        ]
+      },
+      {
+        "node_id": "reference",
+        "label": "供电或参考端出现周期扰动",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "DECOUPLING-REVIEW-001",
+          "BUCK-POWER-001"
+        ]
+      },
+      {
+        "node_id": "comparator",
+        "label": "比较器阈值、迟滞或上拉设置与工况不匹配",
+        "operator": "leaf",
+        "children": [],
+        "rule_ids": [
+          "COMPARATOR-HYST-001"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "$id": "https://boardtrace.invalid/knowledge/1.0/fmea.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "$ref": "catalog.json#/$defs/RuleEntry"
+  },
+  "type": "array"
+}

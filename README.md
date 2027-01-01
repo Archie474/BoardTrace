@@ -11,6 +11,7 @@ BoardTrace 面向已装配低压 PCB 的本地辅助诊断。Windows 上的原�
 - [T04 MCP 接入与交接](docs/handoffs/T04.md)
 - [T05 PCB 诊断 Skill 与验收](docs/handoffs/T05.md)
 - [T06 嘉立创 EDA、拓扑与测点定位](docs/handoffs/T06.md)
+- [T07 专家知识库与确定性计算](docs/handoffs/T07.md)
 
 ## 开发环境
 

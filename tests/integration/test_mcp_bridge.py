@@ -87,8 +87,33 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
             f = self.flow
             f.create()
             await self.tool(mcp, "read_eda_project", {"sid": f.sid}, "NOT_SUPPORTED")
-            await self.tool(mcp, "lookup_knowledge", dict(VERSION, query="mock", tags=[], available_instruments=[],
-                                                         data_mode="mock"), "NOT_SUPPORTED")
+            result = await self.tool(mcp, "lookup_knowledge", dict(VERSION, query="mock", tags=[], available_instruments=[],
+                                                                  data_mode="mock"))
+            self.assertEqual([item["rule_id"] for item in result["rules"]], ["MOCK-FIXTURE-001"])
+
+    async def test_knowledge_search_and_calculation_use_local_contracts(self):
+        query = dict(VERSION, query="noninverting", module="opamp_noninverting", tags=["opamp"],
+                     available_instruments=["multimeter"], data_mode="real")
+        context = dict(query, topology={"feedback": "negative"}, power_state="UNKNOWN")
+        calculation = dict(VERSION, calculator_id="noninv_gain_with_reference", data_mode="real", inputs={
+            "vin": {"value": 1500, "unit": "mV"}, "vref": {"value": 1, "unit": "V"},
+            "rf": {"value": 10, "unit": "kohm"}, "rg": {"value": 10, "unit": "kohm"},
+        })
+        async with self.bridge() as mcp:
+            legacy = await self.tool(mcp, "lookup_knowledge", query)
+            self.assertEqual(set(legacy), {"schema_version", "rules", "sources"})
+            result = await self.tool(mcp, "lookup_knowledge_context", context)
+            self.assertEqual(result, self.flow.okay("POST", "/knowledge/search/context", json=context))
+            self.assertIn("topology.feedback:negative", result["matches"][0]["matched_on"])
+            self.assertEqual(result["rules"][0]["normal_model"]["calculator_id"], calculation["calculator_id"])
+            derived = await self.tool(mcp, "calculate_circuit", calculation)
+            self.assertEqual(derived, self.flow.okay("POST", "/knowledge/calculate", json=calculation))
+            self.assertEqual(derived["values"]["vout"]["value"], 2.0)
+            self.assertEqual(derived["status"], "missing_input")
+            self.assertEqual(derived["applicability"], "unknown")
+            await self.tool(mcp, "calculate_circuit", dict(calculation, calculator_id="arbitrary_formula"), "INVALID_REQUEST")
+        response = self.http.post("/api/v1/knowledge/calculate", headers={"X-BoardTrace-Schema-Version": "1.0"}, json=calculation)
+        self.assertEqual(response.status_code, 401)
 
     async def test_publish_wait_begin_commit_and_late_recovery(self):
         f = self.flow

@@ -21,7 +21,8 @@ dependencies = [
 ]
 
 [tool.setuptools]
-package-dir = {"" = "backend", boardtrace_mcp = "mcp_server"}
+include-package-data = false
+package-dir = {"" = "backend", boardtrace_mcp = "mcp_server", boardtrace_knowledge_data = "knowledge-base"}
 packages = [
     "boardtrace",
     "boardtrace.api",
@@ -29,13 +30,16 @@ packages = [
     "boardtrace.adapters.easyeda",
     "boardtrace.domain",
     "boardtrace.graph",
+    "boardtrace.knowledge",
     "boardtrace.persistence",
     "boardtrace.reports",
     "boardtrace.schemas",
     "boardtrace.workflow",
     "boardtrace_mcp",
+    "boardtrace_knowledge_data",
 ]
 
 [tool.setuptools.package-data]
 "boardtrace.persistence" = ["migrations/*.sql"]
 "boardtrace.adapters.easyeda" = ["capture.js"]
+"boardtrace_knowledge_data" = ["sources/*.json", "rules/*.json", "templates/*.json", "schema/*.json"]

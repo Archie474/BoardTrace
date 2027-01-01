@@ -1,0 +1,50 @@
+{
+  "context_query": {
+    "schema_version": "1.0",
+    "query": "增益异常",
+    "tags": ["opamp"],
+    "available_instruments": [],
+    "data_mode": "mock",
+    "topology": { "device": "opamp", "feedback": "negative" }
+  },
+  "context_result": {
+    "schema_version": "1.0",
+    "rules": [],
+    "sources": [],
+    "matches": [],
+    "warnings": ["No applicable rule in the catalog."],
+    "truncated": false
+  },
+  "calculation": {
+    "schema_version": "1.0",
+    "data_mode": "mock",
+    "calculator_id": "transimpedance_dc",
+    "inputs": {
+      "iin": { "value": -5, "unit": "uA", "tolerance_percent": 0 },
+      "vref": { "value": 2, "unit": "V", "tolerance_percent": 0 },
+      "rf": { "value": 100, "unit": "kohm", "tolerance_percent": 0 }
+    },
+    "conditions": { "current_into_summing_node": true }
+  },
+  "calculation_result": {
+    "schema_version": "1.0",
+    "data_mode": "mock",
+    "calculator_id": "transimpedance_dc",
+    "status": "missing_input",
+    "applicability": "unknown",
+    "issues": ["Verified voltage window missing."],
+    "sources": [{
+      "source_id": "MOCK-CIRCUIT-MODEL",
+      "title": "Synthetic model fixture",
+      "publisher": "BoardTrace test",
+      "revision": "1.0",
+      "locator": "Synthetic calculation fixture",
+      "url": "https://example.invalid/model",
+      "artifact_id": null,
+      "review_state": "needs_review"
+    }],
+    "values": {
+      "vout": { "value": 2.5, "unit": "V", "min_value": 2.5, "max_value": 2.5 }
+    }
+  }
+}

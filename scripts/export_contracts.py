@@ -6,7 +6,8 @@ from pathlib import Path
 
 from pydantic.json_schema import models_json_schema
 
-from boardtrace.schemas import api, eda, local, planning, workflow
+from boardtrace.knowledge.catalog import FaultTree, RuleEntry, SourceEntry, TemplateEntry
+from boardtrace.schemas import api, eda, knowledge, local, planning, workflow
 from boardtrace.schemas.common import SCHEMA_VERSION
 
 ROOT = Path(__file__).resolve().parents[1] / "contracts"
@@ -20,6 +21,8 @@ PUBLIC_MODELS = (
     api.PublishedPlan, api.PublishPlan, api.ReleaseClaim, api.ReportRequest, api.ReportResult,
     api.SessionPage, api.SnapshotChanged, api.WaitRequest, api.WaitResult,
     eda.Artifact, eda.CircuitSnapshot, eda.GraphView, eda.Rule, eda.SourceCitation,
+    knowledge.CalculationRequest, knowledge.CalculationResult, knowledge.KnowledgeContextQuery,
+    knowledge.KnowledgeContextResult,
     local.BrowserContext, local.BrowserExchange, local.BrowserTicket, local.UserReview, local.UserReviewRequest,
     planning.Candidate, planning.Field, planning.StagePlan, planning.Task,
     workflow.Claim, workflow.Draft, workflow.EvidenceSnapshot, workflow.FeedbackEvent,
@@ -28,7 +31,7 @@ PUBLIC_MODELS = (
 SEMANTIC_MODELS = {
     "AnalysisResult", "Artifact", "Candidate", "CandidateUpdate", "CircuitSnapshot", "Claim",
     "ClaimGrant", "CreatedSession", "Draft", "Expected", "FeedbackEvent", "Field", "GraphView",
-    "ImportProject", "KnowledgeResult", "LocationResult", "Measurement", "PcbLocation",
+    "ImportProject", "KnowledgeContextResult", "KnowledgeResult", "LocationResult", "Measurement", "PcbLocation",
     "PendingFeedback", "PublishedPlan", "Receipt",
     "SessionView", "SourceCitation", "StagePlan", "Task", "TaskResult", "TestPoint", "WaitRequest",
     "VisualReference", "WaitResult", "WaitState",
@@ -58,6 +61,16 @@ def outputs() -> dict[Path, str]:
         files[schema_dir / f"{name}.json"] = json_text({
             "$id": BASE + f"{name}.json", "$schema": DRAFT,
             "$ref": "bundle.json" + ref["$ref"],
+        })
+    models = [(model, "validation") for model in (SourceEntry, RuleEntry, TemplateEntry, FaultTree)]
+    refs, corpus = models_json_schema(models, title="BoardTraceKnowledgeCorpus")
+    corpus["$schema"] = DRAFT
+    corpus["$id"] = "https://boardtrace.invalid/knowledge/1.0/catalog.json"
+    files[ROOT.parent / "knowledge-base" / "schema" / "catalog.json"] = json_text(corpus)
+    for name, model in (("sources", SourceEntry), ("fmea", RuleEntry), ("templates", TemplateEntry), ("fta", FaultTree)):
+        files[ROOT.parent / "knowledge-base" / "schema" / f"{name}.json"] = json_text({
+            "$id": f"https://boardtrace.invalid/knowledge/1.0/{name}.json", "$schema": DRAFT, "type": "array",
+            "items": {"$ref": "catalog.json" + refs[(model, "validation")]["$ref"]},
         })
     return files
 
