@@ -1,0 +1,11 @@
+# Copy the table to the trusted project's .codex/config.toml.
+# The relative paths assume Codex is launched from the repository root.
+[mcp_servers.boardtrace_poc]
+command = "./.venv/Scripts/python.exe"
+args = ["-m", "poc.mcp_server"]
+startup_timeout_sec = 10
+tool_timeout_sec = 60
+
+# Set this only when the FastAPI port differs from 8765.
+# [mcp_servers.boardtrace_poc.env]
+# BOARDTRACE_POC_PORT = "8766"

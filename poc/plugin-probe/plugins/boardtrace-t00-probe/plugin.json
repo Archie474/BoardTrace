@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "boardtrace-t00-probe",
+  "version": "0.1.0",
+  "description": "Local portable manifest discovery sample for BoardTrace T00."
+}

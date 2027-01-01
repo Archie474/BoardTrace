@@ -1,0 +1,17 @@
+{
+  "name": "boardtrace-t00-local",
+  "plugins": [
+    {
+      "name": "boardtrace-t00-probe",
+      "source": {
+        "source": "local",
+        "path": "./plugins/boardtrace-t00-probe"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
