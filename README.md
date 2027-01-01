@@ -1,12 +1,13 @@
 # BoardTrace · 板诊 AI
 
-BoardTrace 面向已装配低压 PCB 的本地辅助诊断。计划由 Windows 上的原生 Codex 发起，MCP 通过本地 REST 与 FastAPI 通信，工作台负责呈现任务和收集用户反馈。T02 提供可运行的 FastAPI、SQLite 和模拟诊断闭环。
+BoardTrace 面向已装配低压 PCB 的本地辅助诊断。计划由 Windows 上的原生 Codex 发起，MCP 通过本地 REST 与 FastAPI 通信，工作台负责呈现任务和收集用户反馈。T03 交付 Vue 工作台，并通过 T02 的 FastAPI 和 SQLite 验证模拟诊断闭环。
 
 - [路线图](docs/BoardTrace_Development_Roadmap.md)
 - [T00 可运行实验](poc/README.md)
 - [API、状态和数据契约](contracts/protocol.md)
 - [T01 交接](docs/handoffs/T01.md)
 - [T02 交接](docs/handoffs/T02.md)
+- [T03 启动、演示与交接](docs/handoffs/T03.md)
 
 ## 开发环境
 
@@ -43,7 +44,18 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:8765/api/v1/health' -Headers @{
 
 Windows 默认数据库位于 `%LOCALAPPDATA%\BoardTrace\data\boardtrace.sqlite3`。服务首次启动生成同目录下的 `boardtrace.sqlite3.agent-token`，也可从当前进程环境的 `BOARDTRACE_AGENT_TOKEN` 读取凭据。停止服务用 Ctrl+C。开发时可用 `--database .runtime/boardtrace.sqlite3` 隔离模拟数据，用 `--dist frontend/dist` 托管已构建的 Vue 工作台。
 
-[接口与模拟闭环](docs/api.md)包含浏览器授权、测试命令和恢复流程。当前首页是服务启动页，Vue 工作台由 T03 接入。
+[接口与模拟闭环](docs/api.md)包含浏览器授权、测试命令和恢复流程。要通过 FastAPI 打开 Vue 工作台，先构建并指定静态目录。
+
+```powershell
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe -m boardtrace --port 8765 --dist frontend/dist
+```
+
+打开 [本机首页](http://127.0.0.1:8765/) 并输入会话 ID 或一次性授权票据。可独立启动合成演示，终端会打印工作台地址。
+
+```powershell
+npm.cmd --prefix frontend run demo
+```
 
 ## 验证
 
@@ -55,6 +67,8 @@ Windows 默认数据库位于 `%LOCALAPPDATA%\BoardTrace\data\boardtrace.sqlite3
 npm.cmd --prefix frontend run contracts:check
 npm.cmd --prefix frontend run typecheck
 npm.cmd --prefix frontend run test:contracts
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run test:ui
 ```
 
 契约文件由 Python 模型生成。请从 [验证样例](contracts/fixtures/README.md) 查找模拟计划和反馈。

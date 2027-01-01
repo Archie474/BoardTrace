@@ -9,6 +9,8 @@ T02 服务运行在 `http://127.0.0.1:8765`，端口可配置。JSON 请求和�
 3. 浏览器写请求发送正确的 Origin 和 `X-BoardTrace-CSRF`，后者取自 BrowserContext。刷新后通过 `GET /api/v1/sessions/{sid}/browser-context` 恢复 CSRF。SSE 同样使用 Cookie。
 4. 安全停止复核和结束确认必须由获授权的浏览器提交。复核须包含当前会话修订、`confirmed: true` 与理由。结束确认还要携带 `finish_reason`，并在当前 analysis claim 有效期间提交。
 
+Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览器已访问的会话。访问其他会话需要它自己的票据或已有 Cookie。报告的服务生成接口由 Agent 调用，用户在报告页粘贴该接口返回的 ReportResult 后，可下载同一会话授权的 Markdown 和 JSON。开发及手工联调见 [T03 交接](handoffs/T03.md)。
+
 服务接受精确的配置 Host 和同源 Origin。即使在本机也应使用 `127.0.0.1` 访问。常规 JSON 请求上限为 512 KiB，附件上限为 4 MiB。上传使用 multipart 字段 `file` 与 `meta`，后者为 AttachmentRequest 的 JSON。接收 PNG、JPEG、WebP、JSON、UTF-8 纯文本和 CSV。以 artifact UUID 查询内容。报告 Markdown 和 JSON 下载使用同一接口。
 
 ## 消费数据

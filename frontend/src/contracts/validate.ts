@@ -1,27 +1,19 @@
 import { Ajv2020 } from "ajv/dist/2020.js";
 import bundle from "../../../contracts/schemas/bundle.json" with { type: "json" };
 import type { BoardTraceContracts } from "./generated/boardtrace.ts";
-import { semanticChecks } from "./semantics.ts";
+import { checkCalendarDate, checkModel } from "./checks.ts";
 
 const validator = new Ajv2020({ strict: true, strictRequired: false });
 validator.addFormat("date-time", {
   type: "string",
-  validate(value: string) {
-    const day = value.slice(0, 10);
-    const time = Date.parse(value);
-    return day > "0000-12-31" && Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === day;
-  },
+  validate: checkCalendarDate,
 });
 validator.addKeyword({
   keyword: "x-boardtrace-model",
   schemaType: "string",
   post: true,
   errors: false,
-  validate(model: string, data: unknown): boolean {
-    const check = semanticChecks.get(model);
-    if (!check) throw new Error(`Missing contract check for ${model}`);
-    return check(data);
-  },
+  validate: checkModel,
 });
 validator.addSchema(bundle);
 
