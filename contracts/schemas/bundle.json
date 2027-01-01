@@ -903,6 +903,33 @@
       "type": "object",
       "x-boardtrace-model": "CandidateUpdate"
     },
+    "Capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "firmware_project": {
+          "const": false,
+          "default": false,
+          "title": "Firmware Project",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "serial_capture": {
+          "const": false,
+          "default": false,
+          "title": "Serial Capture",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version"
+      ],
+      "title": "Capabilities",
+      "type": "object"
+    },
     "CaptureRequest": {
       "additionalProperties": false,
       "properties": {
@@ -2245,6 +2272,111 @@
       "title": "Field",
       "type": "object",
       "x-boardtrace-model": "Field"
+    },
+    "FirmwareProjectRef": {
+      "additionalProperties": false,
+      "properties": {
+        "authorization_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Authorization Id",
+          "type": "string"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "entrypoint": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entrypoint"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Language"
+        },
+        "mcu_part_number": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mcu Part Number"
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "schema_version",
+        "session_id",
+        "project_revision",
+        "data_mode",
+        "authorization_id",
+        "language",
+        "entrypoint",
+        "mcu_part_number",
+        "version"
+      ],
+      "title": "FirmwareProjectRef",
+      "type": "object"
     },
     "FunctionModule": {
       "additionalProperties": false,
@@ -4722,6 +4854,188 @@
       "type": "object",
       "x-boardtrace-model": "SessionView"
     },
+    "SignalCapture": {
+      "additionalProperties": false,
+      "properties": {
+        "attachment_source": {
+          "enum": [
+            "serial",
+            "user_upload",
+            "mock"
+          ],
+          "title": "Attachment Source",
+          "type": "string"
+        },
+        "bandwidth_hz": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bandwidth Hz"
+        },
+        "capture_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Capture Id",
+          "type": "string"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?Z$",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/SignalChannel"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Channels",
+          "type": "array"
+        },
+        "data_artifact_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Data Artifact Id",
+          "type": "string"
+        },
+        "data_mode": {
+          "enum": [
+            "mock",
+            "real"
+          ],
+          "title": "Data Mode",
+          "type": "string"
+        },
+        "dropped_samples": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dropped Samples"
+        },
+        "firmware_version": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Firmware Version"
+        },
+        "project_revision": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "samples_per_channel": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Samples Per Channel",
+          "type": "integer"
+        },
+        "sampling_rate_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Sampling Rate Hz",
+          "type": "number"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "capture_id",
+        "session_id",
+        "project_revision",
+        "data_mode",
+        "channels",
+        "sampling_rate_hz",
+        "bandwidth_hz",
+        "captured_at",
+        "samples_per_channel",
+        "dropped_samples",
+        "firmware_version",
+        "data_artifact_id",
+        "attachment_source"
+      ],
+      "title": "SignalCapture",
+      "type": "object"
+    },
+    "SignalChannel": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Channel",
+          "type": "string"
+        },
+        "maximum_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum V"
+        },
+        "minimum_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum V"
+        },
+        "point": {
+          "$ref": "#/$defs/TestPoint"
+        }
+      },
+      "required": [
+        "channel",
+        "point",
+        "minimum_v",
+        "maximum_v"
+      ],
+      "title": "SignalChannel",
+      "type": "object"
+    },
     "SnapshotChanged": {
       "additionalProperties": false,
       "properties": {
@@ -6250,6 +6564,9 @@
     "Candidate": {
       "$ref": "#/$defs/Candidate"
     },
+    "Capabilities": {
+      "$ref": "#/$defs/Capabilities"
+    },
     "CaptureRequest": {
       "$ref": "#/$defs/CaptureRequest"
     },
@@ -6291,6 +6608,9 @@
     },
     "Field": {
       "$ref": "#/$defs/Field"
+    },
+    "FirmwareProjectRef": {
+      "$ref": "#/$defs/FirmwareProjectRef"
     },
     "GraphQuery": {
       "$ref": "#/$defs/GraphQuery"
@@ -6358,6 +6678,9 @@
     "SessionView": {
       "$ref": "#/$defs/SessionView"
     },
+    "SignalCapture": {
+      "$ref": "#/$defs/SignalCapture"
+    },
     "SnapshotChanged": {
       "$ref": "#/$defs/SnapshotChanged"
     },
@@ -6399,6 +6722,7 @@
     "CalculationRequest",
     "CalculationResult",
     "Candidate",
+    "Capabilities",
     "CaptureRequest",
     "CircuitSnapshot",
     "Claim",
@@ -6413,6 +6737,7 @@
     "EvidenceSnapshot",
     "FeedbackEvent",
     "Field",
+    "FirmwareProjectRef",
     "GraphQuery",
     "GraphView",
     "Health",
@@ -6435,6 +6760,7 @@
     "Rule",
     "SessionPage",
     "SessionView",
+    "SignalCapture",
     "SnapshotChanged",
     "SourceCitation",
     "StagePlan",

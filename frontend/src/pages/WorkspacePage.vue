@@ -7,6 +7,7 @@ import { useWorkspace } from "../stores/workspace.ts";
 import { phaseText, recoveryText, resultText, waitDisplay } from "../stores/workspace-model.ts";
 import TaskForm from "../components/TaskForm.vue";
 import HistoryPanel from "../components/HistoryPanel.vue";
+import ReportPanel from "../components/ReportPanel.vue";
 import PointLookup from "../components/PointLookup.vue";
 
 const route = useRoute();
@@ -230,7 +231,8 @@ async function confirmReview() {
             <p class="prewrap">{{ view.latest_advice }}</p>
           </section>
           <PointLookup v-if="tab === 'points' && view.project?.snapshot_id" :api="api" :project="view.project" :mode="view.data_mode" />
-          <HistoryPanel v-else-if="tab === 'history' || tab === 'reports'" :key="tab" :reports="tab === 'reports'" :page="history" :view="view"
+          <ReportPanel v-else-if="tab === 'reports'" :view="view" :api="api" />
+          <HistoryPanel v-else-if="tab === 'history'" :page="history" :view="view"
                         :api="api" :archives="archives" @more="moreHistory" />
           <template v-else>
             <section v-if="plan && editor" class="surface task-card">

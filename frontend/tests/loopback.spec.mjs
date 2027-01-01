@@ -116,6 +116,16 @@ test("a lost response retries the original feedback and an authorized report dow
   const report = await call("POST", path + "/reports", { ...V, request_id: uid(), session_revision: commit.session_revision }, 201);
   await page.getByRole("button", { name: "报告", exact: true }).click();
   await expect(page.getByText("未解决结束", { exact: true })).toBeVisible();
+  await expect(page.getByText(`报告修订 ${commit.session_revision}`, { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "预览报告" }).click();
+  await expect(page.getByLabel("诊断报告预览")).toContainText("合成结果不足，确认未解决结束。");
+  const shareDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: "下载脱敏 JSON" }).click();
+  const shareText = await readFile(await (await shareDownload).path(), "utf8");
+  expect(JSON.parse(shareText)).toMatchObject({ finish_reason: "UNRESOLVED", reported_revision: commit.session_revision });
+  expect(shareText).not.toContain("合成结果不足");
+  expect(shareText).not.toContain(report.session_id);
+  await page.getByText("使用历史报告回执", { exact: true }).click();
   await page.getByLabel("报告回执").fill(JSON.stringify(report));
   await page.getByRole("button", { name: "验证报告回执" }).click();
   const downloadJson = page.waitForEvent("download");

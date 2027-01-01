@@ -334,6 +334,8 @@ class ServiceTests(unittest.TestCase):
         candidate.update(label="<script>alert(1)</script> [link](https://example.com)", state="suspected", evidence_ids=[])
         plan["candidates"] = [candidate]
         f.publish(plan)
+        before = f.view()["session_revision"]
+        earlier = f.okay("POST", self.path + "/reports", 201, json=dict(VERSION, request_id=uid(), session_revision=before))
         body = f.feedback()
         body["results"][0]["status"] = "abnormal"
         body["notes"] = "<img src=x onerror=alert(1)>"
@@ -349,8 +351,13 @@ class ServiceTests(unittest.TestCase):
                json=f.mutation(kind="finish", confirmed=True, finish_reason="UNRESOLVED", reason="Synthetic user finish"))
         result = f.okay("POST", self.path + "/analysis/commit", json=attempt)
         self.assertEqual(f.view()["run_state"], "FINISHED")
+        latest = self.path + "/reports/latest"
+        saved = f.okay("GET", latest, user=True)
+        self.assertEqual(saved["session_revision"], result["session_revision"])
+        self.assertEqual(f.okay("GET", latest, user=True, params={"session_revision": before}), earlier)
         request = dict(VERSION, request_id=uid(), session_revision=result["session_revision"])
         report = f.okay("POST", self.path + "/reports", 201, json=request)
+        self.assertEqual(report, saved)
         self.assertEqual(report, f.okay("POST", self.path + "/reports", 201, json=request))
         markdown = f.call("GET", self.path + "/artifacts/" + report["markdown_artifact_id"] + "?content=1", 200).text
         self.assertNotIn("<script>", markdown)
@@ -363,6 +370,75 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(record["data_mode"], "mock")
         self.assertEqual(record["finish_review_reason"], "Synthetic user finish")
         self.assertEqual(record["reported_revision"], result["session_revision"])
+        evidence = next(item["payload"] for item in record["records"] if item["kind"] == "evidence")
+        self.assertEqual(evidence, grant["evidence"])
+        self.assertEqual(record["knowledge_references"]["unresolved_rule_ids"], candidate["rule_ids"])
+        share = self.path + "/reports/" + report["report_id"] + "/share"
+        summary = f.okay("GET", share, user=True, params={"format": "json"})
+        self.assertEqual(summary["finish_reason"], "UNRESOLVED")
+        self.assertEqual(summary["results"]["abnormal"], 1)
+        self.assertEqual(summary["plans"], 1)
+        self.assertEqual(summary["candidates"]["suspected"], 1)
+        earlier_summary = f.okay("GET", self.path + "/reports/" + earlier["report_id"] + "/share", params={"format": "json"})
+        self.assertIsNone(earlier_summary["finish_reason"])
+        self.assertEqual(earlier_summary["results"]["abnormal"], 0)
+        for format in ("markdown", "json"):
+            output = f.call("GET", share, 200, user=True, params={"format": format}).text
+            for value in (f.sid, report["report_id"], candidate["label"], body["notes"], "Synthetic user finish", "multimeter"):
+                self.assertNotIn(value, output)
+        other_client = TestClient(self.client.app, base_url=self.settings.origin)
+        self.addCleanup(other_client.close)
+        other = Scenario(other_client, self.settings.origin)
+        other.create()
+        other.call("GET", share, 401, user=True)
+        other.call("GET", latest, 401, user=True)
+        other.call("GET", other.path + "/reports/" + report["report_id"] + "/share", 404, user=True)
+        self.assertEqual(f.call("GET", self.path + "/artifacts/" + report["markdown_artifact_id"] + "?content=1", 200).text,
+                         markdown)
+
+    def test_reserved_capabilities_are_disabled_and_session_scoped(self):
+        f = self.flow
+        self.assertEqual(f.okay("GET", "/capabilities"), dict(VERSION, serial_capture=False, firmware_project=False))
+        f.call("GET", "/capabilities", 401, user=True)
+        f.error("GET", f.path + "/reports/latest", 404, "NOT_FOUND")
+        for suffix in ("/serial-capture", "/firmware-project"):
+            f.error("GET", f.path + suffix, 501, "NOT_SUPPORTED")
+            self.assertEqual(f.call("GET", f.path + suffix, 501, user=True).json()["code"], "NOT_SUPPORTED")
+            f.call("GET", "/sessions/" + uid() + suffix, 401, user=True)
+
+    def test_concurrent_sessions_keep_feedback_and_reports_separate(self):
+        other_client = TestClient(self.client.app, base_url=self.settings.origin)
+        self.addCleanup(other_client.close)
+        other = Scenario(other_client, self.settings.origin)
+        other.create()
+        shared_submission, shared_report_request = uid(), uid()
+
+        def diagnose(flow, note):
+            flow.publish(flow.plan())
+            body = flow.feedback(notes=note)
+            body["submission_id"] = shared_submission
+            receipt = flow.submit(body)
+            grant = flow.claim(receipt["event_id"])
+            flow.begin(grant["claim"])
+            commit = flow.okay("POST", flow.path + "/analysis/commit", json=flow.analysis(grant))
+            report = flow.okay("POST", flow.path + "/reports", 201, json=dict(
+                VERSION, request_id=shared_report_request, session_revision=commit["session_revision"],
+            ))
+            content = flow.okay("GET", flow.path + "/artifacts/" + report["json_artifact_id"] + "?content=1", user=True)
+            evidence = [item["payload"]["submitted"] for item in content["records"] if item["kind"] == "evidence"]
+            self.assertEqual([entry["notes"] for entry in evidence], [note])
+            self.assertEqual(report["session_id"], flow.sid)
+            return receipt, report
+
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            first = workers.submit(diagnose, self.flow, "Synthetic observation A")
+            second = workers.submit(diagnose, other, "Synthetic observation B")
+            first_receipt, first_report = first.result()
+            second_receipt, second_report = second.result()
+        self.assertNotEqual(first_receipt["event_id"], second_receipt["event_id"])
+        self.assertNotEqual(first_report["report_id"], second_report["report_id"])
+        self.flow.error("GET", self.path + "/pending", 404, "NOT_FOUND", params={"event_id": second_receipt["event_id"]})
+        other.call("GET", other.path + "/artifacts/" + first_report["json_artifact_id"], 404, user=True)
 
 
 if __name__ == "__main__":

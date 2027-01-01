@@ -20,6 +20,7 @@ from boardtrace.schemas.api import (
     ReportRequest, ReportResult, SessionPage, WaitRequest, WaitResult,
 )
 from boardtrace.schemas.common import Code, Digest, Identifier, SCHEMA_VERSION, Seconds, WireModel
+from boardtrace.schemas.capabilities import Capabilities
 from boardtrace.schemas.eda import Artifact, CircuitSnapshot, GraphView
 from boardtrace.schemas.knowledge import CalculationRequest, CalculationResult, KnowledgeContextQuery, KnowledgeContextResult
 from boardtrace.schemas.local import BrowserTicket
@@ -165,6 +166,7 @@ class Route:
 
 ROUTES = {
     "get_service_status": Route("Check BoardTrace service and local authorization.", Empty, (Health,), "health"),
+    "get_service_capabilities": Route("Check the disabled serial and firmware feature flags.", Empty, (Capabilities,), "capabilities"),
     "create_session": Route("Create a BoardTrace session. Use mock for synthetic data and keep request_id on retry.",
                             CreateSession, (CreatedSession,), "sessions", "POST", CreateSession, read_only=False),
     "list_sessions": Route("List local diagnostic sessions with pagination.", PageArgs, (SessionPage,), "sessions"),
@@ -211,8 +213,10 @@ ROUTES = {
                              read_only=False),
     "get_artifact_metadata": Route("Read authorized artifact metadata by UUID. Never pass a file path or URL.",
                                    ArtifactArgs, (Artifact,), "sessions/{sid}/artifacts/{artifact_id}"),
-    "generate_report": Route("Create or retrieve Markdown and JSON artifacts for a fixed revision. Provide the ReportResult to the browser.",
+    "generate_report": Route("Create or retrieve Markdown and JSON artifacts for a fixed revision. The authorized workspace can show the saved report.",
                              ReportArgs, (ReportResult,), "sessions/{sid}/reports", "POST", ReportRequest, read_only=False),
+    "get_latest_report": Route("Read the newest saved report receipt without changing the session.",
+                               SessionArgs, (ReportResult,), "sessions/{sid}/reports/latest"),
     "issue_workspace_ticket": Route("Issue a short-lived one-use ticket only when the local user requests browser access. Provide it privately.",
                                     SessionArgs, (BrowserTicket,), "sessions/{sid}/browser-access", "POST", retry=False, read_only=False),
 }

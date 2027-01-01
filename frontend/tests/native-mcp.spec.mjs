@@ -121,11 +121,16 @@ test("native Codex calls the real MCP through browser consultation, timeout and 
 
   await turn(`Manually recover session "${sid}" and event "${late.event_id}". First call get_pending_feedback with the exact sid and event_id. `
     + `If QUEUED call claim_feedback with the same sid and event_id, schema_version 1.0, request_id "${uid()}" and owner_instance "${uid()}".`
-    + beginCommit + ' Use outcome "continue" and advice "T04 complete feedback recovered".',
-  ["get_pending_feedback", "claim_feedback", "begin_analysis", "commit_analysis"]);
+    + beginCommit + ' Use outcome "continue" and advice "T04 complete feedback recovered".'
+    + ` Then call generate_report with schema_version "1.0", sid "${sid}", request_id "${uid()}", `
+    + "and session_revision from the commit receipt.",
+  ["get_pending_feedback", "claim_feedback", "begin_analysis", "commit_analysis", "generate_report"]);
   await expect(page.getByText("T04 complete feedback recovered", { exact: true })).toBeVisible();
   const final = (await call("GET", path + "/pending?event_id=" + late.event_id)).items[0];
   expect(final.event_status).toBe("DONE");
   expect(final.feedback.event_type).toBe("intake_submission");
+  await page.getByRole("button", { name: "报告", exact: true }).click();
+  await page.getByRole("button", { name: "预览报告" }).click();
+  await expect(page.getByLabel("诊断报告预览")).toContainText("T04 complete feedback recovered");
   console.log("Native Codex tools verified:", sequence.join(", "));
 });

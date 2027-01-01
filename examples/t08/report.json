@@ -1,0 +1,1812 @@
+{
+    "confirmed_faults": [],
+    "data_mode": "mock",
+    "design_references": [
+        {
+            "board_revision": "synthetic-v1",
+            "captured_at": "2027-01-01T13:22:10.933867Z",
+            "completeness": "partial",
+            "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+            "provenance": [
+                {
+                    "artifact_id": null,
+                    "detail": "合成拓扑",
+                    "kind": "mock",
+                    "source_ref": "mock:sch"
+                }
+            ],
+            "snapshot_id": "916693cd-6100-4098-80d0-2b5ee19073d9",
+            "source": "mock",
+            "warnings": [
+                "模拟板未提供 PCB 定位"
+            ]
+        }
+    ],
+    "excluded_candidates": [],
+    "finish_reason": "UNRESOLVED",
+    "finish_review_reason": "自动化合成复核，复测缺少电气证据。",
+    "knowledge_references": {
+        "rules": [
+            {
+                "review_state": "needs_review",
+                "rule_id": "MOCK-FIXTURE-001",
+                "source_ids": [
+                    "OPENSTAX-DC"
+                ],
+                "version": "1.0"
+            }
+        ],
+        "sources": [
+            {
+                "artifact_id": null,
+                "locator": "Sections 10.2–10.3, resistor networks and Kirchhoff's rules",
+                "publisher": "OpenStax",
+                "review_state": "verified_source",
+                "revision": "2016 online edition",
+                "source_id": "OPENSTAX-DC",
+                "title": "University Physics Volume 2",
+                "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules"
+            }
+        ],
+        "unresolved_rule_ids": [],
+        "unresolved_source_ids": [
+            "MOCK-SPEC"
+        ]
+    },
+    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+    "records": [
+        {
+            "kind": "artifact",
+            "payload": {
+                "artifact_id": "351ee9ac-8225-4109-93f3-e2ba5a5937d6",
+                "created_at": "2027-01-01T13:22:10.091794Z",
+                "data_mode": "mock",
+                "display_name": null,
+                "mime": "application/json",
+                "project_revision": null,
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                "sha256": "sha256:356656ac19252ab02bf0f5d42dd36893e02cd5161cfbc9e6d956b43fe697ea45",
+                "size_bytes": 1362,
+                "source": "user_upload"
+            },
+            "sequence": 1,
+            "session_revision": 1
+        },
+        {
+            "kind": "plan",
+            "payload": {
+                "candidates": [],
+                "data_mode": "mock",
+                "phase": "INTAKE",
+                "plan_version": 1,
+                "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                "stage_id": "00000000-0000-4000-8000-000000000011",
+                "submit_policy": {
+                    "allow_interim": true,
+                    "require_resolved_required_tasks": true
+                },
+                "summary": "虚构板卡的契约夹具",
+                "tasks": [
+                    {
+                        "block_reason": null,
+                        "candidate_ids": [],
+                        "capability_status": "available",
+                        "conditions": [],
+                        "depends_on": [],
+                        "expected": {
+                            "description": "模拟资料未提供有效范围",
+                            "maximum": null,
+                            "minimum": null,
+                            "source_ids": [],
+                            "type": "unknown",
+                            "unit": null
+                        },
+                        "input_fields": [
+                            {
+                                "field_id": "symptom",
+                                "help_text": null,
+                                "label": "症状",
+                                "options": null,
+                                "required": true,
+                                "type": "textarea",
+                                "unit": null
+                            },
+                            {
+                                "field_id": "instruments",
+                                "help_text": null,
+                                "label": "仪器",
+                                "options": [
+                                    "multimeter",
+                                    "oscilloscope"
+                                ],
+                                "required": true,
+                                "type": "multi_select",
+                                "unit": null
+                            },
+                            {
+                                "field_id": "first_power",
+                                "help_text": null,
+                                "label": "是否首次上电",
+                                "options": null,
+                                "required": true,
+                                "type": "checkbox",
+                                "unit": null
+                            }
+                        ],
+                        "instructions": [
+                            "这是模拟任务，请填写示例数据。"
+                        ],
+                        "instrument": [],
+                        "instrument_setting": null,
+                        "kind": "questionnaire",
+                        "measurement_kind": null,
+                        "on_abnormal": null,
+                        "power_state": "NOT_APPLICABLE",
+                        "required": true,
+                        "risk_level": "LOW",
+                        "safety_prerequisites": [],
+                        "status": "READY",
+                        "task_id": "00000000-0000-4000-8000-000000000021",
+                        "test_point": null,
+                        "title": "描述现象和可用仪器",
+                        "visual_refs": []
+                    }
+                ],
+                "title": "模拟初始问诊"
+            },
+            "sequence": 2,
+            "session_revision": 3
+        },
+        {
+            "kind": "event",
+            "payload": {
+                "created_at": "2027-01-01T13:22:14.179548Z",
+                "event_id": "936fe0d3-a7e3-4aa0-b13c-9acc5b118699",
+                "event_status": "QUEUED",
+                "evidence_snapshot_id": "4299af3a-757f-4494-9f87-2001dbb1179d",
+                "feedback": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "intake_submission",
+                    "notes": null,
+                    "plan_version": 1,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [],
+                            "instrument": null,
+                            "power_state": "NOT_APPLICABLE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000021",
+                            "values": {
+                                "first_power": false,
+                                "instruments": [
+                                    "multimeter"
+                                ],
+                                "symptom": "模拟无输出"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000011",
+                    "submission_id": "431d0be9-0772-4860-bf71-58cd6f778492"
+                },
+                "schema_version": "1.0",
+                "sequence": 1
+            },
+            "sequence": 3,
+            "session_revision": 4
+        },
+        {
+            "kind": "evidence",
+            "payload": {
+                "content_digest": "sha256:437bc4af66fae36c027b386886b52c9b1fa48d04ac615157d19f1ed5d9c4e29a",
+                "event_id": "936fe0d3-a7e3-4aa0-b13c-9acc5b118699",
+                "evidence_snapshot_id": "4299af3a-757f-4494-9f87-2001dbb1179d",
+                "frozen_at": "2027-01-01T13:22:14.179548Z",
+                "schema_version": "1.0",
+                "submitted": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "intake_submission",
+                    "notes": null,
+                    "plan_version": 1,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [],
+                            "instrument": null,
+                            "power_state": "NOT_APPLICABLE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000021",
+                            "values": {
+                                "first_power": false,
+                                "instruments": [
+                                    "multimeter"
+                                ],
+                                "symptom": "模拟无输出"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000011",
+                    "submission_id": "431d0be9-0772-4860-bf71-58cd6f778492"
+                }
+            },
+            "sequence": 4,
+            "session_revision": 4
+        },
+        {
+            "kind": "analysis",
+            "payload": {
+                "advice": "先按合成拓扑核对设计边界。",
+                "analysis_id": "4128ec07-2fd7-483c-b293-dd5fa96d5081",
+                "based_on_plan_version": 1,
+                "based_on_project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "candidate_updates": [],
+                "claim_id": "ef52fc65-f2b6-4d39-920a-a35275a8e283",
+                "data_mode": "mock",
+                "event_id": "936fe0d3-a7e3-4aa0-b13c-9acc5b118699",
+                "finish_reason": null,
+                "next_plan": {
+                    "candidates": [],
+                    "data_mode": "mock",
+                    "phase": "DESIGN_REVIEW",
+                    "plan_version": 2,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "4b7b1852-b87c-48fa-a2d8-3c2c3c173264",
+                    "submit_policy": {
+                        "allow_interim": true,
+                        "require_resolved_required_tasks": true
+                    },
+                    "summary": "虚构板卡的契约夹具",
+                    "tasks": [
+                        {
+                            "block_reason": null,
+                            "candidate_ids": [],
+                            "capability_status": "available",
+                            "conditions": [],
+                            "depends_on": [],
+                            "expected": {
+                                "description": "模拟资料未提供有效范围",
+                                "maximum": null,
+                                "minimum": null,
+                                "source_ids": [],
+                                "type": "unknown",
+                                "unit": null
+                            },
+                            "input_fields": [
+                                {
+                                    "field_id": "symptom",
+                                    "help_text": null,
+                                    "label": "症状",
+                                    "options": null,
+                                    "required": true,
+                                    "type": "textarea",
+                                    "unit": null
+                                },
+                                {
+                                    "field_id": "instruments",
+                                    "help_text": null,
+                                    "label": "仪器",
+                                    "options": [
+                                        "multimeter",
+                                        "oscilloscope"
+                                    ],
+                                    "required": true,
+                                    "type": "multi_select",
+                                    "unit": null
+                                },
+                                {
+                                    "field_id": "first_power",
+                                    "help_text": null,
+                                    "label": "是否首次上电",
+                                    "options": null,
+                                    "required": true,
+                                    "type": "checkbox",
+                                    "unit": null
+                                }
+                            ],
+                            "instructions": [
+                                "这是模拟任务，请填写示例数据。"
+                            ],
+                            "instrument": [],
+                            "instrument_setting": null,
+                            "kind": "questionnaire",
+                            "measurement_kind": null,
+                            "on_abnormal": null,
+                            "power_state": "NOT_APPLICABLE",
+                            "required": true,
+                            "risk_level": "LOW",
+                            "safety_prerequisites": [],
+                            "status": "READY",
+                            "task_id": "00000000-0000-4000-8000-000000000021",
+                            "test_point": null,
+                            "title": "描述现象和可用仪器",
+                            "visual_refs": []
+                        }
+                    ],
+                    "title": "模拟初始问诊"
+                },
+                "outcome": "continue",
+                "owner_instance": "b97ba829-c513-4016-904b-a3b0c2351d11",
+                "proposed_phase": "DESIGN_REVIEW",
+                "report_updates": [],
+                "safety_flags": [],
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e"
+            },
+            "sequence": 5,
+            "session_revision": 7
+        },
+        {
+            "kind": "plan",
+            "payload": {
+                "candidates": [],
+                "data_mode": "mock",
+                "phase": "DESIGN_REVIEW",
+                "plan_version": 2,
+                "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                "stage_id": "4b7b1852-b87c-48fa-a2d8-3c2c3c173264",
+                "submit_policy": {
+                    "allow_interim": true,
+                    "require_resolved_required_tasks": true
+                },
+                "summary": "虚构板卡的契约夹具",
+                "tasks": [
+                    {
+                        "block_reason": null,
+                        "candidate_ids": [],
+                        "capability_status": "available",
+                        "conditions": [],
+                        "depends_on": [],
+                        "expected": {
+                            "description": "模拟资料未提供有效范围",
+                            "maximum": null,
+                            "minimum": null,
+                            "source_ids": [],
+                            "type": "unknown",
+                            "unit": null
+                        },
+                        "input_fields": [
+                            {
+                                "field_id": "symptom",
+                                "help_text": null,
+                                "label": "症状",
+                                "options": null,
+                                "required": true,
+                                "type": "textarea",
+                                "unit": null
+                            },
+                            {
+                                "field_id": "instruments",
+                                "help_text": null,
+                                "label": "仪器",
+                                "options": [
+                                    "multimeter",
+                                    "oscilloscope"
+                                ],
+                                "required": true,
+                                "type": "multi_select",
+                                "unit": null
+                            },
+                            {
+                                "field_id": "first_power",
+                                "help_text": null,
+                                "label": "是否首次上电",
+                                "options": null,
+                                "required": true,
+                                "type": "checkbox",
+                                "unit": null
+                            }
+                        ],
+                        "instructions": [
+                            "这是模拟任务，请填写示例数据。"
+                        ],
+                        "instrument": [],
+                        "instrument_setting": null,
+                        "kind": "questionnaire",
+                        "measurement_kind": null,
+                        "on_abnormal": null,
+                        "power_state": "NOT_APPLICABLE",
+                        "required": true,
+                        "risk_level": "LOW",
+                        "safety_prerequisites": [],
+                        "status": "READY",
+                        "task_id": "00000000-0000-4000-8000-000000000021",
+                        "test_point": null,
+                        "title": "描述现象和可用仪器",
+                        "visual_refs": []
+                    }
+                ],
+                "title": "模拟初始问诊"
+            },
+            "sequence": 6,
+            "session_revision": 7
+        },
+        {
+            "kind": "event",
+            "payload": {
+                "created_at": "2027-01-01T13:22:15.629756Z",
+                "event_id": "596eb833-cd48-4577-915c-9270d130a64d",
+                "event_status": "QUEUED",
+                "evidence_snapshot_id": "aeb17754-00f2-488b-b950-777ae04ca2b3",
+                "feedback": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "stage_submission",
+                    "notes": null,
+                    "plan_version": 2,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [],
+                            "instrument": null,
+                            "power_state": "NOT_APPLICABLE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000021",
+                            "values": {
+                                "first_power": false,
+                                "instruments": [
+                                    "multimeter"
+                                ],
+                                "symptom": "模拟无输出"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "4b7b1852-b87c-48fa-a2d8-3c2c3c173264",
+                    "submission_id": "acf44990-a83d-48fe-9f2a-3c27323270ac"
+                },
+                "schema_version": "1.0",
+                "sequence": 2
+            },
+            "sequence": 7,
+            "session_revision": 8
+        },
+        {
+            "kind": "evidence",
+            "payload": {
+                "content_digest": "sha256:da52bc97a90632b226f9c8ba0c5283b36c76fe04b3e00f54cc5d88c67fed7414",
+                "event_id": "596eb833-cd48-4577-915c-9270d130a64d",
+                "evidence_snapshot_id": "aeb17754-00f2-488b-b950-777ae04ca2b3",
+                "frozen_at": "2027-01-01T13:22:15.629756Z",
+                "schema_version": "1.0",
+                "submitted": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "stage_submission",
+                    "notes": null,
+                    "plan_version": 2,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [],
+                            "instrument": null,
+                            "power_state": "NOT_APPLICABLE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000021",
+                            "values": {
+                                "first_power": false,
+                                "instruments": [
+                                    "multimeter"
+                                ],
+                                "symptom": "模拟无输出"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "4b7b1852-b87c-48fa-a2d8-3c2c3c173264",
+                    "submission_id": "acf44990-a83d-48fe-9f2a-3c27323270ac"
+                }
+            },
+            "sequence": 8,
+            "session_revision": 8
+        },
+        {
+            "kind": "analysis",
+            "payload": {
+                "advice": "模拟设计资料只说明连接关系。",
+                "analysis_id": "6371975c-8574-4ac3-a8fc-0b017dcc0634",
+                "based_on_plan_version": 2,
+                "based_on_project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "candidate_updates": [],
+                "claim_id": "191b2d4d-2692-4e8e-ad86-3d627a37371b",
+                "data_mode": "mock",
+                "event_id": "596eb833-cd48-4577-915c-9270d130a64d",
+                "finish_reason": null,
+                "next_plan": {
+                    "candidates": [
+                        {
+                            "candidate_id": "00000000-0000-4000-8000-000000000031",
+                            "evidence_ids": [],
+                            "label": "模拟输入网络偏离预期",
+                            "priority": "high",
+                            "rule_ids": [
+                                "MOCK-FIXTURE-001"
+                            ],
+                            "state": "suspected"
+                        }
+                    ],
+                    "data_mode": "mock",
+                    "phase": "PHYSICAL_TEST",
+                    "plan_version": 3,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000012",
+                    "submit_policy": {
+                        "allow_interim": true,
+                        "require_resolved_required_tasks": true
+                    },
+                    "summary": "虚构板卡的契约夹具",
+                    "tasks": [
+                        {
+                            "block_reason": null,
+                            "candidate_ids": [
+                                "00000000-0000-4000-8000-000000000031"
+                            ],
+                            "capability_status": "available",
+                            "conditions": [],
+                            "depends_on": [],
+                            "expected": {
+                                "description": "模拟资料未提供有效范围",
+                                "maximum": null,
+                                "minimum": null,
+                                "source_ids": [],
+                                "type": "unknown",
+                                "unit": null
+                            },
+                            "input_fields": [
+                                {
+                                    "field_id": "assembly",
+                                    "help_text": null,
+                                    "label": "方向",
+                                    "options": [
+                                        "matches",
+                                        "mismatch",
+                                        "unknown"
+                                    ],
+                                    "required": true,
+                                    "type": "single_select",
+                                    "unit": null
+                                }
+                            ],
+                            "instructions": [
+                                "这是模拟任务，请填写示例数据。"
+                            ],
+                            "instrument": [
+                                "visual"
+                            ],
+                            "instrument_setting": null,
+                            "kind": "visual_inspection",
+                            "measurement_kind": null,
+                            "on_abnormal": null,
+                            "power_state": "OFF_AND_SAFE",
+                            "required": true,
+                            "risk_level": "LOW",
+                            "safety_prerequisites": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "status": "READY",
+                            "task_id": "00000000-0000-4000-8000-000000000022",
+                            "test_point": {
+                                "mapping_status": "confirmed",
+                                "net": "IN+",
+                                "pin": null,
+                                "refdes": "U2",
+                                "reference_net": "GND"
+                            },
+                            "title": "观察模拟输入器件装配",
+                            "visual_refs": []
+                        },
+                        {
+                            "block_reason": null,
+                            "candidate_ids": [
+                                "00000000-0000-4000-8000-000000000031"
+                            ],
+                            "capability_status": "available",
+                            "conditions": [
+                                "模拟空载"
+                            ],
+                            "depends_on": [
+                                "00000000-0000-4000-8000-000000000022"
+                            ],
+                            "expected": {
+                                "description": "此范围只用于模拟夹具",
+                                "maximum": 3.4,
+                                "minimum": 3.2,
+                                "source_ids": [
+                                    "MOCK-SPEC"
+                                ],
+                                "type": "range",
+                                "unit": "V"
+                            },
+                            "input_fields": [
+                                {
+                                    "field_id": "reading",
+                                    "help_text": null,
+                                    "label": "输出",
+                                    "options": null,
+                                    "required": true,
+                                    "type": "measurement",
+                                    "unit": "V"
+                                }
+                            ],
+                            "instructions": [
+                                "这是模拟任务，请填写示例数据。"
+                            ],
+                            "instrument": [
+                                "multimeter"
+                            ],
+                            "instrument_setting": "模拟 DC V 量程",
+                            "kind": "measurement",
+                            "measurement_kind": "dc_voltage",
+                            "on_abnormal": null,
+                            "power_state": "ON_CURRENT_LIMITED",
+                            "required": true,
+                            "risk_level": "LOW",
+                            "safety_prerequisites": [
+                                "BOARD_LIMITS_CONFIRMED",
+                                "CURRENT_LIMIT_SET",
+                                "REFERENCE_GROUND_CONFIRMED",
+                                "INSTRUMENT_RATED",
+                                "USER_CONFIRMED_SAFE"
+                            ],
+                            "status": "READY",
+                            "task_id": "00000000-0000-4000-8000-000000000023",
+                            "test_point": {
+                                "mapping_status": "confirmed",
+                                "net": "IN+",
+                                "pin": "1",
+                                "refdes": "U2",
+                                "reference_net": "GND"
+                            },
+                            "title": "核对模拟输入网络读数",
+                            "visual_refs": []
+                        }
+                    ],
+                    "title": "模拟电源检查"
+                },
+                "outcome": "continue",
+                "owner_instance": "54a9890a-05b1-4634-a5f8-26f90609a773",
+                "proposed_phase": "PHYSICAL_TEST",
+                "report_updates": [],
+                "safety_flags": [],
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e"
+            },
+            "sequence": 9,
+            "session_revision": 11
+        },
+        {
+            "kind": "plan",
+            "payload": {
+                "candidates": [
+                    {
+                        "candidate_id": "00000000-0000-4000-8000-000000000031",
+                        "evidence_ids": [],
+                        "label": "模拟输入网络偏离预期",
+                        "priority": "high",
+                        "rule_ids": [
+                            "MOCK-FIXTURE-001"
+                        ],
+                        "state": "suspected"
+                    }
+                ],
+                "data_mode": "mock",
+                "phase": "PHYSICAL_TEST",
+                "plan_version": 3,
+                "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                "stage_id": "00000000-0000-4000-8000-000000000012",
+                "submit_policy": {
+                    "allow_interim": true,
+                    "require_resolved_required_tasks": true
+                },
+                "summary": "虚构板卡的契约夹具",
+                "tasks": [
+                    {
+                        "block_reason": null,
+                        "candidate_ids": [
+                            "00000000-0000-4000-8000-000000000031"
+                        ],
+                        "capability_status": "available",
+                        "conditions": [],
+                        "depends_on": [],
+                        "expected": {
+                            "description": "模拟资料未提供有效范围",
+                            "maximum": null,
+                            "minimum": null,
+                            "source_ids": [],
+                            "type": "unknown",
+                            "unit": null
+                        },
+                        "input_fields": [
+                            {
+                                "field_id": "assembly",
+                                "help_text": null,
+                                "label": "方向",
+                                "options": [
+                                    "matches",
+                                    "mismatch",
+                                    "unknown"
+                                ],
+                                "required": true,
+                                "type": "single_select",
+                                "unit": null
+                            }
+                        ],
+                        "instructions": [
+                            "这是模拟任务，请填写示例数据。"
+                        ],
+                        "instrument": [
+                            "visual"
+                        ],
+                        "instrument_setting": null,
+                        "kind": "visual_inspection",
+                        "measurement_kind": null,
+                        "on_abnormal": null,
+                        "power_state": "OFF_AND_SAFE",
+                        "required": true,
+                        "risk_level": "LOW",
+                        "safety_prerequisites": [
+                            "DISCONNECTED",
+                            "STORED_ENERGY_SAFE"
+                        ],
+                        "status": "READY",
+                        "task_id": "00000000-0000-4000-8000-000000000022",
+                        "test_point": {
+                            "mapping_status": "confirmed",
+                            "net": "IN+",
+                            "pin": null,
+                            "refdes": "U2",
+                            "reference_net": "GND"
+                        },
+                        "title": "观察模拟输入器件装配",
+                        "visual_refs": []
+                    },
+                    {
+                        "block_reason": null,
+                        "candidate_ids": [
+                            "00000000-0000-4000-8000-000000000031"
+                        ],
+                        "capability_status": "available",
+                        "conditions": [
+                            "模拟空载"
+                        ],
+                        "depends_on": [
+                            "00000000-0000-4000-8000-000000000022"
+                        ],
+                        "expected": {
+                            "description": "此范围只用于模拟夹具",
+                            "maximum": 3.4,
+                            "minimum": 3.2,
+                            "source_ids": [
+                                "MOCK-SPEC"
+                            ],
+                            "type": "range",
+                            "unit": "V"
+                        },
+                        "input_fields": [
+                            {
+                                "field_id": "reading",
+                                "help_text": null,
+                                "label": "输出",
+                                "options": null,
+                                "required": true,
+                                "type": "measurement",
+                                "unit": "V"
+                            }
+                        ],
+                        "instructions": [
+                            "这是模拟任务，请填写示例数据。"
+                        ],
+                        "instrument": [
+                            "multimeter"
+                        ],
+                        "instrument_setting": "模拟 DC V 量程",
+                        "kind": "measurement",
+                        "measurement_kind": "dc_voltage",
+                        "on_abnormal": null,
+                        "power_state": "ON_CURRENT_LIMITED",
+                        "required": true,
+                        "risk_level": "LOW",
+                        "safety_prerequisites": [
+                            "BOARD_LIMITS_CONFIRMED",
+                            "CURRENT_LIMIT_SET",
+                            "REFERENCE_GROUND_CONFIRMED",
+                            "INSTRUMENT_RATED",
+                            "USER_CONFIRMED_SAFE"
+                        ],
+                        "status": "READY",
+                        "task_id": "00000000-0000-4000-8000-000000000023",
+                        "test_point": {
+                            "mapping_status": "confirmed",
+                            "net": "IN+",
+                            "pin": "1",
+                            "refdes": "U2",
+                            "reference_net": "GND"
+                        },
+                        "title": "核对模拟输入网络读数",
+                        "visual_refs": []
+                    }
+                ],
+                "title": "模拟电源检查"
+            },
+            "sequence": 10,
+            "session_revision": 11
+        },
+        {
+            "kind": "event",
+            "payload": {
+                "created_at": "2027-01-01T13:22:16.855528Z",
+                "event_id": "a878f318-5c59-4e08-bbc7-d3fb3ac67a75",
+                "event_status": "QUEUED",
+                "evidence_snapshot_id": "55b53988-d723-4650-9356-93bc09be129b",
+                "feedback": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "interim_consultation",
+                    "notes": null,
+                    "plan_version": 3,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": "模拟零值需怎样复核？",
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "BOARD_LIMITS_CONFIRMED",
+                                "CURRENT_LIMIT_SET",
+                                "REFERENCE_GROUND_CONFIRMED",
+                                "INSTRUMENT_RATED",
+                                "USER_CONFIRMED_SAFE"
+                            ],
+                            "instrument": "multimeter",
+                            "power_state": "ON_CURRENT_LIMITED",
+                            "reason": null,
+                            "status": "abnormal",
+                            "task_id": "00000000-0000-4000-8000-000000000023",
+                            "values": {
+                                "reading": {
+                                    "raw_text": "0 V",
+                                    "reason": null,
+                                    "state": "measured",
+                                    "unit": "V",
+                                    "value": 0.0
+                                }
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000012",
+                    "submission_id": "65b00f11-5c91-48d7-882d-90f6bb9e04f3"
+                },
+                "schema_version": "1.0",
+                "sequence": 3
+            },
+            "sequence": 11,
+            "session_revision": 12
+        },
+        {
+            "kind": "evidence",
+            "payload": {
+                "content_digest": "sha256:740364a7cae1c9ee3a32ac7e6298f10e1924e97d72bdc11e788b285eaf202c99",
+                "event_id": "a878f318-5c59-4e08-bbc7-d3fb3ac67a75",
+                "evidence_snapshot_id": "55b53988-d723-4650-9356-93bc09be129b",
+                "frozen_at": "2027-01-01T13:22:16.855528Z",
+                "schema_version": "1.0",
+                "submitted": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "interim_consultation",
+                    "notes": null,
+                    "plan_version": 3,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": "模拟零值需怎样复核？",
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "BOARD_LIMITS_CONFIRMED",
+                                "CURRENT_LIMIT_SET",
+                                "REFERENCE_GROUND_CONFIRMED",
+                                "INSTRUMENT_RATED",
+                                "USER_CONFIRMED_SAFE"
+                            ],
+                            "instrument": "multimeter",
+                            "power_state": "ON_CURRENT_LIMITED",
+                            "reason": null,
+                            "status": "abnormal",
+                            "task_id": "00000000-0000-4000-8000-000000000023",
+                            "values": {
+                                "reading": {
+                                    "raw_text": "0 V",
+                                    "reason": null,
+                                    "state": "measured",
+                                    "unit": "V",
+                                    "value": 0.0
+                                }
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000012",
+                    "submission_id": "65b00f11-5c91-48d7-882d-90f6bb9e04f3"
+                }
+            },
+            "sequence": 12,
+            "session_revision": 12
+        },
+        {
+            "kind": "analysis",
+            "payload": {
+                "advice": "按工作台顺序完成装配核对，再提交模拟读数。",
+                "analysis_id": "b97b870e-ec63-4ecf-bf1c-8b0e93566cbb",
+                "based_on_plan_version": 3,
+                "based_on_project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "candidate_updates": [],
+                "claim_id": "255e04a0-d1b3-4045-9068-e3f6c7d09ba5",
+                "data_mode": "mock",
+                "event_id": "a878f318-5c59-4e08-bbc7-d3fb3ac67a75",
+                "finish_reason": null,
+                "next_plan": null,
+                "outcome": "advice_only",
+                "owner_instance": "676e9b80-18f3-4a5b-9efc-b362464c9eaa",
+                "proposed_phase": "PHYSICAL_TEST",
+                "report_updates": [],
+                "safety_flags": [],
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e"
+            },
+            "sequence": 13,
+            "session_revision": 15
+        },
+        {
+            "kind": "event",
+            "payload": {
+                "created_at": "2027-01-01T13:22:17.996755Z",
+                "event_id": "9128f14a-6c6d-471d-ae36-d884b6a2b2e1",
+                "event_status": "QUEUED",
+                "evidence_snapshot_id": "49e04e43-3e1b-40d8-888d-3f7b36d79c44",
+                "feedback": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "stage_submission",
+                    "notes": null,
+                    "plan_version": 3,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "instrument": "visual",
+                            "power_state": "OFF_AND_SAFE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000022",
+                            "values": {
+                                "assembly": "matches"
+                            }
+                        },
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "BOARD_LIMITS_CONFIRMED",
+                                "CURRENT_LIMIT_SET",
+                                "REFERENCE_GROUND_CONFIRMED",
+                                "INSTRUMENT_RATED",
+                                "USER_CONFIRMED_SAFE"
+                            ],
+                            "instrument": "multimeter",
+                            "power_state": "ON_CURRENT_LIMITED",
+                            "reason": null,
+                            "status": "abnormal",
+                            "task_id": "00000000-0000-4000-8000-000000000023",
+                            "values": {
+                                "reading": {
+                                    "raw_text": "0 V",
+                                    "reason": null,
+                                    "state": "measured",
+                                    "unit": "V",
+                                    "value": 0.0
+                                }
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000012",
+                    "submission_id": "2fa67373-d202-482f-9123-72520cd87bc3"
+                },
+                "schema_version": "1.0",
+                "sequence": 4
+            },
+            "sequence": 14,
+            "session_revision": 16
+        },
+        {
+            "kind": "evidence",
+            "payload": {
+                "content_digest": "sha256:bb1a7adaa2891a0c407ccf9401435a0e47f96b1c3ee8213318b69990f1a28ee9",
+                "event_id": "9128f14a-6c6d-471d-ae36-d884b6a2b2e1",
+                "evidence_snapshot_id": "49e04e43-3e1b-40d8-888d-3f7b36d79c44",
+                "frozen_at": "2027-01-01T13:22:17.996755Z",
+                "schema_version": "1.0",
+                "submitted": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "stage_submission",
+                    "notes": null,
+                    "plan_version": 3,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "instrument": "visual",
+                            "power_state": "OFF_AND_SAFE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000022",
+                            "values": {
+                                "assembly": "matches"
+                            }
+                        },
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "BOARD_LIMITS_CONFIRMED",
+                                "CURRENT_LIMIT_SET",
+                                "REFERENCE_GROUND_CONFIRMED",
+                                "INSTRUMENT_RATED",
+                                "USER_CONFIRMED_SAFE"
+                            ],
+                            "instrument": "multimeter",
+                            "power_state": "ON_CURRENT_LIMITED",
+                            "reason": null,
+                            "status": "abnormal",
+                            "task_id": "00000000-0000-4000-8000-000000000023",
+                            "values": {
+                                "reading": {
+                                    "raw_text": "0 V",
+                                    "reason": null,
+                                    "state": "measured",
+                                    "unit": "V",
+                                    "value": 0.0
+                                }
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000012",
+                    "submission_id": "2fa67373-d202-482f-9123-72520cd87bc3"
+                }
+            },
+            "sequence": 15,
+            "session_revision": 16
+        },
+        {
+            "kind": "analysis",
+            "payload": {
+                "advice": "先核对模拟连接与装配记录，待原因明确后再改动。",
+                "analysis_id": "efaae681-4a43-4bd1-82aa-afb4292ce95c",
+                "based_on_plan_version": 3,
+                "based_on_project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "candidate_updates": [
+                    {
+                        "candidate_id": "00000000-0000-4000-8000-000000000031",
+                        "contradicts": [],
+                        "priority": "high",
+                        "reason": "合成夹具在所报工况的 0 V 支持读数偏离，故障位置仍未知。",
+                        "state": "supported",
+                        "supports": [
+                            "49e04e43-3e1b-40d8-888d-3f7b36d79c44"
+                        ]
+                    }
+                ],
+                "claim_id": "3cc2c602-2614-481d-81ed-cf30f1ea771a",
+                "data_mode": "mock",
+                "event_id": "9128f14a-6c6d-471d-ae36-d884b6a2b2e1",
+                "finish_reason": null,
+                "next_plan": {
+                    "candidates": [],
+                    "data_mode": "mock",
+                    "phase": "REPAIR",
+                    "plan_version": 4,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000014",
+                    "submit_policy": {
+                        "allow_interim": true,
+                        "require_resolved_required_tasks": true
+                    },
+                    "summary": "虚构板卡的契约夹具",
+                    "tasks": [
+                        {
+                            "block_reason": null,
+                            "candidate_ids": [],
+                            "capability_status": "available",
+                            "conditions": [],
+                            "depends_on": [],
+                            "expected": {
+                                "description": "模拟资料未提供有效范围",
+                                "maximum": null,
+                                "minimum": null,
+                                "source_ids": [],
+                                "type": "unknown",
+                                "unit": null
+                            },
+                            "input_fields": [
+                                {
+                                    "field_id": "result",
+                                    "help_text": null,
+                                    "label": "复测说明",
+                                    "options": null,
+                                    "required": true,
+                                    "type": "text",
+                                    "unit": null
+                                }
+                            ],
+                            "instructions": [
+                                "这是模拟任务，请填写示例数据。"
+                            ],
+                            "instrument": [
+                                "visual"
+                            ],
+                            "instrument_setting": null,
+                            "kind": "visual_inspection",
+                            "measurement_kind": null,
+                            "on_abnormal": null,
+                            "power_state": "OFF_AND_SAFE",
+                            "required": true,
+                            "risk_level": "LOW",
+                            "safety_prerequisites": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "status": "READY",
+                            "task_id": "00000000-0000-4000-8000-000000000027",
+                            "test_point": {
+                                "mapping_status": "confirmed",
+                                "net": "IN+",
+                                "pin": null,
+                                "refdes": "U2",
+                                "reference_net": "GND"
+                            },
+                            "title": "复查安装状态",
+                            "visual_refs": []
+                        }
+                    ],
+                    "title": "模拟修复反馈"
+                },
+                "outcome": "propose_repair",
+                "owner_instance": "9ea0ae4e-5068-424d-bd0a-b4e5eb126969",
+                "proposed_phase": "REPAIR",
+                "report_updates": [],
+                "safety_flags": [],
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e"
+            },
+            "sequence": 16,
+            "session_revision": 19
+        },
+        {
+            "kind": "plan",
+            "payload": {
+                "candidates": [],
+                "data_mode": "mock",
+                "phase": "REPAIR",
+                "plan_version": 4,
+                "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                "stage_id": "00000000-0000-4000-8000-000000000014",
+                "submit_policy": {
+                    "allow_interim": true,
+                    "require_resolved_required_tasks": true
+                },
+                "summary": "虚构板卡的契约夹具",
+                "tasks": [
+                    {
+                        "block_reason": null,
+                        "candidate_ids": [],
+                        "capability_status": "available",
+                        "conditions": [],
+                        "depends_on": [],
+                        "expected": {
+                            "description": "模拟资料未提供有效范围",
+                            "maximum": null,
+                            "minimum": null,
+                            "source_ids": [],
+                            "type": "unknown",
+                            "unit": null
+                        },
+                        "input_fields": [
+                            {
+                                "field_id": "result",
+                                "help_text": null,
+                                "label": "复测说明",
+                                "options": null,
+                                "required": true,
+                                "type": "text",
+                                "unit": null
+                            }
+                        ],
+                        "instructions": [
+                            "这是模拟任务，请填写示例数据。"
+                        ],
+                        "instrument": [
+                            "visual"
+                        ],
+                        "instrument_setting": null,
+                        "kind": "visual_inspection",
+                        "measurement_kind": null,
+                        "on_abnormal": null,
+                        "power_state": "OFF_AND_SAFE",
+                        "required": true,
+                        "risk_level": "LOW",
+                        "safety_prerequisites": [
+                            "DISCONNECTED",
+                            "STORED_ENERGY_SAFE"
+                        ],
+                        "status": "READY",
+                        "task_id": "00000000-0000-4000-8000-000000000027",
+                        "test_point": {
+                            "mapping_status": "confirmed",
+                            "net": "IN+",
+                            "pin": null,
+                            "refdes": "U2",
+                            "reference_net": "GND"
+                        },
+                        "title": "复查安装状态",
+                        "visual_refs": []
+                    }
+                ],
+                "title": "模拟修复反馈"
+            },
+            "sequence": 17,
+            "session_revision": 19
+        },
+        {
+            "kind": "event",
+            "payload": {
+                "created_at": "2027-01-01T13:22:19.101775Z",
+                "event_id": "a4d823e4-fd74-4a28-aa4f-3594a31fd6d9",
+                "event_status": "QUEUED",
+                "evidence_snapshot_id": "d95cb156-63fb-4157-b8d0-9c2b276d3078",
+                "feedback": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "repair_feedback",
+                    "notes": null,
+                    "plan_version": 4,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "instrument": "visual",
+                            "power_state": "OFF_AND_SAFE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000027",
+                            "values": {
+                                "result": "模拟修复建议未采用"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000014",
+                    "submission_id": "ba919ca8-0a98-405b-a6aa-ea240131b940"
+                },
+                "schema_version": "1.0",
+                "sequence": 5
+            },
+            "sequence": 18,
+            "session_revision": 20
+        },
+        {
+            "kind": "evidence",
+            "payload": {
+                "content_digest": "sha256:49a2f3f2eedf148f14e93425aa513adbe38b365df477dc5e0df35b6150d40880",
+                "event_id": "a4d823e4-fd74-4a28-aa4f-3594a31fd6d9",
+                "evidence_snapshot_id": "d95cb156-63fb-4157-b8d0-9c2b276d3078",
+                "frozen_at": "2027-01-01T13:22:19.101775Z",
+                "schema_version": "1.0",
+                "submitted": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "repair_feedback",
+                    "notes": null,
+                    "plan_version": 4,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "instrument": "visual",
+                            "power_state": "OFF_AND_SAFE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000027",
+                            "values": {
+                                "result": "模拟修复建议未采用"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000014",
+                    "submission_id": "ba919ca8-0a98-405b-a6aa-ea240131b940"
+                }
+            },
+            "sequence": 19,
+            "session_revision": 20
+        },
+        {
+            "kind": "analysis",
+            "payload": {
+                "advice": "模拟修复提议未采用，复查后记录剩余未知项。",
+                "analysis_id": "04755f36-5bbf-4d3c-9331-98746e2aa583",
+                "based_on_plan_version": 4,
+                "based_on_project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "candidate_updates": [],
+                "claim_id": "7d080c56-a817-4aed-912d-ff071b7ea02a",
+                "data_mode": "mock",
+                "event_id": "a4d823e4-fd74-4a28-aa4f-3594a31fd6d9",
+                "finish_reason": null,
+                "next_plan": {
+                    "candidates": [],
+                    "data_mode": "mock",
+                    "phase": "VERIFY",
+                    "plan_version": 5,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000015",
+                    "submit_policy": {
+                        "allow_interim": true,
+                        "require_resolved_required_tasks": true
+                    },
+                    "summary": "虚构板卡的契约夹具",
+                    "tasks": [
+                        {
+                            "block_reason": null,
+                            "candidate_ids": [],
+                            "capability_status": "available",
+                            "conditions": [],
+                            "depends_on": [],
+                            "expected": {
+                                "description": "模拟资料未提供有效范围",
+                                "maximum": null,
+                                "minimum": null,
+                                "source_ids": [],
+                                "type": "unknown",
+                                "unit": null
+                            },
+                            "input_fields": [
+                                {
+                                    "field_id": "result",
+                                    "help_text": null,
+                                    "label": "复测说明",
+                                    "options": null,
+                                    "required": true,
+                                    "type": "text",
+                                    "unit": null
+                                }
+                            ],
+                            "instructions": [
+                                "这是模拟任务，请填写示例数据。"
+                            ],
+                            "instrument": [
+                                "visual"
+                            ],
+                            "instrument_setting": null,
+                            "kind": "visual_inspection",
+                            "measurement_kind": null,
+                            "on_abnormal": null,
+                            "power_state": "OFF_AND_SAFE",
+                            "required": true,
+                            "risk_level": "LOW",
+                            "safety_prerequisites": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "status": "READY",
+                            "task_id": "00000000-0000-4000-8000-000000000027",
+                            "test_point": {
+                                "mapping_status": "confirmed",
+                                "net": "IN+",
+                                "pin": null,
+                                "refdes": "U2",
+                                "reference_net": "GND"
+                            },
+                            "title": "复查安装状态",
+                            "visual_refs": []
+                        }
+                    ],
+                    "title": "模拟复测"
+                },
+                "outcome": "continue",
+                "owner_instance": "baff6fc2-8d73-4774-9dc5-3a3b4400d974",
+                "proposed_phase": "VERIFY",
+                "report_updates": [],
+                "safety_flags": [],
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e"
+            },
+            "sequence": 20,
+            "session_revision": 23
+        },
+        {
+            "kind": "plan",
+            "payload": {
+                "candidates": [],
+                "data_mode": "mock",
+                "phase": "VERIFY",
+                "plan_version": 5,
+                "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                "stage_id": "00000000-0000-4000-8000-000000000015",
+                "submit_policy": {
+                    "allow_interim": true,
+                    "require_resolved_required_tasks": true
+                },
+                "summary": "虚构板卡的契约夹具",
+                "tasks": [
+                    {
+                        "block_reason": null,
+                        "candidate_ids": [],
+                        "capability_status": "available",
+                        "conditions": [],
+                        "depends_on": [],
+                        "expected": {
+                            "description": "模拟资料未提供有效范围",
+                            "maximum": null,
+                            "minimum": null,
+                            "source_ids": [],
+                            "type": "unknown",
+                            "unit": null
+                        },
+                        "input_fields": [
+                            {
+                                "field_id": "result",
+                                "help_text": null,
+                                "label": "复测说明",
+                                "options": null,
+                                "required": true,
+                                "type": "text",
+                                "unit": null
+                            }
+                        ],
+                        "instructions": [
+                            "这是模拟任务，请填写示例数据。"
+                        ],
+                        "instrument": [
+                            "visual"
+                        ],
+                        "instrument_setting": null,
+                        "kind": "visual_inspection",
+                        "measurement_kind": null,
+                        "on_abnormal": null,
+                        "power_state": "OFF_AND_SAFE",
+                        "required": true,
+                        "risk_level": "LOW",
+                        "safety_prerequisites": [
+                            "DISCONNECTED",
+                            "STORED_ENERGY_SAFE"
+                        ],
+                        "status": "READY",
+                        "task_id": "00000000-0000-4000-8000-000000000027",
+                        "test_point": {
+                            "mapping_status": "confirmed",
+                            "net": "IN+",
+                            "pin": null,
+                            "refdes": "U2",
+                            "reference_net": "GND"
+                        },
+                        "title": "复查安装状态",
+                        "visual_refs": []
+                    }
+                ],
+                "title": "模拟复测"
+            },
+            "sequence": 21,
+            "session_revision": 23
+        },
+        {
+            "kind": "event",
+            "payload": {
+                "created_at": "2027-01-01T13:22:20.368502Z",
+                "event_id": "964a9f4b-d03c-4036-98f5-481bcd5edee7",
+                "event_status": "QUEUED",
+                "evidence_snapshot_id": "e31d66ec-a1a6-4340-b63e-1f33fb4113d6",
+                "feedback": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "verification_feedback",
+                    "notes": null,
+                    "plan_version": 5,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "instrument": "visual",
+                            "power_state": "OFF_AND_SAFE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000027",
+                            "values": {
+                                "result": "模拟外观核对结束"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000015",
+                    "submission_id": "4c118ede-c3ba-43f4-97f7-5114e2add206"
+                },
+                "schema_version": "1.0",
+                "sequence": 6
+            },
+            "sequence": 22,
+            "session_revision": 24
+        },
+        {
+            "kind": "evidence",
+            "payload": {
+                "content_digest": "sha256:8a7bef6c0f9bdfb4ca8e4648c971fb34028deb10952ab7dcb00c15af2a3b9317",
+                "event_id": "964a9f4b-d03c-4036-98f5-481bcd5edee7",
+                "evidence_snapshot_id": "e31d66ec-a1a6-4340-b63e-1f33fb4113d6",
+                "frozen_at": "2027-01-01T13:22:20.368502Z",
+                "schema_version": "1.0",
+                "submitted": {
+                    "data_mode": "mock",
+                    "draft_revision": 0,
+                    "event_type": "verification_feedback",
+                    "notes": null,
+                    "plan_version": 5,
+                    "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                    "question": null,
+                    "results": [
+                        {
+                            "attachment_ids": [],
+                            "conditions": {
+                                "description": null,
+                                "instrument_setting": null,
+                                "observed_at": "2027-01-01T08:00:00Z",
+                                "reference_net": null
+                            },
+                            "confirmed_safety": [
+                                "DISCONNECTED",
+                                "STORED_ENERGY_SAFE"
+                            ],
+                            "instrument": "visual",
+                            "power_state": "OFF_AND_SAFE",
+                            "reason": null,
+                            "status": "normal",
+                            "task_id": "00000000-0000-4000-8000-000000000027",
+                            "values": {
+                                "result": "模拟外观核对结束"
+                            }
+                        }
+                    ],
+                    "schema_version": "1.0",
+                    "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+                    "stage_id": "00000000-0000-4000-8000-000000000015",
+                    "submission_id": "4c118ede-c3ba-43f4-97f7-5114e2add206"
+                }
+            },
+            "sequence": 23,
+            "session_revision": 24
+        },
+        {
+            "kind": "analysis",
+            "payload": {
+                "advice": "模拟复测只核对外观，输入网络原因待定位。",
+                "analysis_id": "cf525365-6059-4df0-9ea9-859d8c2b4df4",
+                "based_on_plan_version": 5,
+                "based_on_project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+                "candidate_updates": [],
+                "claim_id": "7d400da5-bf17-4aaf-b037-5102321d2269",
+                "data_mode": "mock",
+                "event_id": "964a9f4b-d03c-4036-98f5-481bcd5edee7",
+                "finish_reason": "UNRESOLVED",
+                "next_plan": null,
+                "outcome": "unresolved",
+                "owner_instance": "a48e14b8-baf0-4275-a74e-2573936749cc",
+                "proposed_phase": "DONE",
+                "report_updates": [],
+                "safety_flags": [],
+                "schema_version": "1.0",
+                "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e"
+            },
+            "sequence": 24,
+            "session_revision": 27
+        }
+    ],
+    "reported_revision": 27,
+    "schema_version": "1.0",
+    "session": {
+        "analysis_status": "DONE",
+        "begin_ack_at": null,
+        "candidate_summary": [
+            {
+                "candidate_id": "00000000-0000-4000-8000-000000000031",
+                "evidence_ids": [
+                    "49e04e43-3e1b-40d8-888d-3f7b36d79c44"
+                ],
+                "label": "模拟输入网络偏离预期",
+                "priority": "high",
+                "rule_ids": [
+                    "MOCK-FIXTURE-001"
+                ],
+                "state": "supported"
+            }
+        ],
+        "data_mode": "mock",
+        "finish_reason": "UNRESOLVED",
+        "latest_advice": "模拟复测只核对外观，输入网络原因待定位。",
+        "manual_resume_required": "no",
+        "pending_event_id": null,
+        "phase": "DONE",
+        "plan_version": null,
+        "project": {
+            "mode": "mock",
+            "name": "DemoBoard",
+            "project_revision": "sha256:361ade4cb0ca51473a14f2c24a55252ffa652845ec3cd67b1b063500df17684f",
+            "snapshot_id": "916693cd-6100-4098-80d0-2b5ee19073d9"
+        },
+        "resume_hint": null,
+        "run_state": "FINISHED",
+        "schema_version": "1.0",
+        "session_id": "e1c22226-bdba-4b02-abcc-9990b65a5e8e",
+        "session_revision": 27,
+        "stage_id": null,
+        "wait": {
+            "deadline_at": null,
+            "effective_wait_sec": null,
+            "schema_version": "1.0",
+            "server_now": "2027-01-01T13:22:21.879574Z",
+            "started_at": null,
+            "state": "WAIT_INACTIVE",
+            "timeout_source": "unknown",
+            "wait_id": null
+        }
+    },
+    "unresolved_candidates": [
+        "模拟输入网络偏离预期"
+    ],
+    "user_request": "T08 合成案例。模拟输入网络未达到夹具预期。"
+}

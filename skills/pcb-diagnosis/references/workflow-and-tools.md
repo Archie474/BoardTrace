@@ -37,4 +37,4 @@
 
 `pause_session` 的恢复动作必须承认当前状态和授权。安全复核必须由用户在网页提交并生成 `safety_review_id`，细节见 [安全规范](safety.md)。结束需要网页对当前 event、claim 和 `finish_reason` 的确认。复核后按实际结果提交 `proposed_phase: DONE`，结果为 `RESOLVED`、`UNRESOLVED` 或 `USER_STOPPED`。`RESOLVED` 和候选转为 `confirmed` 需要完整且正常的验证反馈、`outcome: verified` 和至少一项正常的实测验证值。确认候选时还要在 `supports` 引用当前验证的 evidence snapshot ID。结束确认缺失时可先呈现阶段性结论。
 
-按用户需要调用 `generate_report`，绑定 `session_revision` 并用 `request_id` 固定目标。返回 `ReportResult` 供同会话网页按授权下载。分别记录已确认的事实和证据、未排除的候选、当前未解决项、测试条件与工程版次。
+结束提交会保存该会话修订的报告。用 `get_latest_report` 取已保存的回执。需要新的阶段报告或指定历史版本时，调用 `generate_report` 并固定 `session_revision` 与 `request_id`。授权工作台可预览或下载完整报告，也可下载只有分类计数和状态的脱敏摘要。完整报告分别记录已确认的事实和证据、未排除的候选、当前未解决项、测试条件与工程版次。串口和固件能力以 `get_service_capabilities` 为准。

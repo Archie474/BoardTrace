@@ -82,10 +82,13 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
         async with self.bridge() as mcp:
             self.assertEqual({tool.name for tool in (await mcp.list_tools()).tools}, set(ROUTES))
             await self.tool(mcp, "get_service_status")
+            capabilities = await self.tool(mcp, "get_service_capabilities")
+            self.assertEqual(capabilities, dict(VERSION, serial_capture=False, firmware_project=False))
             await self.tool(mcp, "get_session", {"sid": "../outside"}, "INVALID_REQUEST")
             await self.tool(mcp, "create_session", dict(VERSION, schema_version="2.0"), "VERSION_MISMATCH")
             f = self.flow
             f.create()
+            await self.tool(mcp, "get_latest_report", {"sid": f.sid}, "NOT_FOUND")
             await self.tool(mcp, "read_eda_project", {"sid": f.sid}, "NOT_SUPPORTED")
             result = await self.tool(mcp, "lookup_knowledge", dict(VERSION, query="mock", tags=[], available_instruments=[],
                                                                   data_mode="mock"))

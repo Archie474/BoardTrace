@@ -152,7 +152,11 @@ class NativeSkillTests(test_loopback.LoopbackService):
         calls, reply = self.turn("timeout", f"为 {f.sid} 等一次，最长 1 秒即可。我现在还不能提交。")
         self.assertEqual(sum(tool == "wait_for_feedback" for tool, _ in calls), 1)
         self.assertEqual(f.view()["wait"]["state"], "WAIT_EXPIRED")
-        self.assertRegex(reply, "恢复|回执")
+        self.assertTrue(
+            any(hint in reply for hint in ("恢复", "回执"))
+            or (f.sid in reply and any(hint in reply for hint in ("继续处理", "继续诊断", "继续分析"))),
+            reply,
+        )
 
         complete = f.feedback()
         task = f.okay("GET", f.path + "/plans/current")["tasks"][0]

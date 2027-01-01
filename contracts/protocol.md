@@ -51,6 +51,10 @@
 | POST `{s}/analysis/release` | A / release_analysis_claim | ReleaseClaim → Claim 200 | 409 CLAIM_EXPIRED/INVALID_TRANSITION。需 owner 和 lease_revision。请求重放返回原释放回执，事件按规则可重新排队。 |
 | GET `{s}/stream` | U | schema_version、可选 Last-Event-ID → text/event-stream | 200。授权过期重新建立会话连接。GET 不修改 FSM。 |
 | POST `{s}/reports` | A / generate_report | ReportRequest → ReportResult 201 | 404 NOT_FOUND。409 IDEMPOTENCY_CONFLICT。用 request_id 固定目标 revision，重试复用 Markdown/JSON artifact ID。 |
+| GET `{s}/reports/latest` | A、U / get_latest_report | 可选 session_revision（REST）→ ReportResult 200 | 按最大已报告修订读取。指定修订时精确匹配，404 表示该范围没有已保存的报告。 |
+| GET `{s}/reports/{id}/share` | A、U | format=markdown 或 json → 脱敏摘要文件 | 绑定已保存报告的修订，跨会话报告 ID 返回 404。默认 Markdown。 |
+| GET `/capabilities` | A / get_service_capabilities | 版本头 → Capabilities 200 | serial_capture 和 firmware_project 均为 false。 |
+| GET `{s}/serial-capture`、`{s}/firmware-project` | A、U | 预留 | 授权后返回 501 NOT_SUPPORTED。SignalCapture 和 FirmwareProjectRef 为预留模型。 |
 | POST `{s}/pause` | A、U / pause_session | PauseRequest → SessionView 200 | 409 STALE_SESSION/INVALID_TRANSITION。412 SAFETY_BLOCKED。支持 pause 和显式 resume。按 request_id 去重。 |
 
 REST 列表 limit 默认 50、最大 100。cursor 是服务生成并限制于当前会话/查询的标记。Graph depth 默认 1、最大 8。读取快照及查询响应体积限制由 T02/T06 实测，并在超限时回 413。MCP 通过 `structuredContent` 和等值的 JSON 文本输出表中模型或下述集合结果。业务失败用 `isError: true` 输出 Error，保留 code、retryable、current_revision 和通过脱敏校验的 details。服务内部堆栈、Agent 凭据和文件路径留在本机。
@@ -74,6 +78,7 @@ MCP 的 `capture_eda_snapshot`、`read_eda_project` 和 `analyze_topology` 对�
 - 相同 `(session_id, submission_id)` 使用原事务的规范化请求内容检测重试，先查已提交重放再做当前版本检查。内容相同返回原事件。内容不同回 409。提交过程中断先查 pending 或重放原 ID。新操作、修正和重新基于新计划确认均用新 ID。其它 request_id 的作用域为路由、会话及授权主体。相同内容才允许重放。
 - 一次会话最多一个 active wait。显式领取成功时结束同会话的 active wait。领取检查持久队列、owner_instance 与服务租约。领取 ACK 只表示 CLAIMED。只有成功 `begin` 才进入 PROCESSING/ANALYZING，并保存真实 begin_ack_at。renew 检查当前 owner、lease_revision 和总上限。未提交的 claim 释放/过期后可重领，旧 claim 不能 commit。
 - `commit` 事务校验当前 claim、owner、版本、证据、阶段和安全门控。一次合法 event 最多一次最终 commit。相同 analysis_id 与相同规范化内容返回原回执。变化或第二个分析 ID 返回冲突。候选、建议、事件 DONE、计划与 SSE 通知同一事务保存。允许经核实回到设计或加测阶段。完成由服务校验所需用户确认并保存报告与 RESOLVED、UNRESOLVED 或 USER_STOPPED。
+- 完整报告产物固定在生成时的会话修订。新版 JSON 包含该修订前冻结的历史、设计快照来源、生成时解析的规则与引用，以及未解析的来源 ID。已保存报告沿用原始字节和 artifact ID。脱敏摘要包含 schema_version、profile、reported_revision、data_mode、phase、finish_reason、plans 及 events、results 和 candidates 的枚举计数。
 - 有效预算用 T00 的 20 秒保守初值及已知 host_timeout 留余量。wait 只是等待队列，页面读取服务的 deadline 和 server_now。正常到期保留证据。CLAIMED 显示待确认。只有 begin ACK 表示已开始。页面失联显示 UNKNOWN，重新 GET。未自动接收时回 Codex 使用同一 session_id/event_id 按 pending、claim、begin 恢复。所有保存回执使用 `manual_resume_required=yes|no|unknown` 并给出适用提示。UI 只负责复制命令。
 - `reviews.kind=safety` 绑定最新安全锁事件，返回 ID 用于 `pause.action=resume` 的 `safety_review_id`。`reviews.kind=finish` 绑定当前分析的 event、claim 和 finish_reason，commit 查验一致的授权。续租保留该复核，重新领取后需要再次确认。两个动作都由浏览器显式确认并填写 reason。
 

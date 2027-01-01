@@ -26,8 +26,12 @@ class Settings:
     lease_limit_sec: float = 300
     eda_executable: Path | None = None
     eda_sources: Path | None = None
+    serial_enabled: bool = False
+    firmware_enabled: bool = False
 
     def __post_init__(self) -> None:
+        if self.serial_enabled or self.firmware_enabled:
+            raise ValueError("Serial and firmware adapters are not implemented")
         if len(self.agent_token) < 32 or not self.agent_token.isascii() or not 1 <= self.port <= 65535:
             raise ValueError("Invalid loopback port or credential")
         if not (0 < self.claim_sec <= self.lease_limit_sec and 0 < self.analysis_sec <= self.lease_limit_sec

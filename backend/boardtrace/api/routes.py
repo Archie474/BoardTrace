@@ -1,6 +1,6 @@
 import json
 import logging
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, File, Form, Query, Request, Response, UploadFile
 from fastapi.responses import StreamingResponse
@@ -13,11 +13,13 @@ from ..graph.analysis import analyze
 from ..knowledge.calculators import calculate
 from ..knowledge.catalog import load_catalog
 from ..knowledge.search import search
+from ..reports.share import share_report, stored_report
 from ..schemas.api import (
     AttachmentRequest, CaptureRequest, ClaimAction, ClaimRequest, CreateSession, GraphQuery, Health, ImportProject,
     KnowledgeQuery, PauseRequest, PublishPlan, ReleaseClaim, ReportRequest, WaitRequest,
 )
-from ..schemas.common import Code, Identifier
+from ..schemas.capabilities import Capabilities
+from ..schemas.common import MAX_SAFE_INT, Code, Identifier
 from ..schemas.knowledge import CalculationRequest, CalculationResult, KnowledgeContextQuery, KnowledgeContextResult
 from ..schemas.local import BrowserContext, BrowserExchange, UserReviewRequest
 from ..schemas.workflow import AnalysisResult, Draft, FeedbackEvent
@@ -261,6 +263,34 @@ def router_for(workflow: Workflow, delivery: Delivery, access: Access, changes: 
     def report(sid: Identifier, body: ReportRequest, request: Request):
         access.agent(request)
         return delivery.report(sid, body)
+
+    @router.get("/sessions/{sid}/reports/latest")
+    def latest_report(sid: Identifier, request: Request, session_revision: Annotated[int | None, Query(ge=0, le=MAX_SAFE_INT)] = None):
+        access.browser_or_agent(request, sid)
+        with workflow.transaction() as repo:
+            return stored_report(repo, sid, revision=session_revision)
+
+    @router.get("/sessions/{sid}/reports/{report_id}/share")
+    def report_share(sid: Identifier, report_id: Identifier, request: Request, format: Literal["markdown", "json"] = "markdown"):
+        access.browser_or_agent(request, sid)
+        with workflow.transaction() as repo:
+            data = share_report(repo, sid, report_id, format)
+        media, extension = ("application/json", "json") if format == "json" else ("text/markdown", "md")
+        return Response(content=data, media_type=media,
+                        headers={"Content-Disposition": f'attachment; filename="boardtrace-share.{extension}"'})
+
+    @router.get("/capabilities")
+    def capabilities(request: Request):
+        access.agent(request)
+        return Capabilities(**VERSION, serial_capture=workflow.settings.serial_enabled, firmware_project=workflow.settings.firmware_enabled)
+
+    @router.get("/sessions/{sid}/serial-capture")
+    @router.get("/sessions/{sid}/firmware-project")
+    def future_capability(sid: Identifier, request: Request):
+        access.browser_or_agent(request, sid)
+        with workflow.transaction() as repo:
+            repo.session(sid)
+        raise Problem(501, "NOT_SUPPORTED", "The reserved serial and firmware adapters are disabled.")
 
     @router.post("/sessions/{sid}/pause")
     def pause(sid: Identifier, body: PauseRequest, request: Request):

@@ -135,6 +135,22 @@ export class WorkspaceApi {
     return request(this.path + "/artifacts/" + id, "Artifact", { signal });
   }
 
+  latestReport(signal?: AbortSignal) {
+    return request(this.path + "/reports/latest", "ReportResult", { signal });
+  }
+
+  async shareReport(id: string, format: "markdown" | "json") {
+    if (!uuid.test(id)) throw new Error("报告标识无效。");
+    const response = await fetch(`/api/v1${this.path}/reports/${id}/share?format=${format}`, {
+      headers: { [versionHeader]: version }, credentials: "same-origin", redirect: "error", cache: "no-store",
+    });
+    const mime = format === "json" ? "application/json" : "text/markdown";
+    if (!response.ok || response.headers.get("content-type")?.split(";")[0] !== mime) {
+      throw new Error("脱敏摘要不可用，请核对报告授权。");
+    }
+    return response.blob();
+  }
+
   async bytes(id: string, mime: string, size: number, signal?: AbortSignal) {
     const response = await fetch(artifactLink(this.sid, id), {
       headers: { [versionHeader]: version }, credentials: "same-origin", redirect: "error", signal,

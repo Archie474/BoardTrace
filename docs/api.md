@@ -9,7 +9,7 @@ T02 服务运行在 `http://127.0.0.1:8765`，端口可配置。JSON 请求和�
 3. 浏览器写请求发送正确的 Origin 和 `X-BoardTrace-CSRF`，后者取自 BrowserContext。刷新后通过 `GET /api/v1/sessions/{sid}/browser-context` 恢复 CSRF。SSE 同样使用 Cookie。
 4. 安全停止复核和结束确认必须由获授权的浏览器提交。复核须包含当前会话修订、`confirmed: true` 与理由。结束确认还要携带 `finish_reason`，并在当前 analysis claim 有效期间提交。
 
-Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览器已访问的会话。访问其他会话需要它自己的票据或已有 Cookie。报告的服务生成接口由 Agent 调用，用户在报告页粘贴该接口返回的 ReportResult 后，可下载同一会话授权的 Markdown 和 JSON。开发及手工联调见 [T03 交接](handoffs/T03.md)。
+Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览器已访问的会话。访问其他会话需要它自己的票据或已有 Cookie。报告页自动查找最新已保存修订，支持预览 Markdown、下载完整文件和导出脱敏摘要。历史报告可凭同会话的 ReportResult 回执打开。开发及手工联调见 [T03 交接](handoffs/T03.md)。
 
 通过原生 Codex 调用时，用 `issue_workspace_ticket(sid)` 换取同样的一次性票据，交给申请访问该会话的本机用户。MCP 接入、工具检查与实机联调见 [T04 交接](handoffs/T04.md)。
 
@@ -76,6 +76,10 @@ Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览
 MCP 等待在服务预算外预留 4 秒 HTTP 传输余量，宿主预算过短时使用更短的 HTTP 截止时间。服务的 `timeout` 和 `manual_required` 都是正常的结构化结果。若工具返回 `MCP_TIMEOUT` 或连接错误，先读取会话等待状态及精确的 pending 事件，再决定是否重新发起等待。网页保存的恢复指令进入新的 Codex turn 后才能执行。
 
 首次 claim 默认 30 秒，begin 后默认 120 秒，续租距离首次 claim 最长 300 秒。领取只表示服务暂时锁定处理权。从 begin ACK 开始才展示 ANALYZING。历史报告按 session_revision 生成，结束提交会自动保存该修订的 Markdown 和 JSON。重复生成同一修订会返回相同的 artifact ID。
+
+`GET /api/v1/sessions/{sid}/reports/latest` 或 `get_latest_report` 读取已经保存的回执。通过 REST 添加 `?session_revision=27` 可查询该修订的回执。完整文件通过同会话 artifacts 路由读取。`GET /api/v1/sessions/{sid}/reports/{report_id}/share?format=json` 导出该修订的脱敏摘要。可改用 `format=markdown`。摘要的授权与完整报告一致，导出的字段限于版本、模式、阶段、结束原因和计数。完整文件保留原始读数、用户备注和工程来源。
+
+`GET /api/v1/capabilities` 和 `get_service_capabilities` 返回串口采集及固件项目的禁用状态。会话级预留路由返回 `501 NOT_SUPPORTED`。
 
 ### 容器与分发
 

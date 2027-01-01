@@ -12,6 +12,7 @@ BoardTrace 面向已装配低压 PCB 的本地辅助诊断。Windows 上的原�
 - [T05 PCB 诊断 Skill 与验收](docs/handoffs/T05.md)
 - [T06 嘉立创 EDA、拓扑与测点定位](docs/handoffs/T06.md)
 - [T07 专家知识库与确定性计算](docs/handoffs/T07.md)
+- [T08 集成演示、报告与验收](docs/handoffs/T08.md)
 
 ## 开发环境
 
@@ -76,13 +77,20 @@ npm.cmd --prefix frontend run demo
 
 采集授权的 EasyEDA Pro 工程时，按 [EDA 兼容性与配置](docs/eda-compatibility.md) 设置本地来源清单，并使用项目 `.runtime` 内的数据库保存捕获数据。
 
+## 运行集成演示
+
+```powershell
+.\.venv\Scripts\python.exe examples/t08_demo.py mock
+.\.venv\Scripts\python.exe examples/t08_demo.py real --netlist '.runtime/approved/netlist.json' --bom '.runtime/approved/bom.csv'
+```
+
+演示启动隔离的本机服务和 MCP，并把数据及报告保存到本次运行的 `.runtime/t08-*` 目录。模拟流程经过问诊、拓扑和知识检索、咨询、阶段反馈、修复建议、复测与未解决结束。真实资料流程只读网表和可选 BOM，生成设计核对阶段的报告。运行步骤见 [T08 交接](docs/handoffs/T08.md)，样例可查看 [合成 Markdown 报告](examples/t08/report.md) 和 [合成 JSON 报告](examples/t08/report.json)。
+
 ## 验证
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/export_contracts.py --check
-.\.venv\Scripts\python.exe -m unittest discover -s tests/contract -v
-.\.venv\Scripts\python.exe -m unittest discover -s tests/unit -v
-.\.venv\Scripts\python.exe -m unittest discover -s tests/integration -v
+.\.venv\Scripts\python.exe -m pytest -q tests
 npm.cmd --prefix frontend run contracts:check
 npm.cmd --prefix frontend run typecheck
 npm.cmd --prefix frontend run test:contracts

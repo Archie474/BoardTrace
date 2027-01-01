@@ -1,0 +1,5 @@
+{
+  "$id": "https://boardtrace.invalid/contracts/1.0/Capabilities.json",
+  "$ref": "bundle.json#/$defs/Capabilities",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
