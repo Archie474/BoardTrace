@@ -23,6 +23,10 @@
 | GET `/sessions` | A / list_sessions | cursor、limit → SessionPage | 200。授权范围内分页，只读。 |
 | GET `{s}` | A、U / get_session | sid → SessionView | 200 或 404，只读。 |
 | GET `{s}/history` | A、U / get_history | cursor、limit → HistoryPage | 200 或 404，只读。包含历史计划、证据、反馈和分析，保留原版本。 |
+| POST `{s}/browser-access` | A | 空正文 → BrowserTicket 201 | 一次性短期票据。仅交给需要访问该会话的本机用户。 |
+| POST `/browser/exchange` | 同源浏览器 | BrowserExchange → BrowserContext 200 | 消费票据并设置该会话路径下的 HttpOnly Cookie。过期或使用过的票据回 401。 |
+| GET `{s}/browser-context` | U | sid → BrowserContext 200 | 页面刷新后凭 Cookie 取得 CSRF token。 |
+| POST `{s}/reviews` | U | UserReviewRequest → UserReview 201 | 409 STALE_SESSION/INVALID_TRANSITION。记录显式用户复核，凭 Cookie、Origin 和 CSRF 授权。 |
 | POST `{s}/project/import` | A / import_project | ImportProject → ImportedProject 200 | 409 STALE_SESSION。412 SAFETY_BLOCKED。501 NOT_SUPPORTED。request_id 幂等。输入为授权 UUID 或上传 artifact_id，要求用户确认板卡版次。 |
 | POST `{s}/eda/capture` | A / capture_eda_snapshot | CaptureRequest → CircuitSnapshot 200 | 409 STALE_SESSION。503 EDA_NOT_AVAILABLE。422 EDA_PARTIAL_DATA。501 NOT_SUPPORTED。request_id 同请求复用已保存快照。可消费的缺失数据按 partial 返回 200。 |
 | GET `{s}/circuit` | A / read_eda_project | 可选 snapshot_id，缺省当前 → CircuitSnapshot | 200 或 404。无适配器 501。只读。列表限额超出时显式回 413，不截断成貌似完整的网表。 |
@@ -64,9 +68,10 @@
 - 六种事件是 intake_submission、interim_consultation、stage_submission、repair_feedback、verification_feedback、safety_stop。咨询允许部分结果，必须含问题，commit 保持原 phase，可原子发布同阶段新版计划。其他完整提交要求每项必做任务有结果。unknown、unavailable、skipped、blocked 必填原因。已提交证据只能通过新事件修正。
 - 安全停止可在无当前计划、旧页面或分析活动时优先记录。按当前会话身份验证、保存说明与不可变证据。立即进入 SAFETY_STOPPED，锁定危险任务和旧 claim。退出必须引用有效的用户安全复核 ID，由服务校验后回 PLANNING。Agent 不能用普通 begin、commit 或 resume 绕过安全锁。
 - 相同 `(session_id, submission_id)` 使用原事务的规范化请求内容检测重试，先查已提交重放再做当前版本检查。内容相同返回原事件。内容不同回 409。提交过程中断先查 pending 或重放原 ID。新操作、修正和重新基于新计划确认均用新 ID。其它 request_id 的作用域为路由、会话及授权主体。相同内容才允许重放。
-- 一次会话最多一个 active wait。领取检查持久队列、owner_instance 与服务租约。领取 ACK 只表示 CLAIMED。只有成功 `begin` 才进入 PROCESSING/ANALYZING，并保存真实 begin_ack_at。renew 检查当前 owner、lease_revision 和总上限。未提交的 claim 释放/过期后可重领，旧 claim 不能 commit。
+- 一次会话最多一个 active wait。显式领取成功时结束同会话的 active wait。领取检查持久队列、owner_instance 与服务租约。领取 ACK 只表示 CLAIMED。只有成功 `begin` 才进入 PROCESSING/ANALYZING，并保存真实 begin_ack_at。renew 检查当前 owner、lease_revision 和总上限。未提交的 claim 释放/过期后可重领，旧 claim 不能 commit。
 - `commit` 事务校验当前 claim、owner、版本、证据、阶段和安全门控。一次合法 event 最多一次最终 commit。相同 analysis_id 与相同规范化内容返回原回执。变化或第二个分析 ID 返回冲突。候选、建议、事件 DONE、计划与 SSE 通知同一事务保存。允许经核实回到设计或加测阶段。完成由服务校验所需用户确认并保存报告与 RESOLVED、UNRESOLVED 或 USER_STOPPED。
 - 有效预算用 T00 的 20 秒保守初值及已知 host_timeout 留余量。wait 只是等待队列，页面读取服务的 deadline 和 server_now。正常到期保留证据。CLAIMED 显示待确认。只有 begin ACK 表示已开始。页面失联显示 UNKNOWN，重新 GET。未自动接收时回 Codex 使用同一 session_id/event_id 按 pending、claim、begin 恢复。所有保存回执使用 `manual_resume_required=yes|no|unknown` 并给出适用提示。UI 只负责复制命令。
+- `reviews.kind=safety` 绑定最新安全锁事件，返回 ID 用于 `pause.action=resume` 的 `safety_review_id`。`reviews.kind=finish` 绑定当前分析的 event、claim 和 finish_reason，commit 查验一致的授权。续租保留该复核，重新领取后需要再次确认。两个动作都由浏览器显式确认并填写 reason。
 
 ## SSE 通知与重新同步
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pydantic.json_schema import models_json_schema
 
-from boardtrace.schemas import api, eda, planning, workflow
+from boardtrace.schemas import api, eda, local, planning, workflow
 from boardtrace.schemas.common import SCHEMA_VERSION
 
 ROOT = Path(__file__).resolve().parents[1] / "contracts"
@@ -20,6 +20,7 @@ PUBLIC_MODELS = (
     api.PublishedPlan, api.PublishPlan, api.ReleaseClaim, api.ReportRequest, api.ReportResult,
     api.SessionPage, api.SnapshotChanged, api.WaitRequest, api.WaitResult,
     eda.Artifact, eda.CircuitSnapshot, eda.GraphView, eda.Rule, eda.SourceCitation,
+    local.BrowserContext, local.BrowserExchange, local.BrowserTicket, local.UserReview, local.UserReviewRequest,
     planning.Candidate, planning.Field, planning.StagePlan, planning.Task,
     workflow.Claim, workflow.Draft, workflow.EvidenceSnapshot, workflow.FeedbackEvent,
     workflow.Receipt, workflow.SessionView, workflow.StoredEvent, workflow.WaitState,

@@ -1,6 +1,15 @@
 # BoardTrace HTTP 与 MCP 接口
 
-T01 冻结 `/api/v1` 的输入、输出和状态语义。[路由表](../contracts/protocol.md#rest-路由)列出方法、角色、HTTP 错误、幂等约束与 MCP 工具名。真实 REST 服务与认证由 T02 实现。
+T02 服务运行在 `http://127.0.0.1:8765`，端口可配置。JSON 请求和响应使用契约 1.0，发送 `X-BoardTrace-Schema-Version: 1.0`。EventSource 通过 `?schema_version=1.0` 声明版本。所有业务路由见 [REST 路由表](../contracts/protocol.md#rest-路由)，启动和探活见 [README](../README.md#启动本地服务)。
+
+## 本地授权
+
+1. Agent 从本地凭据文件取 token，用 `Authorization: Bearer <token>` 创建会话并调用 `POST /api/v1/sessions/{sid}/browser-access`，取得有效期 120 秒的一次性票据。
+2. 在服务同源页面中，将票据作为 JSON 的 `ticket` 提交给 `POST /api/v1/browser/exchange`。服务校验 Origin、消费票据，设置有效期 8 小时的 HttpOnly、SameSite=Strict 会话 Cookie。票据与 Agent token 都应保留在本地，避免放入 URL 查询参数。
+3. 浏览器写请求发送正确的 Origin 和 `X-BoardTrace-CSRF`，后者取自 BrowserContext。刷新后通过 `GET /api/v1/sessions/{sid}/browser-context` 恢复 CSRF。SSE 同样使用 Cookie。
+4. 安全停止复核和结束确认必须由获授权的浏览器提交。复核须包含当前会话修订、`confirmed: true` 与理由。结束确认还要携带 `finish_reason`，并在当前 analysis claim 有效期间提交。
+
+服务接受精确的配置 Host 和同源 Origin。即使在本机也应使用 `127.0.0.1` 访问。常规 JSON 请求上限为 512 KiB，附件上限为 4 MiB。上传使用 multipart 字段 `file` 与 `meta`，后者为 AttachmentRequest 的 JSON。接收 PNG、JPEG、WebP、JSON、UTF-8 纯文本和 CSV。以 artifact UUID 查询内容。报告 Markdown 和 JSON 下载使用同一接口。
 
 ## 消费数据
 
@@ -17,6 +26,22 @@ T01 冻结 `/api/v1` 的输入、输出和状态语义。[路由表](../contract
 2. 咨询发送 `FeedbackEvent`，问题必填，可以只附一条零值结果。服务器保存证据后回 Receipt，未开始分析时可用回执指令恢复。见 [反馈样例](../contracts/fixtures/valid/feedback-workflow.json) 中的 `events.consultation` 和 `receipt`。
 3. Agent 收到 ClaimGrant 后调用 begin，等待结果本身不代表分析开始。commit 前校验同一 event、owner、claim、plan 和 project。旧计划页面遇到 409 保留用户输入，经刷新和确认后重新提交。
 4. SSE 的 `snapshot_changed` 只带版本、会话 ID 和 revision。UI 收到新 revision、重连或收到 `resync_required` 后拉取快照。GET 返回权威状态。
+
+### 运行模拟闭环
+
+从仓库根目录运行下列命令。测试使用临时数据库和 T01 合成夹具，覆盖 HTTP 授权、计划、草稿、事件、领取、开始与提交，以及真实 loopback 下的 SSE、断线与服务重启。
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests/integration -v
+```
+
+对接时以 [HTTP 工作流测试](../tests/integration/test_local_service.py) 中的 `Scenario` 查看实际请求顺序和绑定字段。可向 mock 会话上传 [设计夹具](../contracts/fixtures/valid/design-knowledge.json) 的 `circuit` 对象。用返回的 artifact ID 调用 `project/import` 并确认模拟板卡版次。成功后重新 GET 会话，再为新 project revision 发布计划。真实 EDA 导入和采集、拓扑分析及知识检索返回 `501 NOT_SUPPORTED`。
+
+### 恢复与导出
+
+未知宿主预算时最多等待 20 秒。已确认的宿主预算扣除 10 秒余量，并受 45 秒服务上限约束。无有效预算时返回 `manual_required`。客户端断开或服务重启后，用原 session_id 与 event_id 查询 pending，再领取可用的原事件。旧 claim 在重启后失效。
+
+首次 claim 默认 30 秒，begin 后默认 120 秒，续租距离首次 claim 最长 300 秒。领取只表示服务暂时锁定处理权。从 begin ACK 开始才展示 ANALYZING。历史报告按 session_revision 生成，结束提交会自动保存该修订的 Markdown 和 JSON。重复生成同一修订会返回相同的 artifact ID。
 
 ### 容器与分发
 
