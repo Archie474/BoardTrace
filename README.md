@@ -10,6 +10,7 @@ BoardTrace 面向已装配低压 PCB 的本地辅助诊断。Windows 上的原�
 - [T03 启动、演示与交接](docs/handoffs/T03.md)
 - [T04 MCP 接入与交接](docs/handoffs/T04.md)
 - [T05 PCB 诊断 Skill 与验收](docs/handoffs/T05.md)
+- [T06 嘉立创 EDA、拓扑与测点定位](docs/handoffs/T06.md)
 
 ## 开发环境
 
@@ -71,6 +72,8 @@ npm.cmd --prefix frontend run demo
 使用自定义数据库时给两条命令加上 `--token-file` 和服务生成的凭据文件绝对路径。可给 `check` 加 `--check-override`，在写入项目配置前检查临时 CLI 配置。首次接入步骤见 [T04 交接](docs/handoffs/T04.md#接入原生-codex)。
 
 完成接入后，按 [T05 项目级启用说明](docs/handoffs/T05.md#在原生-cli-中启用) 将仓库 Skill 放入 Codex 的项目发现目录。在新会话选用 `$pcb-diagnosis`，可发起模拟诊断、提交阶段咨询或凭网页回执恢复同一事件。
+
+采集授权的 EasyEDA Pro 工程时，按 [EDA 兼容性与配置](docs/eda-compatibility.md) 设置本地来源清单，并使用项目 `.runtime` 内的数据库保存捕获数据。
 
 ## 验证
 

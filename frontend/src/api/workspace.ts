@@ -105,6 +105,12 @@ export class WorkspaceApi {
     return request(this.path + "/history?limit=50" + query, "HistoryPage", { signal });
   }
 
+  locations(snapshotId: string, selectors: Record<string, string>, signal?: AbortSignal) {
+    if (!uuid.test(snapshotId)) throw new Error("缺少有效的工程快照。");
+    const query = new URLSearchParams({ snapshot_id: snapshotId, ...selectors });
+    return request(this.path + "/eda/locations?" + query, "LocationResult", { signal });
+  }
+
   save(payload: Draft) {
     return request(this.path + "/drafts", "Draft", { method: "PATCH", csrf: this.#csrf, payload });
   }

@@ -6,7 +6,7 @@
 - `publish_stage` 接受 `sid`、`request_id`、`expected_session_revision` 和 `plan`。初次发布在当前 phase，`plan_version` 从 1 开始，之后递增。`stage_id` 在同一阶段修订中保持稳定，测点、工况或预期变更时更换受影响的 `task_id`。当前会话绑定 `session_id`、`project_revision`、`data_mode`。无工程时 `project_revision` 为 `null`。
 - 计划由数据字段描述。使用 `questionnaire` 补齐必要信息，可用带“未知”选项的 `single_select` 或允许说明的文本字段。需要确认仪器时，用 `field_id: instruments` 的 `multi_select` 和契约仪器名，使服务从完整问诊结果登记实际可用设备。需要用户确认的安全项保持独立，未知安全状态不视为确认。为无资料或无仪器的检查设置 `status: BLOCKED` 与 `block_reason`，空的 `visual_refs` 表示无可信图像引用。`tasks.depends_on` 只引用本计划任务且无环，`candidate_ids` 指向本计划候选。用 `submit_policy.allow_interim` 支持中途提问，`require_resolved_required_tasks` 取 `true`。
 - 采用 MCP 公布的输入 schema。首份问卷可参考 [最小计划示例](examples.md#新问诊)。开发仓库的公共模型见 `contracts/schemas/`，合成形态见 `contracts/fixtures/valid/`。工具返回的 `workspace_url` 是本机路径，按已验证的服务 origin 打开。`issue_workspace_ticket` 仅在本机用户需要该会话网页授权时调用，将一次性票据私下交给用户在工作台输入。Agent 服务凭据留在本机进程。
-- `get_current_plan` 返回应用 SafetyGuard 的计划。真实硬件任务在当前 T02/T04 服务上由守卫阻塞到适配能力验证。工具结果中的阻塞状态优先于草拟计划。
+- `get_current_plan` 返回应用 SafetyGuard 的计划。当前服务在真实会话中阻塞实物测量、激励、修复和验证任务。只读 EDA 定位可用于设计审阅。工具结果中的阻塞状态优先于草拟计划。
 
 ## 活动等待与接收
 

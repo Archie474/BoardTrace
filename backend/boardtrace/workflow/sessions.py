@@ -7,6 +7,7 @@ from time import time
 
 from pydantic import ValidationError
 
+from ..adapters.easyeda.source import Design, EasyEda
 from ..config import Settings
 from ..domain.constraints import (
     VERSION, Problem, apply_plan_guards, canonical, digest, ensure_unlocked, new_id, not_found, safety,
@@ -15,7 +16,7 @@ from ..domain.constraints import (
 from ..persistence.database import Database
 from ..persistence.repository import ACTIVE_CLAIM, ACTIVE_EVENT, Repository, records, recovery
 from ..schemas.api import (
-    AttachmentRequest, CreatedSession, CreateSession, HistoryPage, ImportedProject, ImportProject,
+    AttachmentRequest, CaptureRequest, CreatedSession, CreateSession, HistoryPage, ImportedProject, ImportProject,
     PendingFeedback, PublishPlan, PublishedPlan, SessionPage, PauseRequest, WaitResult,
 )
 from ..schemas.common import EventType
@@ -23,6 +24,7 @@ from ..schemas.eda import Artifact, CircuitSnapshot
 from ..schemas.local import UserReview, UserReviewRequest
 from ..schemas.planning import StagePlan
 from ..schemas.workflow import Draft, EvidenceSnapshot, FeedbackEvent, Receipt, SessionView, validate_feedback_against_plan
+from .projects import prepare, raw_from, save_snapshot
 
 
 def workspace(sid: str) -> str:
@@ -52,6 +54,7 @@ class Workflow:
         self.database = database
         self.settings = settings
         self.clock = clock
+        self.eda = EasyEda(settings.eda_executable, settings.eda_sources)
 
     @contextmanager
     def transaction(self, *, write: bool = False) -> Iterator[Repository]:
@@ -333,6 +336,111 @@ class Workflow:
                                    manual_resume_required=session.manual_resume_required, resume_hint=session.resume_hint)
 
     def import_project(self, sid: str, body: ImportProject) -> ImportedProject:
+        if body.source == "authorized_copy" or self.session(sid).data_mode == "real":
+            return self._import_real(sid, body)
+        return self._import_mock(sid, body)
+
+    @staticmethod
+    def _bind_snapshot(repo: Repository, row, snapshot: CircuitSnapshot) -> SessionView:
+        sid = row["session_id"]
+        if row["project_revision"] == snapshot.project_revision:
+            return repo.view(row)
+        Workflow.invalidate_claim(repo, sid, requeue=False)
+        active = repo.wait(sid)
+        if active and active["status"] == "active":
+            stop_wait(repo, active, "cancelled")
+        repo.db.execute("DELETE FROM candidates WHERE session_id=?", (sid,))
+        repo.db.execute(
+            """UPDATE sessions SET snapshot_id=?,project_revision=?,current_plan=NULL,advice=NULL,
+               run_state='PLANNING' WHERE session_id=?""", (snapshot.snapshot_id, snapshot.project_revision, sid),
+        )
+        return repo.changed(sid)
+
+    @staticmethod
+    def _remember_binding(repo: Repository, sid: str, authorization: str | None, design: Design) -> None:
+        if authorization:
+            repo.db.execute("""INSERT INTO eda_bindings VALUES (?,?,?,?) ON CONFLICT(session_id) DO UPDATE SET
+                            authorization_id=excluded.authorization_id,live_board=excluded.live_board,
+                            live_project=excluded.live_project""", (sid, authorization, design.board, design.project))
+        else:
+            repo.db.execute("DELETE FROM eda_bindings WHERE session_id=?", (sid,))
+
+    def _import_real(self, sid: str, body: ImportProject) -> ImportedProject:
+        request = canonical(body)
+        scope = f"import:{sid}"
+        design = None
+        with self.transaction() as repo:
+            row = repo.session(sid)
+            replay = repo.replay(scope, "agent", body.request_id, request, ImportedProject)
+            if replay is not None:
+                return replay
+            ensure_unlocked(row["run_state"])
+            expect_revision(row, body.expected_session_revision)
+            if row["data_mode"] != "real":
+                raise Problem(501, "NOT_SUPPORTED", "The authorized EDA source requires a real session.")
+            if body.source == "uploaded_export":
+                artifact = repo.artifact(sid, body.artifact_id, content=True)
+                meta = Artifact.model_validate_json(artifact["payload"])
+                if meta.mime != "application/json" or meta.source != "user_upload" or meta.data_mode != "real":
+                    raise Problem(422, "INVALID_REQUEST", "Upload a real JLCEDA JSON netlist export to this session.")
+                design = Design("user_export", "Approved netlist export", netlist=artifact["content"])
+        if design is None:
+            design = self.eda.read(body.authorization_id, ["schematic", "netlist", "bom"])
+        prepared = prepare(sid, body.confirmed_board_revision, design, self.clock())
+        with self.transaction(write=True) as repo:
+            row = repo.session(sid)
+            replay = repo.replay(scope, "agent", body.request_id, request, ImportedProject)
+            if replay is not None:
+                return replay
+            ensure_unlocked(row["run_state"])
+            expect_revision(row, body.expected_session_revision)
+            snapshot = save_snapshot(repo, prepared)
+            view = self._bind_snapshot(repo, row, snapshot)
+            self._remember_binding(repo, sid, body.authorization_id, design)
+            result = ImportedProject(**VERSION, project=view.project, session_revision=view.session_revision)
+            repo.remember(scope, "agent", body.request_id, request, result)
+            return result
+
+    def capture_eda(self, sid: str, body: CaptureRequest) -> CircuitSnapshot:
+        request = canonical(body)
+        scope = f"capture:{sid}"
+        with self.transaction() as repo:
+            row = repo.session(sid)
+            replay = repo.replay(scope, "agent", body.request_id, request, CircuitSnapshot)
+            if replay is not None:
+                return replay
+            ensure_unlocked(row["run_state"])
+            expect_revision(row, body.expected_session_revision)
+            if row["data_mode"] != "real" or self.settings.eda_sources is None:
+                raise Problem(501, "NOT_SUPPORTED", "The local EDA capture adapter requires an authorized real session.")
+            binding = repo.db.execute("SELECT * FROM eda_bindings WHERE session_id=?", (sid,)).fetchone()
+            if binding is None or binding["authorization_id"] != body.authorization_id or not row["snapshot_id"]:
+                raise not_found()
+            current = repo.circuit(sid, row["snapshot_id"])
+            prior = Design(current.source, current.metadata.project_name, netlist=raw_from(repo, current, "netlist"),
+                           bom=raw_from(repo, current, "bom"), board=binding["live_board"], project=binding["live_project"],
+                           schematic=raw_from(repo, current, "schematic-artwork"))
+        design = self.eda.read(body.authorization_id, body.capabilities, prior=prior)
+        if (design.source, design.project, design.board) != (prior.source, prior.project, prior.board):
+            raise Problem(422, "EDA_PARTIAL_DATA", "The bound EDA source or board changed. Confirm the board revision and import again.")
+        prepared = prepare(sid, current.metadata.board_revision, design, self.clock())
+        with self.transaction(write=True) as repo:
+            row = repo.session(sid)
+            replay = repo.replay(scope, "agent", body.request_id, request, CircuitSnapshot)
+            if replay is not None:
+                return replay
+            ensure_unlocked(row["run_state"])
+            expect_revision(row, body.expected_session_revision)
+            binding_now = repo.db.execute("SELECT * FROM eda_bindings WHERE session_id=?", (sid,)).fetchone()
+            if binding_now is None or dict(binding_now) != dict(binding):
+                raise not_found()
+            snapshot = save_snapshot(repo, prepared)
+            self._bind_snapshot(repo, row, snapshot)
+            self._remember_binding(repo, sid, body.authorization_id, design)
+            repo.remember(scope, "agent", body.request_id, request, snapshot)
+            return snapshot
+
+    def _import_mock(self, sid: str, body: ImportProject) -> ImportedProject:
         scope, request = f"import:{sid}", canonical(body)
         with self.transaction(write=True) as repo:
             row = repo.session(sid)
@@ -366,19 +474,8 @@ class Workflow:
                 snapshot = CircuitSnapshot.model_validate(data)
                 repo.db.execute("INSERT INTO project_snapshots VALUES (?,?,?,?)",
                                 (snapshot_id, sid, revision, canonical(snapshot)))
-            if row["project_revision"] == revision:
-                view = repo.view(row)
-            else:
-                self.invalidate_claim(repo, sid, requeue=False)
-                active = repo.wait(sid)
-                if active and active["status"] == "active":
-                    stop_wait(repo, active, "cancelled")
-                repo.db.execute("DELETE FROM candidates WHERE session_id=?", (sid,))
-                repo.db.execute(
-                    """UPDATE sessions SET snapshot_id=?,project_revision=?,current_plan=NULL,advice=NULL,
-                       run_state='PLANNING' WHERE session_id=?""", (snapshot_id, revision, sid),
-                )
-                view = repo.changed(sid)
+            snapshot = repo.circuit(sid, snapshot_id) if known else snapshot
+            view = self._bind_snapshot(repo, row, snapshot)
             result = ImportedProject(**VERSION, project=view.project, session_revision=view.session_revision)
             repo.remember(scope, "agent", body.request_id, request, result)
             return result
@@ -387,8 +484,16 @@ class Workflow:
         with self.transaction() as repo:
             session = repo.session(sid)
             if snapshot_id is None and session["snapshot_id"] is None:
-                raise Problem(501, "NOT_SUPPORTED", "No imported mock circuit or EDA adapter")
+                raise Problem(501, "NOT_SUPPORTED", "No authorized circuit has been imported into this session.")
             return repo.circuit(sid, snapshot_id or session["snapshot_id"])
+
+    def current_circuit(self, sid: str, snapshot_id: str, revision: str) -> CircuitSnapshot:
+        with self.transaction() as repo:
+            row = repo.session(sid)
+            snapshot = repo.circuit(sid, snapshot_id)
+            if snapshot.project_revision != revision or row["project_revision"] != revision:
+                raise stale("STALE_PROJECT", row, "Graph query does not match the current project revision.")
+            return snapshot
 
     def attach(self, sid: str, subject: str, body: AttachmentRequest, media: str, content: bytes) -> tuple[Artifact, bool]:
         scope, file_digest = f"attachments:{sid}", digest(content)

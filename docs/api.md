@@ -39,7 +39,13 @@ Vue 首页提供会话 ID 和授权票据输入。浏览器只展示当前浏览
 .\.venv\Scripts\python.exe -m unittest discover -s tests/integration -v
 ```
 
-对接时以 [HTTP 工作流测试](../tests/integration/test_local_service.py) 中的 `Scenario` 查看实际请求顺序和绑定字段。可向 mock 会话上传 [设计夹具](../contracts/fixtures/valid/design-knowledge.json) 的 `circuit` 对象。用返回的 artifact ID 调用 `project/import` 并确认模拟板卡版次。成功后重新 GET 会话，再为新 project revision 发布计划。真实 EDA 导入和采集、拓扑分析及知识检索返回 `501 NOT_SUPPORTED`。
+对接时以 [HTTP 工作流测试](../tests/integration/test_local_service.py) 中的 `Scenario` 查看实际请求顺序和绑定字段。可向 mock 会话上传 [设计夹具](../contracts/fixtures/valid/design-knowledge.json) 的 `circuit` 对象。用返回的 artifact ID 调用 `project/import` 并确认模拟板卡版次。成功后重新 GET 会话，再为新 project revision 发布计划。
+
+### 授权的 EDA 工程
+
+在 real 会话中，`project/import` 以 `authorized_copy` 和本地 `authorization_id` 导入来源，或以 `uploaded_export` 和会话自己的真实 JLCEDA JSON 附件导入。两种方式均需 `confirmed_board_revision`。在线工程先在原理图页导入，随后在同板 PCB 标签页调用 `eda/capture`，传 `capabilities: ["pcb", "locations"]`、同一授权 ID 和最新会话 revision。
+
+`circuit` 可按快照 ID 读取已保存快照。拓扑查询携带 `snapshot_id` 和 `project_revision`，`neighborhood` 模式附加 `focus` 和有限深度，`modules` 模式接受模块 ID。工作台按当前快照查询位号、脚号或网络 ID，浏览器通过同会话附件权限加载结果图像。网表和图超过 MCP 单次返回预算时可分页。具体配置、降级及已验证版本见 [EDA 兼容性](eda-compatibility.md)。知识检索当前返回 `501 NOT_SUPPORTED`。
 
 ### 恢复与导出
 

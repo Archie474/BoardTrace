@@ -172,16 +172,16 @@ ROUTES = {
                          SessionPageArgs, (HistoryPage,), "sessions/{sid}/history"),
     "pause_session": Route("Pause or resume using the current revision. A safety lock requires a browser review ID.",
                            PauseArgs, (SessionView,), "sessions/{sid}/pause", "POST", PauseRequest, read_only=False),
-    "import_project": Route("Bind a user-confirmed board revision and an opaque authorized copy or uploaded artifact. T02 accepts mock uploads.",
+    "import_project": Route("Bind a confirmed board revision to an authorized EDA source, uploaded native netlist, or explicit mock snapshot.",
                             ImportArgs, (ImportedProject,), "sessions/{sid}/project/import", "POST", ImportProject, read_only=False),
-    "capture_eda_snapshot": Route("Capture read-only EDA data with prior user authorization. Adapter pending T06.",
+    "capture_eda_snapshot": Route("Capture the bound read-only EDA source. For PCB pads switch to its PCB tab and request pcb/locations separately.",
                                  CaptureArgs, (CircuitSnapshot, CollectionSummary), "sessions/{sid}/eda/capture", "POST", CaptureRequest,
                                  read_only=False),
     "read_eda_project": Route("Read an authorized stored circuit. Large results return counts and a snapshot ID. Request a section to page.",
                               CircuitArgs, (CircuitSnapshot, CollectionSummary, CollectionPage), "sessions/{sid}/circuit"),
     "get_test_point": Route("Read stored locations using snapshot_id and at least one selector. Unknown mapping stays unknown.",
                             LocationArgs, (LocationResult,), "sessions/{sid}/eda/locations"),
-    "analyze_topology": Route("Query the stored graph by authorized snapshot and revision. Adapter pending T06. Section results can be paged.",
+    "analyze_topology": Route("Query the graph by current snapshot and revision. Candidate modules are tentative. Section results can be paged.",
                               GraphArgs, (GraphView, CollectionSummary, CollectionPage), "sessions/{sid}/graph/analyze", "POST", GraphQuery),
     "lookup_knowledge": Route("Search applicable knowledge with citations. Adapter pending T07.",
                               KnowledgeQuery, (KnowledgeResult,), "knowledge/search", "POST", KnowledgeQuery),
@@ -325,7 +325,8 @@ def create_server(config: Connection, *, verified: bool = False) -> Server:
                     if isinstance(args, CircuitArgs):
                         method_args.pop("limit")
                     result = await client.request(route.method, path, route.results[0], payload=request,
-                                                  params=method_args if route.method == "GET" else None, retry=route.retry)
+                                                  params=method_args if route.method == "GET" else None, retry=route.retry,
+                                                  timeout=40 if name in {"import_project", "capture_eda_snapshot"} else 5)
                     if isinstance(result, (CircuitSnapshot, GraphView)):
                         result = paged(result, args)
                 return envelope(result)

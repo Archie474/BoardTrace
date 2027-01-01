@@ -13,6 +13,8 @@ dependencies = [
     "fastapi>=0.170,<1",
     "httpx>=0.28,<1",
     "mcp==1.30.0",
+    "networkx==3.6.1",
+    "pillow==12.2.0",
     "pydantic>=2.14,<3",
     "python-multipart>=0.0.37,<1",
     "uvicorn>=0.58,<1",
@@ -23,7 +25,10 @@ package-dir = {"" = "backend", boardtrace_mcp = "mcp_server"}
 packages = [
     "boardtrace",
     "boardtrace.api",
+    "boardtrace.adapters",
+    "boardtrace.adapters.easyeda",
     "boardtrace.domain",
+    "boardtrace.graph",
     "boardtrace.persistence",
     "boardtrace.reports",
     "boardtrace.schemas",
@@ -33,3 +38,4 @@ packages = [
 
 [tool.setuptools.package-data]
 "boardtrace.persistence" = ["migrations/*.sql"]
+"boardtrace.adapters.easyeda" = ["capture.js"]

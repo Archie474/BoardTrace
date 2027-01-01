@@ -24,6 +24,8 @@ class Settings:
     claim_sec: float = 30
     analysis_sec: float = 120
     lease_limit_sec: float = 300
+    eda_executable: Path | None = None
+    eda_sources: Path | None = None
 
     def __post_init__(self) -> None:
         if len(self.agent_token) < 32 or not self.agent_token.isascii() or not 1 <= self.port <= 65535:

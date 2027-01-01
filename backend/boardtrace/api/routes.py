@@ -7,10 +7,12 @@ from fastapi.responses import StreamingResponse
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
+from ..adapters.easyeda.locations import locate
 from ..domain.constraints import VERSION, Problem, not_found, utc
+from ..graph.analysis import analyze
 from ..schemas.api import (
     AttachmentRequest, CaptureRequest, ClaimAction, ClaimRequest, CreateSession, GraphQuery, Health, ImportProject,
-    KnowledgeQuery, LocationResult, PauseRequest, PublishPlan, ReleaseClaim, ReportRequest, WaitRequest,
+    KnowledgeQuery, PauseRequest, PublishPlan, ReleaseClaim, ReportRequest, WaitRequest,
 )
 from ..schemas.common import Code, Identifier
 from ..schemas.local import BrowserContext, BrowserExchange, UserReviewRequest
@@ -108,8 +110,7 @@ def router_for(workflow: Workflow, delivery: Delivery, access: Access, changes: 
     @router.post("/sessions/{sid}/eda/capture")
     def capture(sid: Identifier, body: CaptureRequest, request: Request):
         access.agent(request)
-        workflow.session(sid)
-        raise unsupported()
+        return workflow.capture_eda(sid, body)
 
     @router.get("/sessions/{sid}/circuit")
     def circuit(sid: Identifier, request: Request, snapshot_id: Identifier | None = None):
@@ -120,24 +121,12 @@ def router_for(workflow: Workflow, delivery: Delivery, access: Access, changes: 
     def locations(sid: Identifier, request: Request, snapshot_id: Identifier,
                   refdes: Code | None = None, pin_number: Code | None = None, net_id: Code | None = None):
         access.browser_or_agent(request, sid)
-        if not (refdes or pin_number or net_id):
-            raise Problem(422, "INVALID_REQUEST", "Provide at least one location selector")
-        snapshot = workflow.circuit(sid, snapshot_id)
-        pins = {(pin.refdes, pin.pin_number) for pin in snapshot.pins if
-                (not refdes or refdes == pin.refdes) and (not pin_number or pin_number == pin.pin_number)
-                and (not net_id or net_id == pin.net_id)}
-        return LocationResult(
-            **VERSION, snapshot_id=snapshot.snapshot_id, project_revision=snapshot.project_revision,
-            data_mode=snapshot.data_mode, locations=[location for location in snapshot.pcb_locations
-                                                    if (location.refdes, location.pin_number) in pins],
-            visuals=snapshot.visual_refs, warnings=snapshot.warnings,
-        )
+        return locate(workflow.circuit(sid, snapshot_id), refdes, pin_number, net_id)
 
     @router.post("/sessions/{sid}/graph/analyze")
     def graph(sid: Identifier, body: GraphQuery, request: Request):
         access.agent(request)
-        workflow.session(sid)
-        raise unsupported()
+        return analyze(workflow.current_circuit(sid, body.snapshot_id, body.project_revision), body)
 
     @router.post("/knowledge/search")
     def knowledge(body: KnowledgeQuery, request: Request):

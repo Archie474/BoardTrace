@@ -7,6 +7,7 @@ import { useWorkspace } from "../stores/workspace.ts";
 import { phaseText, recoveryText, resultText, waitDisplay } from "../stores/workspace-model.ts";
 import TaskForm from "../components/TaskForm.vue";
 import HistoryPanel from "../components/HistoryPanel.vue";
+import PointLookup from "../components/PointLookup.vue";
 
 const route = useRoute();
 const sid = String(route.params.sid);
@@ -16,7 +17,7 @@ const {
   following, loading, needsTicket, canShow, canSubmit, saving, saveFailed, submitting, stopping, issue, storageIssue, planChange,
   serverClock, persist, reconnect, resolveConflict, update, setNumber, save, submit, safetyStop, review, moreHistory,
 } = useWorkspace(valid ? sid : "00000000-0000-0000-0000-000000000000");
-const tab = ref<"work" | "history" | "reports">("work");
+const tab = ref<"work" | "history" | "reports" | "points">("work");
 const taskId = ref("");
 const ask = ref(false);
 const copyStatus = ref("");
@@ -159,6 +160,8 @@ async function confirmReview() {
       </div>
       <nav class="tab-row" aria-label="会话内容">
         <button type="button" :aria-current="tab === 'work' ? 'page' : undefined" @click="tab = 'work'">诊断工作区</button>
+        <button v-if="view.project?.snapshot_id" type="button" :aria-current="tab === 'points' ? 'page' : undefined"
+                @click="tab = 'points'">测点定位</button>
         <button type="button" :aria-current="tab === 'history' ? 'page' : undefined" @click="tab = 'history'">历史记录</button>
         <button type="button" :aria-current="tab === 'reports' ? 'page' : undefined" @click="tab = 'reports'">报告</button>
       </nav>
@@ -226,7 +229,8 @@ async function confirmReview() {
             <h2>最新分析建议</h2>
             <p class="prewrap">{{ view.latest_advice }}</p>
           </section>
-          <HistoryPanel v-if="tab !== 'work'" :key="tab" :reports="tab === 'reports'" :page="history" :view="view"
+          <PointLookup v-if="tab === 'points' && view.project?.snapshot_id" :api="api" :project="view.project" :mode="view.data_mode" />
+          <HistoryPanel v-else-if="tab === 'history' || tab === 'reports'" :key="tab" :reports="tab === 'reports'" :page="history" :view="view"
                         :api="api" :archives="archives" @more="moreHistory" />
           <template v-else>
             <section v-if="plan && editor" class="surface task-card">

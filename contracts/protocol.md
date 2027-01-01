@@ -29,9 +29,9 @@
 | POST `{s}/reviews` | U | UserReviewRequest → UserReview 201 | 409 STALE_SESSION/INVALID_TRANSITION。记录显式用户复核，凭 Cookie、Origin 和 CSRF 授权。 |
 | POST `{s}/project/import` | A / import_project | ImportProject → ImportedProject 200 | 409 STALE_SESSION。412 SAFETY_BLOCKED。501 NOT_SUPPORTED。request_id 幂等。输入为授权 UUID 或上传 artifact_id，要求用户确认板卡版次。 |
 | POST `{s}/eda/capture` | A / capture_eda_snapshot | CaptureRequest → CircuitSnapshot 200 | 409 STALE_SESSION。503 EDA_NOT_AVAILABLE。422 EDA_PARTIAL_DATA。501 NOT_SUPPORTED。request_id 同请求复用已保存快照。可消费的缺失数据按 partial 返回 200。 |
-| GET `{s}/circuit` | A / read_eda_project | 可选 snapshot_id，缺省当前 → CircuitSnapshot | 200 或 404。无适配器 501。只读。列表限额超出时显式回 413，不截断成貌似完整的网表。 |
-| GET `{s}/eda/locations` | A、U / get_test_point | snapshot_id、refdes/pin_number/net_id 中至少一项 → LocationResult | 200 或 404。无适配器 501。只读。 |
-| POST `{s}/graph/analyze` | A / analyze_topology | GraphQuery → GraphView 200 | 409 STALE_PROJECT。501 NOT_SUPPORTED。只读计算、可重试，按请求限制深度与结果体积。 |
+| GET `{s}/circuit` | A / read_eda_project | 可选 snapshot_id，缺省当前 → CircuitSnapshot | 200 或 404。无当前快照时 501。只读已保存快照。 |
+| GET `{s}/eda/locations` | A、U / get_test_point | snapshot_id、refdes/pin_number/net_id 中至少一项 → LocationResult | 200 或 404。只读。已知引脚缺少验证坐标时返回 unknown。 |
+| POST `{s}/graph/analyze` | A / analyze_topology | GraphQuery → GraphView 200 | 409 STALE_PROJECT。只读计算、可重试，按请求限制深度与结果体积。 |
 | POST `/knowledge/search` | A / lookup_knowledge | KnowledgeQuery → KnowledgeResult 200 | 501 NOT_SUPPORTED。只读计算，可重试。 |
 | POST `{s}/plans` | A / publish_stage | PublishPlan → PublishedPlan 201 | 409 STALE_SESSION/STALE_PLAN/STALE_PROJECT/INVALID_TRANSITION。412 SAFETY_BLOCKED。request_id 幂等，发布时检查版本绑定。 |
 | GET `{s}/plans/current` | A、U / get_current_plan | sid → StagePlan | 200 或 404。只读，缺少已发布计划时 404。 |
@@ -82,5 +82,6 @@ MCP 的 `capture_eda_snapshot`、`read_eda_project` 和 `analyze_topology` 对�
 ## EDA、图与知识引用
 
 - CircuitSnapshot 保存 revision、来源、完整度、器件/引脚/网络、PCB 定位、视觉引用、warning 和 provenance。缺失数据为 null/unknown。精确定位必须为 confirmed，具有可核实的 pad、side、层、单位与坐标系。视觉引用同 revision，只有 UUID 授权资源。
+- 本机授权清单把不透明 ID 绑定到在线编辑器或用户提供的本地文件。在线 PCB 采集复用同一板卡已保存的原理图数据。新快照换绑时，先读取最新会话 revision，再发布适用的计划。通过 [EDA 兼容性](../docs/eda-compatibility.md) 查看来源及采集顺序。
 - GraphView 电路边是 pin → component（belongs_to）和 pin → net（connects）。功能依赖用单独 module/边集合，保留反馈环。不依据设计连通推断实物导通或器件内部短接。
 - Rule 引用 source_ids。KnowledgeResult 必须附完整 SourceCitation 映射，含文档名、发布方、版次与页/小节索引，再用 HTTPS 来源或已授权 artifact 作为定位。verified_source 规则只引用已验证来源。needs_review/deprecated 和 mock 规则不可直接驱动真实安全关键任务。公式是展示文本，calculator_id 仅指向后续受控注册表。生产环境中不得执行输入携带的指令、脚本或公式。
