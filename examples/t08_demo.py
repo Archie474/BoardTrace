@@ -103,7 +103,7 @@ class Demo:
             plan["tasks"][0]["instructions"] = ["填写已知现象、可用仪器和已确认工况，保留未知信息。"]
         return plan
 
-    async def feedback(self, fixture_key, *, event_type=None):
+    async def feedback(self, fixture_key, *, event_type=None, replay=False):
         draft = (await self.request("GET", self.path + "/drafts")).json()
         body = fixture("feedback-workflow")["events"][fixture_key]
         body.update({key: value for key, value in draft.items() if key != "results"})
@@ -111,6 +111,12 @@ class Demo:
         if event_type:
             body["event_type"] = event_type
         receipt = (await self.request("POST", self.path + "/events", json=body)).json()
+        if replay:
+            duplicate = await self.request("POST", self.path + "/events", json=body)
+            assert duplicate.status_code == 200 and duplicate.json() == receipt
+            assert receipt["manual_resume_required"] == "yes"
+            pending = await self.tool("get_pending_feedback", sid=self.sid, event_id=receipt["event_id"])
+            assert pending["items"][0]["event_id"] == receipt["event_id"]
         grant = await self.tool("claim_feedback", **V, sid=self.sid, event_id=receipt["event_id"],
                                 request_id=identifier(), owner_instance=identifier())
         claim = grant["claim"]
@@ -170,6 +176,29 @@ class Demo:
         view = await self.tool("get_session", sid=self.sid)
         await self.tool("generate_report", **V, sid=self.sid, request_id=identifier(), session_revision=view["session_revision"])
 
+    async def timeout(self):
+        await self.start("T09 合成迟交和重复提交案例。")
+        await self.tool("publish_stage", **await self.mutation(), plan=self.plan("intake", 1))
+        result = await self.tool("wait_for_feedback", sid=self.sid, desired_wait_sec=0.25)
+        assert result["outcome"] == "timeout"
+        grant = await self.feedback("intake", replay=True)
+        await self.commit(grant, "INTAKE", "continue", "同一模拟事件在超时后恢复并处理。")
+        view = await self.tool("get_session", sid=self.sid)
+        await self.tool("generate_report", **V, sid=self.sid, request_id=identifier(), session_revision=view["session_revision"])
+
+    async def opamp(self, directory):
+        query = await self.tool("lookup_knowledge_context", **V, query="noninverting", module="opamp_noninverting",
+                                tags=["opamp"], available_instruments=[], data_mode="real", topology={"feedback": "negative"})
+        assert query["rules"] and query["sources"]
+        result = await self.tool(
+            "calculate_circuit", **V, calculator_id="noninv_gain_with_reference", data_mode="mock",
+            inputs={"vin": {"value": 1500, "unit": "mV"}, "vref": {"value": 1, "unit": "V"},
+                    "rf": {"value": 10, "unit": "kohm"}, "rg": {"value": 10, "unit": "kohm"}},
+        )
+        assert result["values"]["vout"]["value"] == 2.0 and result["applicability"] == "unknown"
+        (directory / "calculation.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"mock: 2 V ideal result, applicability unknown · {directory}")
+
     async def save(self, directory):
         report = await self.tool("get_latest_report", sid=self.sid)
         for extension, key in (("md", "markdown"), ("json", "json")):
@@ -191,8 +220,9 @@ async def run(args):
         reservation.bind(("127.0.0.1", 0))
         port = reservation.getsockname()[1]
     origin = f"http://127.0.0.1:{port}"
+    dist = ROOT / "dist" if (ROOT / "release.json").is_file() else ROOT / "frontend" / "dist"
     command = [sys.executable, "-m", "boardtrace", "--port", str(port), "--database", str(directory / "state.sqlite3"),
-               "--dist", str(ROOT / "frontend" / "dist")]
+               "--dist", str(dist)]
     authorization = None
     if args.mode == "real":
         authorization = identifier()
@@ -226,11 +256,16 @@ async def run(args):
                 ])
                 async with stdio_client(parameters) as streams, ClientSession(*streams) as mcp:
                     await mcp.initialize()
-                    demo = Demo(mcp, browser, args.mode)
+                    demo = Demo(mcp, browser, "real" if args.mode == "real" else "mock")
                     if args.mode == "mock":
                         await demo.mock()
-                    else:
+                    elif args.mode == "real":
                         await demo.real(authorization, args)
+                    elif args.mode == "timeout":
+                        await demo.timeout()
+                    else:
+                        await demo.opamp(directory)
+                        return
                     await demo.save(directory)
         finally:
             process.terminate()
@@ -241,6 +276,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
     modes.add_parser("mock")
+    modes.add_parser("timeout", help="Recover and deduplicate synthetic feedback after a real wait timeout.")
+    modes.add_parser("opamp", help="Query the knowledge base and check a synthetic ideal op-amp calculation.")
     real = modes.add_parser("real", help="Use only EDA exports you authorize the local demo to copy and read.")
     real.add_argument("--netlist", required=True, type=Path)
     real.add_argument("--bom", type=Path)

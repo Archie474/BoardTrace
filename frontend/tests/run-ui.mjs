@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const frontend = fileURLToPath(new URL("../", import.meta.url));
 const repo = fileURLToPath(new URL("../../", import.meta.url));
-const python = join(repo, process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python");
+const python = process.env.BOARDTRACE_UI_TEST_PYTHON
+  ?? join(repo, process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python");
 const dist = join(frontend, "dist");
 await stat(join(dist, "index.html")).catch(() => { throw new Error("Run npm --prefix frontend run build first."); });
 

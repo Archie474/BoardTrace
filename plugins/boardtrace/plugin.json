@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "boardtrace",
+  "version": "0.1.0",
+  "description": "Local PCB diagnostics workspace with an EasyEDA Pro adapter",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Archie474/BoardTrace",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BoardTrace",
+        "shortDescription": "PCB diagnostics with a local evidence workspace",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}
